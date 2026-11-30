@@ -1,0 +1,707 @@
+{
+ "note": "Croatian is the source language. verify=true means the English or German term needs review by a native nautical speaker before publishing.",
+ "terms": [
+  {
+   "hr": "pramac",
+   "en": "bow",
+   "de": "Bug",
+   "verify": false
+  },
+  {
+   "hr": "krma",
+   "en": "stern",
+   "de": "Heck",
+   "verify": false
+  },
+  {
+   "hr": "lijevi bok",
+   "en": "port side",
+   "de": "Backbord",
+   "verify": false
+  },
+  {
+   "hr": "desni bok",
+   "en": "starboard side",
+   "de": "Steuerbord",
+   "verify": false
+  },
+  {
+   "hr": "gaz",
+   "en": "draught",
+   "de": "Tiefgang",
+   "verify": false
+  },
+  {
+   "hr": "nadvođe",
+   "en": "freeboard",
+   "de": "Freibord",
+   "verify": false
+  },
+  {
+   "hr": "kobilica",
+   "en": "keel",
+   "de": "Kiel",
+   "verify": false
+  },
+  {
+   "hr": "kormilo",
+   "en": "rudder",
+   "de": "Ruder",
+   "verify": false
+  },
+  {
+   "hr": "brodski vijak",
+   "en": "propeller",
+   "de": "Propeller (Schraube)",
+   "verify": false
+  },
+  {
+   "hr": "sidro",
+   "en": "anchor",
+   "de": "Anker",
+   "verify": false
+  },
+  {
+   "hr": "sidreni lanac",
+   "en": "anchor chain",
+   "de": "Ankerkette",
+   "verify": false
+  },
+  {
+   "hr": "cima",
+   "en": "mooring line",
+   "de": "Festmacherleine",
+   "verify": false
+  },
+  {
+   "hr": "bitva",
+   "en": "cleat",
+   "de": "Klampe",
+   "verify": false
+  },
+  {
+   "hr": "bokobran",
+   "en": "fender",
+   "de": "Fender",
+   "verify": false
+  },
+  {
+   "hr": "muring",
+   "en": "mooring line (laid mooring)",
+   "de": "Mooringleine",
+   "verify": true
+  },
+  {
+   "hr": "uzica (od muringa)",
+   "en": "lazy line",
+   "de": "Hilfsleine (Lazyline)",
+   "verify": true
+  },
+  {
+   "hr": "vez krmom (mediteranski vez)",
+   "en": "stern-to (Mediterranean) mooring",
+   "de": "römisch-katholisch Anlegen (Heck zur Pier)",
+   "verify": true
+  },
+  {
+   "hr": "privjetrina",
+   "en": "windward",
+   "de": "Luv",
+   "verify": false
+  },
+  {
+   "hr": "zavjetrina",
+   "en": "leeward",
+   "de": "Lee",
+   "verify": false
+  },
+  {
+   "hr": "lijeve uzde",
+   "en": "port tack",
+   "de": "Backbordbug",
+   "verify": false
+  },
+  {
+   "hr": "desne uzde",
+   "en": "starboard tack",
+   "de": "Steuerbordbug",
+   "verify": false
+  },
+  {
+   "hr": "jarbolno svjetlo",
+   "en": "masthead light",
+   "de": "Topplicht",
+   "verify": false
+  },
+  {
+   "hr": "bočna svjetla",
+   "en": "sidelights",
+   "de": "Seitenlichter",
+   "verify": false
+  },
+  {
+   "hr": "krmeno svjetlo",
+   "en": "sternlight",
+   "de": "Hecklicht",
+   "verify": false
+  },
+  {
+   "hr": "sveokolno svjetlo",
+   "en": "all-round light",
+   "de": "Rundumlicht",
+   "verify": false
+  },
+  {
+   "hr": "svjetlo za tegljenje",
+   "en": "towing light",
+   "de": "Schlepplicht",
+   "verify": false
+  },
+  {
+   "hr": "trobojno svjetlo",
+   "en": "tricoloured lantern",
+   "de": "Dreifarbenlaterne",
+   "verify": false
+  },
+  {
+   "hr": "dnevni znak",
+   "en": "day shape",
+   "de": "Signalkörper",
+   "verify": false
+  },
+  {
+   "hr": "kugla",
+   "en": "ball",
+   "de": "Ball",
+   "verify": false
+  },
+  {
+   "hr": "stožac",
+   "en": "cone",
+   "de": "Kegel",
+   "verify": false
+  },
+  {
+   "hr": "valjak",
+   "en": "cylinder",
+   "de": "Zylinder",
+   "verify": false
+  },
+  {
+   "hr": "romb",
+   "en": "diamond",
+   "de": "Rhombus",
+   "verify": false
+  },
+  {
+   "hr": "brod koji ne može manevrirati",
+   "en": "vessel not under command",
+   "de": "manövrierunfähiges Fahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "brod ograničene sposobnosti manevriranja",
+   "en": "vessel restricted in her ability to manoeuvre",
+   "de": "manövrierbehindertes Fahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "brod ograničen gazom",
+   "en": "vessel constrained by her draught",
+   "de": "tiefgangbehindertes Fahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "ribarski brod u ribolovu",
+   "en": "vessel engaged in fishing",
+   "de": "fischendes Fahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "koćarica",
+   "en": "trawler",
+   "de": "Trawler",
+   "verify": false
+  },
+  {
+   "hr": "jedrilica pod jedrima",
+   "en": "sailing vessel",
+   "de": "Segelfahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "motorni brod",
+   "en": "power-driven vessel",
+   "de": "Maschinenfahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "tegljač",
+   "en": "towing vessel",
+   "de": "schleppendes Fahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "tegljeni brod",
+   "en": "vessel being towed",
+   "de": "geschlepptes Fahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "brod na zračnom jastuku",
+   "en": "air-cushion vessel",
+   "de": "Luftkissenfahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "peljarski brod",
+   "en": "pilot vessel",
+   "de": "Lotsenfahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "brod koji ustupa put",
+   "en": "give-way vessel",
+   "de": "ausweichpflichtiges Fahrzeug",
+   "verify": false
+  },
+  {
+   "hr": "brod koji zadržava kurs i brzinu",
+   "en": "stand-on vessel",
+   "de": "Kurshalter",
+   "verify": false
+  },
+  {
+   "hr": "prestizanje",
+   "en": "overtaking",
+   "de": "Überholen",
+   "verify": false
+  },
+  {
+   "hr": "križanje kurseva",
+   "en": "crossing situation",
+   "de": "kreuzende Kurse",
+   "verify": false
+  },
+  {
+   "hr": "pramac u pramac",
+   "en": "head-on situation",
+   "de": "entgegengesetzte Kurse",
+   "verify": false
+  },
+  {
+   "hr": "uski kanal",
+   "en": "narrow channel",
+   "de": "enges Fahrwasser",
+   "verify": false
+  },
+  {
+   "hr": "Međunarodna pravila o izbjegavanju sudara na moru",
+   "en": "International Regulations for Preventing Collisions at Sea (COLREG)",
+   "de": "Kollisionsverhütungsregeln (KVR)",
+   "verify": false
+  },
+  {
+   "hr": "plutača",
+   "en": "buoy",
+   "de": "Tonne",
+   "verify": false
+  },
+  {
+   "hr": "lateralna oznaka",
+   "en": "lateral mark",
+   "de": "Lateralzeichen",
+   "verify": false
+  },
+  {
+   "hr": "kardinalna oznaka",
+   "en": "cardinal mark",
+   "de": "Kardinalzeichen",
+   "verify": false
+  },
+  {
+   "hr": "oznaka osamljene opasnosti",
+   "en": "isolated danger mark",
+   "de": "Einzelgefahrenzeichen",
+   "verify": false
+  },
+  {
+   "hr": "oznaka sigurne vode",
+   "en": "safe water mark",
+   "de": "Ansteuerungszeichen (Fahrwassermitte)",
+   "verify": true
+  },
+  {
+   "hr": "posebna oznaka",
+   "en": "special mark",
+   "de": "Sonderzeichen",
+   "verify": false
+  },
+  {
+   "hr": "oznaka nove opasnosti",
+   "en": "emergency wreck marking buoy",
+   "de": "Notfall-Wracktonne",
+   "verify": true
+  },
+  {
+   "hr": "vršna oznaka",
+   "en": "topmark",
+   "de": "Toppzeichen",
+   "verify": false
+  },
+  {
+   "hr": "bljesak (Bl)",
+   "en": "flashing (Fl)",
+   "de": "Blitz (Blz)",
+   "verify": true
+  },
+  {
+   "hr": "izofazno (Izo)",
+   "en": "isophase (Iso)",
+   "de": "Gleichtakt (Glt)",
+   "verify": true
+  },
+  {
+   "hr": "svjetlo s prekidima (Pk)",
+   "en": "occulting (Oc)",
+   "de": "unterbrochen (Ubr)",
+   "verify": true
+  },
+  {
+   "hr": "kratki bljeskovi (K Bl)",
+   "en": "quick (Q)",
+   "de": "Funkel (Fkl)",
+   "verify": true
+  },
+  {
+   "hr": "vrlo kratki bljeskovi (VK Bl)",
+   "en": "very quick (VQ)",
+   "de": "schnelles Funkeln (SFkl)",
+   "verify": true
+  },
+  {
+   "hr": "dugi bljesak (D Bl)",
+   "en": "long flash (LFl)",
+   "de": "Blink (Blk)",
+   "verify": true
+  },
+  {
+   "hr": "promjenjiva boja (Pm)",
+   "en": "alternating (Al)",
+   "de": "Wechselfeuer (Wechs)",
+   "verify": true
+  },
+  {
+   "hr": "domet",
+   "en": "nominal range",
+   "de": "Tragweite",
+   "verify": false
+  },
+  {
+   "hr": "sektorsko svjetlo",
+   "en": "sector light",
+   "de": "Sektorenfeuer",
+   "verify": false
+  },
+  {
+   "hr": "potamnjeni sektor (Pot)",
+   "en": "obscured sector",
+   "de": "verdeckter Sektor",
+   "verify": false
+  },
+  {
+   "hr": "pokriveni smjer",
+   "en": "leading line",
+   "de": "Leitlinie (Richtfeuerlinie)",
+   "verify": true
+  },
+  {
+   "hr": "nautofon",
+   "en": "fog signal (nautophone)",
+   "de": "Nebelsignal (Nautofon)",
+   "verify": true
+  },
+  {
+   "hr": "izobata",
+   "en": "depth contour",
+   "de": "Tiefenlinie",
+   "verify": false
+  },
+  {
+   "hr": "plićina",
+   "en": "shoal",
+   "de": "Untiefe",
+   "verify": false
+  },
+  {
+   "hr": "hrid",
+   "en": "rock",
+   "de": "Klippe",
+   "verify": false
+  },
+  {
+   "hr": "podrtina",
+   "en": "wreck",
+   "de": "Wrack",
+   "verify": false
+  },
+  {
+   "hr": "zabranjeno sidrenje",
+   "en": "anchoring prohibited",
+   "de": "Ankerverbot",
+   "verify": false
+  },
+  {
+   "hr": "podmorski kabel",
+   "en": "submarine cable",
+   "de": "Seekabel",
+   "verify": false
+  },
+  {
+   "hr": "podmorski cjevovod",
+   "en": "submarine pipeline",
+   "de": "Rohrleitung",
+   "verify": false
+  },
+  {
+   "hr": "uzgajalište ribe",
+   "en": "fish farm",
+   "de": "Fischzuchtanlage",
+   "verify": false
+  },
+  {
+   "hr": "zabranjeno područje",
+   "en": "prohibited area",
+   "de": "Sperrgebiet",
+   "verify": false
+  },
+  {
+   "hr": "sidrište",
+   "en": "anchorage",
+   "de": "Ankerplatz",
+   "verify": false
+  },
+  {
+   "hr": "lukobran",
+   "en": "breakwater",
+   "de": "Mole (Wellenbrecher)",
+   "verify": false
+  },
+  {
+   "hr": "uvala",
+   "en": "cove",
+   "de": "Bucht",
+   "verify": false
+  },
+  {
+   "hr": "rt",
+   "en": "cape (point)",
+   "de": "Kap",
+   "verify": false
+  },
+  {
+   "hr": "nautička milja",
+   "en": "nautical mile",
+   "de": "Seemeile",
+   "verify": false
+  },
+  {
+   "hr": "čvor",
+   "en": "knot",
+   "de": "Knoten",
+   "verify": false
+  },
+  {
+   "hr": "kabel (mjera)",
+   "en": "cable",
+   "de": "Kabellänge",
+   "verify": false
+  },
+  {
+   "hr": "geografska širina",
+   "en": "latitude",
+   "de": "geografische Breite",
+   "verify": false
+  },
+  {
+   "hr": "geografska dužina",
+   "en": "longitude",
+   "de": "geografische Länge",
+   "verify": false
+  },
+  {
+   "hr": "pravi kurs (PK)",
+   "en": "true course",
+   "de": "rechtweisender Kurs (rwK)",
+   "verify": false
+  },
+  {
+   "hr": "magnetski kurs (MK)",
+   "en": "magnetic course",
+   "de": "missweisender Kurs (mwK)",
+   "verify": false
+  },
+  {
+   "hr": "kompasni kurs (KK)",
+   "en": "compass course",
+   "de": "Magnetkompasskurs (MgK)",
+   "verify": false
+  },
+  {
+   "hr": "varijacija (deklinacija)",
+   "en": "variation",
+   "de": "Missweisung (Mw)",
+   "verify": false
+  },
+  {
+   "hr": "devijacija",
+   "en": "deviation",
+   "de": "Ablenkung (Abl)",
+   "verify": false
+  },
+  {
+   "hr": "azimut (smjer prema objektu)",
+   "en": "bearing",
+   "de": "Peilung",
+   "verify": false
+  },
+  {
+   "hr": "zbrojena pozicija",
+   "en": "dead reckoning position",
+   "de": "Koppelort",
+   "verify": false
+  },
+  {
+   "hr": "šestar",
+   "en": "dividers",
+   "de": "Stechzirkel",
+   "verify": false
+  },
+  {
+   "hr": "paralelno ravnalo",
+   "en": "parallel rule",
+   "de": "Parallellineal",
+   "verify": false
+  },
+  {
+   "hr": "kompasna ruža",
+   "en": "compass rose",
+   "de": "Kompassrose",
+   "verify": false
+  },
+  {
+   "hr": "mjerilo",
+   "en": "scale",
+   "de": "Maßstab",
+   "verify": false
+  },
+  {
+   "hr": "ekvidistancija",
+   "en": "contour interval",
+   "de": "Höhenlinienabstand",
+   "verify": false
+  },
+  {
+   "hr": "lučka kapetanija",
+   "en": "harbour master's office",
+   "de": "Hafenkapitanat",
+   "verify": true
+  },
+  {
+   "hr": "dozvola za plovidbu",
+   "en": "navigation permit (boat registration document)",
+   "de": "Fahrterlaubnis (Bootsdokument)",
+   "verify": true
+  },
+  {
+   "hr": "uvjerenje voditelja brodice",
+   "en": "boat skipper certificate",
+   "de": "Bootsführerschein",
+   "verify": false
+  },
+  {
+   "hr": "prsluk za spašavanje",
+   "en": "life jacket",
+   "de": "Rettungsweste",
+   "verify": false
+  },
+  {
+   "hr": "kolut za spašavanje",
+   "en": "lifebuoy",
+   "de": "Rettungsring",
+   "verify": false
+  },
+  {
+   "hr": "čovjek u moru",
+   "en": "man overboard",
+   "de": "Mensch über Bord",
+   "verify": false
+  },
+  {
+   "hr": "poziv u pomoć",
+   "en": "distress call",
+   "de": "Notruf",
+   "verify": false
+  },
+  {
+   "hr": "nasukanje",
+   "en": "grounding",
+   "de": "Grundberührung",
+   "verify": false
+  },
+  {
+   "hr": "bura",
+   "en": "bora",
+   "de": "Bora",
+   "verify": false
+  },
+  {
+   "hr": "jugo",
+   "en": "jugo (sirocco)",
+   "de": "Jugo (Scirocco)",
+   "verify": false
+  },
+  {
+   "hr": "maestral",
+   "en": "maestral",
+   "de": "Maestral",
+   "verify": false
+  },
+  {
+   "hr": "lebić",
+   "en": "lebić (southwest wind)",
+   "de": "Lebić (Südwestwind)",
+   "verify": true
+  },
+  {
+   "hr": "osmica",
+   "en": "figure-of-eight knot",
+   "de": "Achtknoten",
+   "verify": false
+  },
+  {
+   "hr": "pasica",
+   "en": "bowline",
+   "de": "Palstek",
+   "verify": false
+  },
+  {
+   "hr": "volta na bitvi",
+   "en": "cleat hitch",
+   "de": "Klampenschlag",
+   "verify": false
+  },
+  {
+   "hr": "okretaj i dva polušlaga",
+   "en": "round turn and two half hitches",
+   "de": "Rundtörn mit zwei halben Schlägen",
+   "verify": false
+  },
+  {
+   "hr": "škotski uzao",
+   "en": "sheet bend",
+   "de": "Schotstek",
+   "verify": false
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+/**
+ * Checks of the built site in dist/. Run `pnpm build` first, then `pnpm test:build`.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const DIST = resolve(import.meta.dirname, '..', 'dist');
+const SITE = 'https://skipper.luka-engels.de';
+const read = (file: string) => readFileSync(resolve(DIST, file), 'utf8');
+
+const SLUGS = [
+  '',
+  'boat-and-rules/',
+  'collision-avoidance/',
+  'lights-and-sound/',
+  'buoyage/',
+  'navigation/',
+  'chart-work/',
+  'weather-and-safety/',
+  'seamanship/',
+  'quiz/',
+];
+
+describe.each(SLUGS)('Croatian page /hr/%s', (slug) => {
+  const html = read(`hr/${slug}index.html`);
+
+  it('is Croatian with its own canonical and hreflang', () => {
+    expect(html).toContain('<html lang="hr-HR">');
+    expect(html).toContain(`<link rel="canonical" href="${SITE}/hr/${slug}">`);
+    expect(html).toContain(`<link rel="alternate" hreflang="hr-HR" href="${SITE}/hr/${slug}">`);
+    expect(html).toContain('<meta property="og:locale" content="hr_HR">');
+  });
+
+  it('has one title, one description and prerendered content', () => {
+    expect(html.match(/<title>/g)).toHaveLength(1);
+    expect(html.match(/<meta name="description"/g)).toHaveLength(1);
+    expect(html).toMatch(/<div id="root"><header/);
+    expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+  });
+
+  it('applies the theme before paint, exactly once', () => {
+    expect(html.match(/skipper-theme/g)).toHaveLength(1);
+  });
+
+  it('carries the not official note and the error report link', () => {
+    expect(html).toContain('Ovo nije službeni ispitni materijal.');
+    expect(html).toContain('https://github.com/srnux/skipper-b/issues/new');
+  });
+
+  it('makes no requests to other origins', () => {
+    const urls = [...html.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map((m) => m[1] as string);
+    const external = urls.filter(
+      (u) => !u.startsWith(SITE) && !u.startsWith('https://github.com/srnux/skipper-b'),
+    );
+    expect(external).toEqual([]);
+    expect(html).not.toContain('fonts.googleapis.com');
+  });
+
+  it('has no English leaking into the page', () => {
+    expect(html).not.toMatch(/>(Coming soon|Mark as learned|Topics|Previous|Next)</);
+  });
+});
+
+describe('buoyage page', () => {
+  const html = read('hr/buoyage/index.html');
+
+  it('has the prose and every card description without JavaScript', () => {
+    expect(html).toContain('Europa i Jadran koriste sustav IALA A (Međunarodno udruženje');
+    expect(html).toContain('Kardinalne oznake: stošci pokazuju gdje je crno');
+    for (const text of [
+      'Lateralna lijeva',
+      'Osamljena opasnost',
+      'Postavljena na samu opasnost',
+      'Nova podrtina ili opasnost još nije na kartama.',
+    ]) {
+      expect(html).toContain(text);
+    }
+  });
+
+  it('shows light characters in Croatian notation', () => {
+    expect(html).toContain('B K Bl (6) + D Bl 15s');
+    expect(html).toContain('B Bl (2) 5s');
+    expect(html).not.toContain('Q(6)+LFl');
+  });
+
+  it('draws ten buoys and the harbour entry', () => {
+    expect(html.match(/viewBox="0 0 160 230"/g)).toHaveLength(10);
+    expect(html).toContain('aria-label="Ulazak u luku: crvene oznake lijevo, zelene desno"');
+  });
+
+  it('marks the marks asked at the exam', () => {
+    // Five cards plus the cardinal key box.
+    expect(html.match(/Pitano na ispitu/g)).toHaveLength(6);
+  });
+});
+
+describe('site files', () => {
+  it('redirects / to Croatian while English is not built', () => {
+    const html = read('index.html');
+    expect(html).toContain('<meta http-equiv="refresh" content="0; url=/hr/">');
+    expect(html).toContain('noindex');
+  });
+
+  it('has a 404 page that is not indexed', () => {
+    const html = read('404.html');
+    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).toContain('data-route="404"');
+    expect(html).toContain('Stranica nije pronađena');
+  });
+
+  it('ships the custom domain and no Jekyll', () => {
+    expect(read('CNAME').trim()).toBe('skipper.luka-engels.de');
+    expect(existsSync(resolve(DIST, '.nojekyll'))).toBe(true);
+  });
+});

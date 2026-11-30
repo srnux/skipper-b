@@ -1,0 +1,97 @@
+/*
+ * Design tokens, from srnux/cv-2026 design-system/tokens.json.
+ *
+ * The page is a stack of bands. A band is either the "ground" tone or the
+ * "inverse" tone (Band.tsx). <html data-theme> (set before paint by the
+ * inline script in head.ts) decides which of the two palettes is the ground:
+ *   light theme: ground bands white, inverse bands black
+ *   dark theme:  ground bands black, inverse bands white
+ *   no data-theme (JavaScript off): the light theme
+ * Header and footer are always black (.tone-dark), as in the design system.
+ */
+
+/* ---- black palette ---- */
+:root,
+.tone-dark,
+:root[data-theme='dark'] .tone-ground,
+:root[data-theme='light'] .tone-inverse,
+:root:not([data-theme]) .tone-inverse {
+  color-scheme: dark;
+  --ground: #000000;
+  --ink: #ffffff;
+  --ink-muted: #9ca3af;
+  --ink-soft: #d1d5db;
+  --rule: var(--ink);
+  --rule-subtle: #1f2937;
+  --rule-quiet: #4b5563;
+  --solid-hover: #e5e7eb;
+  --focus-ring: var(--ink);
+
+  /* Nautical colours, an intentional addition to the monochrome system.
+     For instructional graphics only (charts, buoys, lights, tracks),
+     never for page chrome, text or controls. */
+  --n-sea: #173246;
+  --n-sea-shallow: #1e4058;
+  --n-land: #5b5131;
+  --n-magenta: #e57aae;
+  --n-port: #ef5350;
+  --n-starboard: #43b07a;
+  --n-yellow: #f2c94c;
+  --n-hull: #111827;
+}
+
+/* ---- white palette ---- */
+:root[data-theme='light'],
+:root:not([data-theme]),
+:root[data-theme='light'] .tone-ground,
+:root:not([data-theme]) .tone-ground,
+:root[data-theme='dark'] .tone-inverse,
+.tone-light {
+  color-scheme: light;
+  --ground: #ffffff;
+  --ink: #000000;
+  --ink-muted: #6b7280;
+  --ink-soft: #374151;
+  --rule: var(--ink);
+  --rule-subtle: #e5e7eb;
+  --rule-quiet: #6b7280;
+  --solid-hover: #1f2937;
+  --focus-ring: var(--ink);
+
+  --n-sea: #d3e5ec;
+  --n-sea-shallow: #b5d2de;
+  --n-land: #e7d7a2;
+  --n-magenta: #a3215f;
+  --n-port: #c62828;
+  --n-starboard: #1c7a48;
+  --n-yellow: #e9b820;
+  --n-hull: #ffffff;
+}
+
+:root {
+  /* Fixed object colours: a red buoy is red on any ground. */
+  --buoy-red: #d32f2f;
+  --buoy-green: #2e7d32;
+  --buoy-yellow: #f2c230;
+  --buoy-black: #1a1a1a;
+  --buoy-white: #ffffff;
+  --buoy-blue: #1e5bb8;
+  --light-red: #ff4d4d;
+  --light-green: #35d07a;
+  --light-white: #ffffff;
+  --light-yellow: #f2c230;
+  --light-blue: #4d8bff;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --border-hairline: 1px;
+  --measure-prose: 48rem;
+  --container-max: 1536px;
+  --font-display: 'Space Grotesk', Arial, Helvetica, sans-serif;
+  --font-body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif;
+}

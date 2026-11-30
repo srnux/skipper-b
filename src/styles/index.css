@@ -1,0 +1,182 @@
+/* Fonts are self-hosted through @fontsource, never Google Fonts: loading them
+   from Google sends the visitor's IP address to a US server (DSGVO). */
+@import '@fontsource/inter/latin-300.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-ext-300.css';
+@import '@fontsource/inter/latin-ext-400.css';
+@import '@fontsource/inter/latin-ext-500.css';
+@import '@fontsource/inter/latin-ext-600.css';
+@import '@fontsource/space-grotesk/latin-300.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-ext-300.css';
+@import '@fontsource/space-grotesk/latin-ext-500.css';
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 300;
+  }
+  strong,
+  b {
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .band {
+    background: var(--ground);
+    color: var(--ink);
+  }
+  .band-pad {
+    padding: 2.5rem 1rem;
+  }
+  @media (min-width: 768px) {
+    .band-pad {
+      padding: 3rem 4rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .band-pad {
+      padding: 4rem 6rem;
+    }
+  }
+  .label {
+    font-family: var(--font-display);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.05em;
+  }
+  .btn-outline {
+    @apply label border border-ink px-4 py-1.5 transition-colors duration-150;
+  }
+  .btn-outline:hover,
+  .btn-outline[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .prose-body {
+    font-size: 18px;
+    line-height: 1.625;
+    max-width: var(--measure-prose);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+/* ---- Flip cards (BuoyCards and later the light cards) ---- */
+@layer components {
+  .buoy-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .flip-static {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: var(--border-hairline) solid var(--rule);
+  }
+  .flip-static .flip-face {
+    display: block;
+    padding: var(--space-4);
+  }
+  .flip-static .flip-front {
+    text-align: center;
+  }
+  .flip-static .flip-back {
+    border-top: var(--border-hairline) solid var(--rule-subtle);
+    font-size: 15px;
+  }
+  .flip-card {
+    display: block;
+    width: 100%;
+    height: 330px;
+    perspective: 900px;
+    text-align: inherit;
+  }
+  .flip-inner {
+    display: block;
+    position: relative;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+  .flip-card[aria-pressed='true'] .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-card .flip-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    border: var(--border-hairline) solid var(--rule);
+    background: var(--ground);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    /* The hidden face leaves the accessibility tree after the turn. */
+    transition: visibility 0s 0.25s;
+  }
+  .flip-card .flip-front {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .flip-card .flip-back {
+    transform: rotateY(180deg);
+    font-size: 15px;
+    overflow-y: auto;
+  }
+  .flip-card[aria-pressed='true'] .flip-front,
+  .flip-card[aria-pressed='false'] .flip-back {
+    visibility: hidden;
+  }
+  .flip-card:hover .flip-face {
+    border-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner {
+    transform-style: flat;
+  }
+  .flip-card[aria-pressed='true'] .flip-inner {
+    transform: none;
+  }
+  .flip-card .flip-back {
+    transform: none;
+  }
+}

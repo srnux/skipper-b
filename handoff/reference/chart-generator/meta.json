@@ -1,0 +1,164 @@
+{
+"vjezbovna-karta-2": {
+"X0": 90,
+"X1": 1310,
+"Y0": 108,
+"Y1": 901.36,
+"W": 1400,
+"H": 1141,
+"lat": [
+2645,
+2652
+],
+"lon": [
+900,
+915
+],
+"lights": [
+[
+"Rt Pećina",
+281,
+285,
+"B Bl 5s 22m 11M"
+],
+[
+"Zapadna kardinalna oznaka",
+658,
+252,
+"B K Bl(9) 15s"
+],
+[
+"Lučko svjetlo, lijevi lukobran",
+1000,
+478,
+"C Bl 3s 6m 3M"
+],
+[
+"Lučko svjetlo, desni lukobran",
+1012,
+516,
+"Z Bl 3s 6m 3M"
+],
+[
+"Lijeva lateralna oznaka",
+840,
+458,
+"C Bl 4s"
+],
+[
+"Desna lateralna oznaka",
+840,
+528,
+"Z Bl 4s"
+],
+[
+"Južna kardinalna oznaka",
+640,
+790,
+"B K Bl(6)+D Bl 15s"
+]
+]
+},
+"vjezbovna-karta-3": {
+"X0": 90,
+"X1": 1310,
+"Y0": 108,
+"Y1": 895.82,
+"W": 1400,
+"H": 1136,
+"lat": [
+2620,
+2627
+],
+"lon": [
+1020,
+1035
+],
+"lights": [
+[
+"Oznaka osamljene opasnosti",
+659,
+652,
+"B Bl(2) 5s"
+],
+[
+"Rt Vrata",
+777,
+479,
+"BC Bl 4s 18m 8/5M"
+],
+[
+"Oznaka sigurne vode",
+659,
+150,
+"B Izo 4s"
+],
+[
+"Posebna oznaka",
+330,
+790,
+"Ž Bl 4s"
+],
+[
+"Oznaka nove opasnosti",
+1120,
+680,
+"Pm Bl Ž/P 3s"
+],
+[
+"Sjeverna kardinalna oznaka",
+520,
+214,
+"B K Bl"
+]
+]
+},
+"vjezbovna-karta-4": {
+"X0": 90,
+"X1": 1310,
+"Y0": 108,
+"Y1": 883.01,
+"W": 1400,
+"H": 1123,
+"lat": [
+2560,
+2567
+],
+"lon": [
+1080,
+1095
+],
+"lights": [
+[
+"Rt Oštri",
+660,
+587,
+"B Bl(3) 15s 45m 20M"
+],
+[
+"Istočna kardinalna oznaka",
+990,
+530,
+"B K Bl(3) 10s"
+],
+[
+"Oznaka sigurne vode",
+640,
+860,
+"B Izo 6s"
+],
+[
+"Lučko svjetlo, lijevi lukobran",
+318,
+360,
+"C Bl 3s 5m 3M"
+],
+[
+"Desna lateralna oznaka",
+270,
+600,
+"Z Bl 3s"
+]
+]
+}
+}

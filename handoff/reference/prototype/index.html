@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voditelj brodice B – priručnik za učenje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F6F7; --surface:#FFFFFF; --ink:#10283D; --muted:#4D6375; --line:#C9D8DF;
+  --sea:#D3E5EC; --sea2:#B5D2DE; --land:#E7D7A2; --magenta:#A3215F; --magenta-soft:#F4DEE8;
+  --port:#C62828; --stbd:#1C7A48; --yellow:#E9B820; --night:#0B1A2A; --chip:#E6EEF1;
+  --font:"Barlow", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --cond:"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  color-scheme: light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1A25; --surface:#13242F; --ink:#E2ECF1; --muted:#9BB0BE; --line:#27404F;
+    --sea:#173246; --sea2:#1E4058; --land:#5B5131; --magenta:#E57AAE; --magenta-soft:#3A1E2D;
+    --port:#EF5350; --stbd:#43B07A; --yellow:#F2C94C; --night:#06111C; --chip:#1B3040;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1A25; --surface:#13242F; --ink:#E2ECF1; --muted:#9BB0BE; --line:#27404F;
+  --sea:#173246; --sea2:#1E4058; --land:#5B5131; --magenta:#E57AAE; --magenta-soft:#3A1E2D;
+  --port:#EF5350; --stbd:#43B07A; --yellow:#F2C94C; --night:#06111C; --chip:#1B3040;
+  color-scheme: dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px); scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font); font-size:17px; line-height:1.6}
+h1,h2,h3{font-family:var(--cond); line-height:1.15; margin:0}
+h2{font-size:2.1rem; font-weight:700}
+h3{font-size:1.35rem; font-weight:600; margin-top:2rem}
+p{margin:.7rem 0}
+a{color:var(--magenta)}
+svg{max-width:100%; height:auto; display:block}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--magenta); outline-offset:2px}
+
+.layout{display:grid; grid-template-columns:280px minmax(0,1fr); min-height:100vh}
+nav.side{position:sticky; top:0; height:100vh; overflow-y:auto; padding:24px 18px 40px; border-right:1px solid var(--line); background:var(--surface)}
+.brand{font-family:var(--cond); font-size:1.5rem; font-weight:700; line-height:1.1; margin-bottom:4px}
+.brand small{display:block; font-family:var(--font); font-weight:400; font-size:.85rem; color:var(--muted); margin-top:4px}
+.prog{margin:18px 0 14px}
+.prog .bar{height:8px; background:var(--chip); border-radius:4px; overflow:hidden}
+.prog .bar i{display:block; height:100%; width:0; background:var(--magenta); transition:width .4s}
+.prog span{font-size:.85rem; color:var(--muted)}
+nav.side ol{list-style:none; padding:0; margin:0; counter-reset:t}
+nav.side li a{display:flex; gap:10px; align-items:baseline; padding:7px 8px; border-radius:6px; text-decoration:none; color:var(--ink); font-size:.95rem}
+nav.side li a:hover{background:var(--chip)}
+nav.side li a::before{counter-increment:t; content:counter(t); font-family:var(--cond); font-weight:600; color:var(--muted); min-width:1.4em; text-align:right}
+nav.side li a.done::after{content:"✓"; margin-left:auto; color:var(--stbd); font-weight:600}
+.theme{margin-top:18px; display:flex; gap:6px}
+.theme button{flex:1; border:1px solid var(--line); background:transparent; border-radius:6px; padding:6px; font-size:.85rem; cursor:pointer}
+.theme button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+
+.topbar{display:none}
+main{min-width:0}
+.hero{position:relative; overflow:hidden; background:var(--sea); padding:56px 48px 48px; border-bottom:1px solid var(--line)}
+.hero svg.contours{position:absolute; inset:0; width:100%; height:100%; opacity:.9}
+.hero .inner{position:relative; max-width:1080px; margin:0 auto}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem); font-weight:700; letter-spacing:-.01em}
+.hero p.lead{font-size:1.15rem; max-width:36em}
+.countdown{display:inline-flex; gap:14px; align-items:center; margin-top:18px; padding:10px 16px; background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--magenta); border-radius:4px}
+.countdown b{font-family:var(--cond); font-size:2rem; line-height:1}
+.depth{font-family:var(--cond); fill:var(--muted); font-size:13px; font-style:italic}
+
+section.topic{padding:56px 48px; border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px; margin:0 auto}
+.topic header{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:8px}
+.learned{display:inline-flex; gap:8px; align-items:center; border:1px solid var(--line); background:var(--surface); border-radius:20px; padding:6px 14px; cursor:pointer; font-size:.9rem}
+.learned[aria-pressed="true"]{background:var(--stbd); border-color:var(--stbd); color:#fff}
+.intro{color:var(--muted); font-size:1.08rem; margin-top:4px}
+
+figure{margin:24px 0; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:18px}
+figcaption{font-size:.9rem; color:var(--muted); margin-top:10px}
+.key{background:var(--magenta-soft); border-left:4px solid var(--magenta); padding:14px 18px; border-radius:0 6px 6px 0; margin:22px 0}
+.key strong:first-child{display:block; font-family:var(--cond); font-size:1.15rem; color:var(--magenta); margin-bottom:4px}
+.key ul{margin:6px 0 0; padding-left:20px}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:18px 0}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px 16px}
+.card h4{margin:0 0 4px; font-family:var(--cond); font-size:1.15rem}
+.card p{margin:0; font-size:.95rem}
+.tbl{overflow-x:auto; margin:18px 0}
+table{border-collapse:collapse; width:100%; font-size:.95rem; background:var(--surface)}
+th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+th{font-family:var(--cond); font-size:1.02rem; background:var(--chip)}
+ol.steps{padding-left:22px}
+ol.steps li{margin:6px 0}
+.mono{font-variant-numeric:tabular-nums}
+
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.tabs button{border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:6px 12px; cursor:pointer; font-size:.92rem}
+.tabs button[aria-selected="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.panel[hidden]{display:none}
+
+/* lights trainer */
+.trainer{background:var(--night); color:#E8F0F5; border-radius:8px; padding:18px; margin:24px 0}
+.trainer h4{margin:0 0 8px; font-family:var(--cond); font-size:1.3rem}
+.trainer .scene{background:#030B14; border-radius:6px}
+.opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; margin-top:12px}
+.opts button{background:#14293B; border:1px solid #2B465B; color:#E8F0F5; border-radius:6px; padding:9px 10px; text-align:left; cursor:pointer}
+.opts button.ok{background:#1C6B42; border-color:#2E9A61}
+.opts button.bad{background:#7A1F1F; border-color:#A83A3A}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.08}}
+.blink{animation:blink 1s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.blink{animation:none}}
+.trmodes{display:flex; gap:6px; margin:4px 0 10px}
+.trmodes button{background:#14293B; border:1px solid #2B465B; color:#E8F0F5; border-radius:6px; padding:5px 14px; cursor:pointer}
+.trmodes button[aria-pressed="true"]{background:#E8F0F5; color:#06111C}
+.trainer .fb{min-height:3em; margin-top:10px; font-size:.95rem}
+.trainer .nx{margin-top:6px; background:#E8F0F5; color:#06111C; border:0; border-radius:6px; padding:8px 16px; cursor:pointer; font-weight:600}
+.score{font-family:var(--cond); font-size:1.1rem; opacity:.8}
+
+/* flashcards */
+.flash{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; margin:18px 0}
+.fc{perspective:800px; height:250px; cursor:pointer; border:0; background:none; padding:0}
+.fc .in{display:block; position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d}
+.fc[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute; inset:0; backface-visibility:hidden; border:1px solid var(--line); border-radius:8px; background:var(--surface); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; text-align:center}
+.fc .b{transform:rotateY(180deg); font-size:.88rem; justify-content:flex-start; text-align:left}
+.fc .b b{font-family:var(--cond); font-size:1.1rem; display:block; margin-bottom:4px}
+.fc .f span{font-size:.85rem; color:var(--muted)}
+
+/* calc */
+.calc{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; align-items:end}
+.calc label{font-size:.88rem; color:var(--muted); display:flex; flex-direction:column; gap:4px}
+.calc input,.calc select{font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); width:100%}
+.out{margin-top:12px; font-size:1.05rem}
+.out b{font-family:var(--cond); font-size:1.4rem}
+
+/* wind rose */
+.rose text{font-family:var(--cond); cursor:pointer}
+.rose g.w:hover circle, .rose g.w.on circle{fill:var(--magenta)}
+.rose g.w.on text.lbl{fill:#fff}
+.windinfo{min-height:7em}
+
+/* quiz */
+.q{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin:12px 0}
+.q p{margin:0 0 8px; font-weight:500}
+.q .a{display:grid; gap:6px}
+.q .a button{text-align:left; border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:8px 12px; cursor:pointer}
+.q .a button.ok{background:var(--stbd); color:#fff; border-color:var(--stbd)}
+.q .a button.bad{background:var(--port); color:#fff; border-color:var(--port)}
+.q .ex{font-size:.92rem; color:var(--muted); margin-top:8px}
+.btn{background:var(--magenta); color:#fff; border:0; border-radius:6px; padding:10px 18px; cursor:pointer; font-weight:600}
+.quizbar{display:flex; gap:16px; align-items:center; flex-wrap:wrap; position:sticky; top:env(safe-area-inset-top,0px); background:var(--paper); padding:10px 0; z-index:5}
+
+footer{padding:40px 48px 60px; color:var(--muted); font-size:.9rem}
+footer p{max-width:1080px; margin-left:auto; margin-right:auto}
+
+@media (max-width: 900px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:fixed; inset:0 auto 0 0; width:min(86vw,320px); z-index:30; transform:translateX(-105%); transition:transform .25s; padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+  nav.side.open{transform:none; box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .topbar{display:flex; position:sticky; top:0; z-index:20; align-items:center; gap:12px; padding:10px 16px; padding-top:calc(env(safe-area-inset-top,0px) + 10px); background:var(--surface); border-bottom:1px solid var(--line)}
+  .topbar button{border:1px solid var(--line); background:transparent; border-radius:6px; padding:6px 12px; cursor:pointer}
+  .topbar b{font-family:var(--cond); font-size:1.15rem}
+  .hero,section.topic,footer{padding-left:20px; padding-right:20px}
+  section.topic{padding-top:40px; padding-bottom:40px}
+  h2{font-size:1.8rem}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:25; background:var(--surface)}
+  .quizbar{top:calc(env(safe-area-inset-top,0px) + 52px)}
+}
+/* ---------- chart work ---------- */
+.crop{width:100%; max-width:var(--cw,100%); aspect-ratio:var(--ar); background-repeat:no-repeat; border:1px solid var(--line); border-radius:6px; background-color:#fff}
+.sym{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin:18px 0}
+.sym .card{display:flex; flex-direction:column; gap:10px}
+.anat{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start}
+@media (max-width:700px){.anat{grid-template-columns:1fr}}
+.kar td:first-child{padding:6px 8px}
+.kar td:nth-child(2){font-family:var(--cond); font-size:1.15rem; font-weight:600; white-space:nowrap}
+.kar svg{display:block; width:220px; height:auto}
+.kar button{border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:4px 10px; cursor:pointer}
+.kgrid{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; align-items:start; margin-top:14px}
+@media (max-width:760px){.kgrid{grid-template-columns:1fr}}
+.ksteps ol{padding-left:22px; margin:6px 0}
+.ksteps li{margin:6px 0}
+.ksteps .big{font-family:var(--cond); font-size:1.5rem; font-weight:700}
+.ksteps .hint{font-size:.92rem; color:var(--muted); background:var(--paper); border-radius:6px; padding:8px 10px; margin-top:10px}
+.scen .bar button{border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:6px 10px; cursor:pointer; font-size:.9rem}
+.scen .bar button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+#scSvg g:focus:not(:focus-visible){outline:none}
+.lamp{display:flex; gap:18px; align-items:center; flex-wrap:wrap; background:var(--night); color:#E8F0F5; border-radius:8px; padding:16px; margin:16px 0}
+.lamp .bulb{width:56px; height:56px; border-radius:50%; background:#16222e; box-shadow:none; flex:none; transition:background .06s, box-shadow .06s}
+.lamp .bulb.on{box-shadow:0 0 22px 8px currentColor}
+.lamp select{font:inherit; padding:7px 10px; border-radius:6px; border:1px solid #2B465B; background:#14293B; color:#E8F0F5; width:100%; max-width:100%}
+.lamp .exp{flex:1 1 260px; font-size:.95rem; min-width:0}
+.lamp svg{width:100%; max-width:520px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0}
+.chips span{background:var(--chip); border-radius:4px; padding:2px 8px; font-size:.9rem}
+.wb{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px; margin:24px 0}
+.wb h3{margin-top:0}
+.asked{display:inline-block; vertical-align:middle; font-family:var(--font); font-size:.72rem; font-weight:600; letter-spacing:.02em; color:#fff; background:var(--magenta); border-radius:12px; padding:2px 9px; margin-left:6px}
+.wbhead{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+.wb.full{position:fixed; inset:0; z-index:200; margin:0; border-radius:0; border:0; padding:10px 12px; padding-top:calc(env(safe-area-inset-top,0px) + 10px); padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px); display:grid; grid-template-columns:minmax(0,1fr) 380px; grid-template-rows:auto minmax(0,1fr); gap:6px 14px}
+.wb.full .wbtop{grid-column:1 / -1; min-width:0}
+.wb.full .wbside,.wb.full .viewer{min-width:0}
+.wb.full .wbtop .bar{margin-bottom:4px}
+.wb.full .viewer{grid-column:1; grid-row:2; height:auto; min-height:0}
+.wb.full .wbside{grid-column:2; grid-row:2; overflow-y:auto; min-height:0; padding-right:4px}
+.wb.full .wbside .task{margin-top:10px}
+@media (max-width:900px){.wb.full{grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) minmax(0,34%)}.wb.full .viewer{grid-row:2}.wb.full .wbside{grid-column:1; grid-row:3}.wb.full .wbhead{margin-bottom:4px}.wb.full .wbhead h3{display:none}.wb.full .wbtop .bar{flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px}.wb.full .wbtop .bar button,.wb.full .wbtop .bar label{white-space:nowrap; flex:none}.wb.full #wbFull{width:100%}}
+body.wbopen{overflow:hidden}
+.bar{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px}
+.bar button{border:1px solid var(--line); background:var(--paper); border-radius:6px; padding:6px 10px; cursor:pointer; font-size:.9rem}
+.bar button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+.bar label{font-size:.88rem; display:inline-flex; gap:6px; align-items:center; margin-left:auto}
+.viewer{position:relative; height:min(72vh,680px); overflow:hidden; background:#dfe7ea; border-radius:8px; touch-action:none; cursor:crosshair; user-select:none}
+.viewer img{position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; pointer-events:none; max-width:none; image-rendering:auto}
+.viewer svg.ov{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.viewer .zoom{position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:4px}
+.viewer .zoom button{width:38px; height:38px; border-radius:6px; border:1px solid #9bb; background:#fff; color:#10283D; font-size:1.2rem; cursor:pointer}
+.readout{position:absolute; left:10px; bottom:10px; background:rgba(16,40,61,.88); color:#fff; padding:5px 10px; border-radius:6px; font-size:.88rem; font-variant-numeric:tabular-nums; pointer-events:none}
+.readout[hidden]{display:none}
+.loading{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#10283D; font-size:1rem}
+.wbpanel{margin-top:10px; display:grid; gap:10px}
+.wbpanel .row{display:flex; flex-wrap:wrap; gap:10px; align-items:end}
+.wbpanel label{font-size:.85rem; color:var(--muted); display:flex; flex-direction:column; gap:3px}
+.wbpanel input{font:inherit; width:7.5em; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink)}
+.wbpanel .res{font-size:1rem; background:var(--paper); border-radius:6px; padding:10px 12px; border:1px solid var(--line)}
+.wbpanel .res b{font-family:var(--cond); font-size:1.25rem}
+.btn2{border:1px solid var(--ink); background:var(--ink); color:var(--paper); border-radius:6px; padding:7px 14px; cursor:pointer; font-weight:600}
+.btn3{border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:6px; padding:7px 14px; cursor:pointer}
+.chartinfo{font-size:.9rem; color:var(--muted); margin-top:8px}
+.task{border-top:1px solid var(--line); margin-top:14px; padding-top:12px}
+.task .prompt{font-weight:500; margin:8px 0}
+.task .fb{margin-top:8px; font-size:.95rem}
+.task .fb.ok{color:var(--stbd)}
+#scFb.ok{color:var(--stbd)} #scFb.bad{color:var(--port)} .task .fb.bad{color:var(--port)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--magenta)"/></marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--ink)"/></marker>
+  <g id="boat"><path d="M0 -26 C10 -14 11 6 9 22 L-9 22 C-11 6 -10 -14 0 -26 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="-7" cy="-6" r="3" fill="var(--port)"/><circle cx="7" cy="-6" r="3" fill="var(--stbd)"/></g>
+</defs></svg>
+<div class="topbar"><button id="menuBtn" aria-controls="side" aria-expanded="false">Teme</button><b>Voditelj brodice B</b></div>
+<div class="layout">
+<nav class="side" id="side" aria-label="Teme">
+  <div class="brand">Voditelj brodice B<small>Priručnik za ispit u lučkoj kapetaniji</small></div>
+  <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">0 od 0 tema naučeno</span></div>
+  <ol id="toc"></ol>
+  <div class="theme" role="group" aria-label="Tema prikaza">
+    <button data-t="auto" aria-pressed="true">Auto</button><button data-t="light" aria-pressed="false">Svijetlo</button><button data-t="dark" aria-pressed="false">Tamno</button>
+  </div>
+</nav>
+<main>
+<header class="hero">
+  <svg class="contours" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M820 0 C860 80 900 120 1010 150 C1100 175 1150 220 1200 240 L1200 0 Z" fill="var(--land)"/>
+    <path d="M820 0 C860 80 900 120 1010 150 C1100 175 1150 220 1200 240" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+    <path d="M760 0 C800 110 860 170 990 200 C1090 222 1150 270 1200 300" fill="none" stroke="var(--sea2)" stroke-width="2"/>
+    <path d="M690 0 C730 140 800 220 960 255 C1070 280 1140 330 1200 360" fill="none" stroke="var(--sea2)" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M600 0 C650 170 740 270 930 315 C1050 342 1130 390 1200 420" fill="none" stroke="var(--sea2)" stroke-width="1.5" stroke-dasharray="2 6"/>
+    <g class="depth"><text x="980" y="228">5</text><text x="905" y="282">10</text><text x="860" y="338">20</text><text x="1060" y="310">12</text><text x="700" y="330">34</text><text x="560" y="260">41</text></g>
+    <g transform="translate(1040 110)"><circle r="5" fill="var(--magenta)"/><path d="M0 0 L36 -40 A54 54 0 0 1 52 -14 Z" fill="var(--magenta)" opacity=".35"/></g>
+    <g transform="translate(980 330)" stroke="var(--ink)" fill="none" stroke-width="1.2" opacity=".7"><circle r="46"/><circle r="38" stroke-dasharray="1 4"/><path d="M0 -58 L6 -10 L0 0 L-6 -10 Z" fill="var(--ink)"/><text y="-62" text-anchor="middle" font-family="Barlow Condensed" font-size="14" fill="var(--ink)" stroke="none">sjever</text></g>
+  </svg>
+  <div class="inner">
+    <h1>Voditelj brodice B</h1>
+    <p class="lead">Sve teme za ispit na jednom mjestu, s crtežima, interaktivnim vježbama i kvizom. Označi temu kao naučenu kad je svladaš, napredak se sprema u tvom pregledniku.</p>
+    <div class="countdown" id="countdown" hidden><b id="cdDays">0</b><span id="cdTxt">dana do ispita 27. studenoga 2026.</span></div>
+  </div>
+</header>
+
+<section class="topic" id="ispit" data-title="Ispit i plan učenja"><div class="wrap">
+<header><h2>Ispit i plan učenja</h2></header>
+<p class="intro">Što dozvola kategorije B pokriva, kako izgleda ispit i kako rasporediti učenje u zadnjih pet dana.</p>
+<div class="cols">
+  <div class="card"><h4>Što smiješ voziti</h4><p>Brodice i jahte za osobne potrebe do 30 bruto tona, bez ograničenja snage motora. Bruto tonaža je mjera unutarnjeg volumena plovila, a ne njegove težine.</p></div>
+  <div class="card"><h4>Tko ispituje</h4><p>Ispitno povjerenstvo lučke kapetanije: predsjednik i dva člana. Pitanja pokrivaju propise, izbjegavanje sudara, svjetla, oznake, navigaciju, meteorologiju i sigurnost.</p></div>
+  <div class="card"><h4>Što ponijeti</h4><p>Osobnu iskaznicu, potvrdu o uplati pristojbe i, ako je traže, liječničko uvjerenje. Popis potvrdi u kapetaniji gdje polažeš.</p></div>
+</div>
+<div class="key"><strong>Provjeri oblik ispita</strong>Ministarstvo je najavilo novi pravilnik s računalnim dijelom ispita i obveznom praktičnom plovidbom za kategoriju B. Prije ispita provjeri u kapetaniji ili kod škole koji se oblik primjenjuje na tvom roku.</div>
+<h3>Plan za pet dana</h3>
+<ol class="steps">
+  <li><b>Prvi dan:</b> dijelovi brodice, propisi o udaljenosti od obale, oprema i dokumenti.</li>
+  <li><b>Drugi dan:</b> pravila o izbjegavanju sudara i svjetla. Odradi trenažer svjetala dok ne pogađaš 10 od 10.</li>
+  <li><b>Treći dan:</b> oznake na moru (lateralne, kardinalne, ostale) s karticama, zatim zvučni signali.</li>
+  <li><b>Četvrti dan:</b> karta, nautička milja, kompas i računanje kursa, meteorologija i vjetrovi Jadrana.</li>
+  <li><b>Peti dan:</b> sigurnost, poziv u pomoć, čovjek u moru, sidrenje. Riješi cijeli kviz dvaput.</li>
+</ol>
+</div></section>
+
+<section class="topic" id="brodica" data-title="Brodica i njezini dijelovi"><div class="wrap">
+<header><h2>Brodica i njezini dijelovi</h2></header>
+<p class="intro">Osnovno nazivlje koje povjerenstvo očekuje da znaš bez razmišljanja.</p>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Brodica odozgo s oznakama pramca, krme, lijevog i desnog boka">
+  <rect width="720" height="300" fill="var(--sea)" rx="6"/>
+  <path d="M120 150 C120 100 160 95 230 92 L470 92 C560 95 620 120 650 150 C620 180 560 205 470 208 L230 208 C160 205 120 200 120 150 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+  <rect x="300" y="118" width="120" height="64" rx="8" fill="var(--chip)" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="120" y1="150" x2="650" y2="150" stroke="var(--muted)" stroke-dasharray="4 5"/>
+  <path d="M120 92 L120 208" stroke="var(--ink)" stroke-width="2.5"/>
+  <circle cx="560" cy="112" r="7" fill="var(--port)"/><circle cx="560" cy="188" r="7" fill="var(--stbd)"/>
+  <g font-family="Barlow Condensed" font-size="20" fill="var(--ink)">
+    <text x="660" y="140">pramac</text><text x="20" y="145">krma</text>
+    <text x="330" y="60" fill="var(--port)" font-weight="600">lijevi bok (babord)</text>
+    <text x="330" y="250" fill="var(--stbd)" font-weight="600">desni bok (dešno)</text>
+    <text x="318" y="155" font-size="16">kokpit</text>
+    <text x="400" y="145" font-size="14" fill="var(--muted)">uzdužnica</text>
+  </g>
+  <path d="M650 260 L700 260" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="560" y="265" font-family="Barlow" font-size="14" fill="var(--muted)">smjer plovidbe</text>
+</svg>
+<figcaption>Gledano odozgo, lice prema pramcu: lijevo je lijevi bok (crveno bočno svjetlo), desno je desni bok (zeleno svjetlo).</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Brodica sa strane: trup, gaz, nadvođe, kobilica, kormilo, vijak">
+  <rect width="720" height="300" fill="var(--paper)"/>
+  <rect y="170" width="720" height="130" fill="var(--sea)"/>
+  <line x1="0" y1="170" x2="720" y2="170" stroke="var(--sea2)" stroke-width="3"/>
+  <path d="M110 110 L600 110 L660 100 C640 160 610 200 540 210 L170 210 C140 205 120 190 110 150 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+  <path d="M170 210 L540 210 L520 222 L190 222 Z" fill="var(--ink)"/>
+  <rect x="300" y="72" width="150" height="38" rx="6" fill="var(--chip)" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M140 205 L140 245 L118 245 L118 212" fill="var(--muted)" stroke="var(--ink)" stroke-width="1.5"/>
+  <g transform="translate(170 232)"><ellipse rx="6" ry="16" fill="var(--ink)"/><line x1="6" y1="0" x2="40" y2="-12" stroke="var(--ink)" stroke-width="3"/></g>
+  <line x1="680" y1="100" x2="680" y2="170" stroke="var(--magenta)" stroke-width="2"/><line x1="680" y1="170" x2="680" y2="222" stroke="var(--port)" stroke-width="2"/>
+  <g font-family="Barlow Condensed" font-size="18" fill="var(--ink)">
+    <text x="575" y="95">paluba</text><text x="350" y="64">kabina</text><text x="340" y="160">trup</text>
+    <text x="300" y="245">kobilica</text><text x="60" y="270">kormilo (list)</text><text x="185" y="275">brodski vijak</text>
+    <text x="688" y="140" fill="var(--magenta)">nadvođe</text><text x="688" y="202" fill="var(--port)">gaz</text>
+    <text x="20" y="165" font-size="15" fill="var(--muted)">vodna linija</text>
+  </g>
+</svg>
+<figcaption>Gaz je dubina od vodne linije do najdubljeg dijela trupa. Nadvođe je visina od vodne linije do palube.</figcaption>
+</figure>
+<div class="cols">
+  <div class="card"><h4>Pramčano i krmeno</h4><p>Sve prema pramcu je „naprijed“, prema krmi „krmeno“. Bok je bočni dio trupa između njih.</p></div>
+  <div class="card"><h4>Privjetrina i zavjetrina</h4><p>Privjetrinska strana je ona na koju puše vjetar. Zavjetrinska je suprotna, zaštićena strana.</p></div>
+  <div class="card"><h4>Bitva i cima</h4><p>Bitva je okov na palubi za vezivanje konopa. Konop za vezivanje broda zove se cima.</p></div>
+  <div class="card"><h4>Vrste pogona</h4><p>Izvanbrodski motor visi na krmi i okreće se cijeli. Unutrašnji motor pokreće vijak preko osovine, a smjer daje kormilo.</p></div>
+</div>
+</div></section>
+
+<section class="topic" id="propisi" data-title="Propisi i udaljenost od obale"><div class="wrap">
+<header><h2>Propisi i udaljenost od obale</h2></header>
+<p class="intro">Najčešća pitanja i najčešći prekršaji ljeti: koliko blizu obale smiješ i kojom brzinom.</p>
+<figure>
+<svg viewBox="0 0 720 360" role="img" aria-label="Pojasevi uz obalu: do 50 metara zabrana za motorne brodice, do 150 metara najviše 5 čvorova, od 150 do 300 metara najviše 8 čvorova, iza 300 metara glisiranje dozvoljeno">
+  <rect width="720" height="360" fill="var(--sea)"/>
+  <rect x="0" width="70" height="360" fill="var(--land)"/>
+  <path d="M70 0 L70 360" stroke="var(--ink)" stroke-width="2"/>
+  <rect x="70" width="70" height="300" fill="var(--port)" opacity=".22"/>
+  <rect x="140" width="150" height="300" fill="var(--yellow)" opacity=".28"/>
+  <rect x="290" width="200" height="300" fill="var(--yellow)" opacity=".14"/>
+  <rect x="490" width="230" height="300" fill="var(--stbd)" opacity=".14"/>
+  <g stroke="var(--ink)" stroke-dasharray="5 5"><line x1="140" y1="0" x2="140" y2="300"/><line x1="290" y1="0" x2="290" y2="300"/><line x1="490" y1="0" x2="490" y2="300"/></g>
+  <g font-family="Barlow Condensed" fill="var(--ink)" text-anchor="middle">
+    <text x="35" y="190" font-size="18" transform="rotate(-90 35 190)">obala</text>
+    <text x="105" y="40" font-size="17">0–50</text><text x="105" y="60" font-size="14">metara</text>
+    <text x="215" y="40" font-size="17">50–150 metara</text>
+    <text x="390" y="40" font-size="17">150–300 metara</text>
+    <text x="605" y="40" font-size="17">iza 300 metara</text>
+    <text x="105" y="120" font-size="15">motorne</text><text x="105" y="137" font-size="15">brodice</text><text x="105" y="154" font-size="15">ne smiju</text><text x="105" y="171" font-size="15">(osim</text><text x="105" y="188" font-size="15">pristajanja)</text>
+    <text x="215" y="130" font-size="34" font-weight="700">5</text><text x="215" y="152" font-size="15">čvorova najviše</text>
+    <text x="390" y="130" font-size="34" font-weight="700">8</text><text x="390" y="152" font-size="15">čvorova najviše</text>
+    <text x="605" y="130" font-size="22" font-weight="700">glisiranje</text><text x="605" y="152" font-size="15">dozvoljeno ako nije zabranjeno</text>
+  </g>
+  <g transform="translate(600 230)"><circle r="44" fill="none" stroke="var(--port)" stroke-width="2" stroke-dasharray="4 4"/><circle r="7" fill="var(--port)"/><rect x="-2" y="-28" width="4" height="22" fill="var(--ink)"/><path d="M2 -28 L18 -22 L2 -16 Z" fill="var(--port)"/></g>
+  <text x="600" y="292" font-family="Barlow Condensed" font-size="14" text-anchor="middle" fill="var(--ink)">ronilac: obiđi najmanje 50 metara</text>
+  <rect y="300" width="720" height="60" fill="var(--surface)"/>
+  <text x="20" y="326" font-family="Barlow" font-size="14" fill="var(--ink)">Od ograde uređene plaže drži najmanje 50 metara, od prirodne plaže 150 metara.</text>
+  <text x="20" y="347" font-family="Barlow" font-size="14" fill="var(--ink)">Jahte ne smiju bliže obali od 150 metara, brodovi od 300 metara. Brodice na vesla smiju i bliže od 50 metara.</text>
+</svg>
+<figcaption>Brojevi vrijede ako lokalnim propisom kapetanije nije drugačije određeno.</figcaption>
+</figure>
+<div class="key"><strong>Zapamti brojeve</strong>
+<ul>
+  <li>Do 150 metara od obale najviše 5 čvorova, od 150 do 300 metara najviše 8 čvorova.</li>
+  <li>Glisirati se smije tek iza 300 metara od obale.</li>
+  <li>Motorne brodice i jedrilice ne smiju bliže obali od 50 metara, osim pri pristajanju i isplovljavanju.</li>
+  <li>Ronioca označava crveno-bijela plutača ili zastava, svako plovilo ga obilazi na najmanje 50 metara.</li>
+  <li>Kupači se na prirodnoj plaži smiju udaljiti do 100 metara od obale.</li>
+  <li>Kod brzine veće od 20 čvorova voditelj nosi sigurnosnu narukvicu (prekidač motora), a osobe na otvorenom dijelu prsluke.</li>
+</ul></div>
+<h3>Ostale obveze voditelja</h3>
+<div class="cols">
+  <div class="card"><h4>Alkohol</h4><p>Voditelj ne smije upravljati brodicom pod utjecajem alkohola, droga ili lijekova koji smanjuju sposobnost. Kazne su visoke, a kapetanija može oduzeti uvjerenje.</p></div>
+  <div class="card"><h4>Pomoć na moru</h4><p>Svaki voditelj je dužan pružiti pomoć osobi u opasnosti na moru ako time ne dovodi u ozbiljnu opasnost svoju brodicu i ljude na njoj.</p></div>
+  <div class="card"><h4>Pomorska nezgoda</h4><p>Sudar, nasukanje, požar ili ozljedu treba bez odgađanja prijaviti najbližoj lučkoj kapetaniji ili ispostavi.</p></div>
+  <div class="card"><h4>Broj osoba</h4><p>Na brodici ne smije biti više osoba ni tereta od dopuštenog u dozvoli za plovidbu.</p></div>
+</div>
+</div></section>
+
+<section class="topic" id="oprema" data-title="Dokumenti i oprema"><div class="wrap">
+<header><h2>Dokumenti i oprema</h2></header>
+<p class="intro">Što mora biti na brodici prije isplovljavanja. Točan popis opreme ovisi o duljini brodice i području plovidbe upisanom u dozvolu.</p>
+<h3>Dokumenti na brodici</h3>
+<div class="cols">
+  <div class="card"><h4>Dozvola za plovidbu</h4><p>Isprava brodice: oznaka, vlasnik, dopušteni broj osoba, područje plovidbe i motor.</p></div>
+  <div class="card"><h4>Uvjerenje voditelja brodice</h4><p>Tvoja „vozačka“. Mora odgovarati kategoriji i namjeni brodice.</p></div>
+  <div class="card"><h4>Polica osiguranja</h4><p>Obvezno osiguranje od odgovornosti za brodice s motorom iznad propisane snage.</p></div>
+  <div class="card"><h4>Oznaka brodice</h4><p>Slovni dio (luka upisa) i broj iz očevidnika, ispisani na oba boka pramca.</p></div>
+</div>
+<h3>Oprema za sigurnost</h3>
+<figure>
+<svg viewBox="0 0 720 210" role="img" aria-label="Osnovna oprema: prsluk, kolut za spašavanje, vatrogasni aparat, sidro, vesla, baklje, svjetiljka, kutija prve pomoći, vjedro">
+  <rect width="720" height="210" fill="var(--surface)"/>
+  <g font-family="Barlow Condensed" font-size="15" fill="var(--ink)" text-anchor="middle">
+    <g transform="translate(60 80)"><path d="M-24 -40 L-8 -40 L0 -28 L8 -40 L24 -40 L28 30 L-28 30 Z" fill="#F57C00" stroke="var(--ink)" stroke-width="1.5"/><line x1="-20" y1="0" x2="20" y2="0" stroke="#fff" stroke-width="4"/><text y="62">prsluk za svaku</text><text y="78">osobu</text></g>
+    <g transform="translate(155 80)"><circle r="32" fill="#E53935"/><circle r="15" fill="var(--surface)"/><g stroke="#fff" stroke-width="8"><line x1="0" y1="-32" x2="0" y2="-16"/><line x1="0" y1="32" x2="0" y2="16"/><line x1="-32" y1="0" x2="-16" y2="0"/><line x1="32" y1="0" x2="16" y2="0"/></g><text y="62">kolut za</text><text y="78">spašavanje</text></g>
+    <g transform="translate(245 80)"><rect x="-13" y="-30" width="26" height="62" rx="8" fill="#C62828"/><rect x="-6" y="-42" width="12" height="12" fill="var(--ink)"/><path d="M6 -38 L22 -46" stroke="var(--ink)" stroke-width="3"/><text y="62">vatrogasni</text><text y="78">aparat</text></g>
+    <g transform="translate(330 80)" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="0" y1="-36" x2="0" y2="28"/><line x1="-14" y1="-24" x2="14" y2="-24"/><path d="M-26 10 C-22 30 22 30 26 10"/><circle cx="0" cy="-40" r="5"/><text y="62" fill="var(--ink)" stroke="none">sidro s</text><text y="78" fill="var(--ink)" stroke="none">konopom</text></g>
+    <g transform="translate(415 80)"><g stroke="var(--ink)" stroke-width="4"><line x1="-16" y1="-36" x2="10" y2="26"/><line x1="16" y1="-36" x2="-10" y2="26"/></g><ellipse cx="11" cy="28" rx="6" ry="12" fill="var(--muted)" transform="rotate(-22 11 28)"/><ellipse cx="-11" cy="28" rx="6" ry="12" fill="var(--muted)" transform="rotate(22 -11 28)"/><text y="62">vesla ili</text><text y="78">pomoćni pogon</text></g>
+    <g transform="translate(500 80)"><rect x="-18" y="-30" width="10" height="50" fill="#D32F2F"/><rect x="-4" y="-30" width="10" height="50" fill="#D32F2F"/><rect x="10" y="-30" width="10" height="50" fill="#F57C00"/><g fill="#FFB300"><circle cx="-13" cy="-36" r="5"/><circle cx="1" cy="-36" r="5"/></g><text y="62">baklje i</text><text y="78">dimni signal</text></g>
+    <g transform="translate(585 80)"><rect x="-26" y="-20" width="52" height="40" rx="4" fill="#2E7D32"/><g stroke="#fff" stroke-width="6"><line x1="0" y1="-11" x2="0" y2="11"/><line x1="-11" y1="0" x2="11" y2="0"/></g><text y="62">kutija prve</text><text y="78">pomoći</text></g>
+    <g transform="translate(665 80)"><rect x="-10" y="-14" width="34" height="22" rx="4" fill="var(--ink)"/><path d="M-10 -18 L-30 -26 L-30 12 L-10 4 Z" fill="var(--yellow)"/><text y="62">svjetiljka,</text><text y="78">zviždaljka, vjedro</text></g>
+  </g>
+</svg>
+<figcaption>Brodica brža od 20 čvorova mora imati i reflektor za radar, kako bi je veći brodovi vidjeli na radaru.</figcaption>
+</figure>
+<div class="key"><strong>Prije svakog isplovljavanja</strong>Provjeri vremensku prognozu, gorivo (pravilo trećina: trećina za odlazak, trećina za povratak, trećina rezerve), ispravnost motora i hlađenja, opremu i kaži nekome na kopnu kamo ideš i kad se vraćaš.</div>
+</div></section>
+
+<section class="topic" id="sudari" data-title="Izbjegavanje sudara"><div class="wrap">
+<header><h2>Izbjegavanje sudara</h2></header>
+<p class="intro">Pravila COLREG (Međunarodna pravila o izbjegavanju sudara na moru) vrijede na cijelom moru. Na ispitu gotovo uvijek dobiješ pitanje „tko ima prednost“.</p>
+<h3>Tri osnovne situacije između dva motorna broda</h3>
+<div class="tabs" role="tablist" data-group="sit">
+  <button role="tab" aria-selected="true" data-p="sit1">Pramac u pramac</button>
+  <button role="tab" aria-selected="false" data-p="sit2">Križanje kurseva</button>
+  <button role="tab" aria-selected="false" data-p="sit3">Prestizanje</button>
+</div>
+<figure>
+<div class="panel" id="sit1">
+<svg viewBox="0 0 720 300" role="img" aria-label="Dva broda plove jedan prema drugom, oba skreću desno i mimoilaze se lijevim bokovima">
+  <rect width="720" height="300" fill="var(--sea)" rx="6"/>
+  <use href="#boat" transform="translate(150 150) rotate(90)"/>
+  <use href="#boat" transform="translate(570 150) rotate(-90)"/>
+  <path d="M185 150 C260 150 300 185 360 190 C420 195 470 205 540 210" fill="none" stroke="var(--magenta)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#am)"/>
+  <path d="M535 150 C460 150 420 115 360 110 C300 105 250 95 180 90" fill="none" stroke="var(--magenta)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#am)"/>
+  <g font-family="Barlow Condensed" font-size="17" fill="var(--ink)"><text x="110" y="200">brod A</text><text x="545" y="200">brod B</text><text x="250" y="270">Oba skreću udesno i mimoilaze se lijevim bokovima (crveno uz crveno).</text></g>
+</svg>
+</div>
+<div class="panel" id="sit2" hidden>
+<svg viewBox="0 0 720 320" role="img" aria-label="Brod A vidi brod B sa svoje desne strane i mora ustupiti put skretanjem udesno iza krme broda B">
+  <rect width="720" height="320" fill="var(--sea)" rx="6"/>
+  <use href="#boat" transform="translate(300 260)"/>
+  <use href="#boat" transform="translate(560 110) rotate(-90)"/>
+  <path d="M300 225 C320 195 420 185 520 172 C590 162 630 150 650 128" fill="none" stroke="var(--magenta)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#am)"/>
+  <path d="M300 225 L300 60" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 5"/>
+  <path d="M525 110 L180 110" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M300 260 L540 120" stroke="var(--port)" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <g font-family="Barlow Condensed" font-size="17" fill="var(--ink)">
+    <text x="250" y="305">brod A ustupa put</text><text x="585" y="90">brod B zadržava</text><text x="585" y="108">kurs i brzinu</text>
+    <text x="410" y="215" fill="var(--port)">A vidi crveno svjetlo broda B</text>
+  </g>
+</svg>
+</div>
+<div class="panel" id="sit3" hidden>
+<svg viewBox="0 0 720 300" role="img" aria-label="Brod koji prestiže dolazi iz krmenog sektora i mora se držati podalje bez obzira na to s koje strane prestiže">
+  <rect width="720" height="300" fill="var(--sea)" rx="6"/>
+  <path d="M470 150 L344 455 A330 330 0 0 1 344 -155 Z" fill="var(--surface)" opacity=".55"/>
+  <use href="#boat" transform="translate(470 150) rotate(90)"/>
+  <use href="#boat" transform="translate(170 175) rotate(90)"/>
+  <path d="M205 175 C300 170 330 200 420 205 C500 210 560 200 640 185" fill="none" stroke="var(--magenta)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#am)"/>
+  <g font-family="Barlow Condensed" font-size="17" fill="var(--ink)">
+    <text x="440" y="120">prestizani brod</text><text x="110" y="220">brod koji prestiže</text>
+    <text x="250" y="60">krmeni sektor: 22,5° iza poprečnice na svaku stranu</text>
+    <text x="150" y="275">Tko prestiže uvijek se drži podalje, čak i ako je jedrilica.</text>
+  </g>
+</svg>
+</div>
+</figure>
+<div class="key"><strong>Pravilo crveno i zeleno</strong>Ako drugom brodu vidiš crveno bočno svjetlo (lijevi bok), on ti je s desne strane i ti ustupaš put. Ako mu vidiš zeleno, ti zadržavaš kurs i brzinu. Kratko: crveno, stani i propusti, zeleno, nastavi oprezno.</div>
+<h3>Redoslijed prednosti</h3>
+<p>Brod niže na popisu ustupa put brodu višem na popisu, osim kod prestizanja i u uskim kanalima.</p>
+<div class="tbl"><table>
+<tr><th>Prednost</th><th>Plovilo</th><th>Primjer</th></tr>
+<tr><td class="mono">1</td><td>Brod koji ne može manevrirati</td><td>Kvar kormila ili motora</td></tr>
+<tr><td class="mono">2</td><td>Brod ograničene sposobnosti manevriranja</td><td>Polaganje kabela, jaružanje, ronilački radovi</td></tr>
+<tr><td class="mono">3</td><td>Brod ograničen gazom</td><td>Veliki brod koji ne može izaći iz dubokog kanala</td></tr>
+<tr><td class="mono">4</td><td>Ribarski brod u ribolovu</td><td>Koćarica ili brod s mrežama</td></tr>
+<tr><td class="mono">5</td><td>Jedrilica pod jedrima</td><td>Jedrilica bez upaljenog motora</td></tr>
+<tr><td class="mono">6</td><td>Motorni brod</td><td>Tvoja motorna brodica, a i jedrilica koja plovi na motor</td></tr>
+</table></div>
+<h3>Primjeri: tko prolazi prvi? <span class="asked">★ pitano na ispitu</span></h3>
+<p style="margin-top:0;font-size:.95rem;color:var(--muted)">Na ispitu su pitali tri para: dva motorna broda, jedrilica i motorni brod, ribarski brod i jedrilica.</p>
+<p>Odaberi situaciju, odluči koji brod prolazi prvi, pa provjeri. Rješenje pokazuje redoslijed, tko ustupa put i kako. Kad je u igri više od dva broda, pravilo se primjenjuje na svaki par posebno.</p>
+<div class="scen">
+  <div class="bar" id="scBtns"></div>
+  <figure style="margin-top:8px">
+    <svg id="scSvg" viewBox="0 0 720 420" role="img" aria-label="Situacija izbjegavanja sudara"></svg>
+    <figcaption id="scLegend">Klikni brod koji prolazi prvi, pa sljedećeg. Svaki točno odabran brod krene i ostavi trag: zeleni za brod s prednošću, ljubičasti za brodove koji ustupaju put, crveni za brod koji krši pravila. Isprekidano je planirani kurs.</figcaption>
+  </figure>
+  <p class="prompt" id="scQ" style="font-weight:600"></p>
+  <div class="fb" id="scFb" aria-live="polite" style="min-height:1.4em"></div>
+  <ol class="steps" id="scSteps"></ol>
+  <div class="bar"><button type="button" id="scPlay" class="btn3">↺ Ispočetka</button><button type="button" id="scAutoBtn" class="btn3">▶ Pokaži cijelo rješenje</button></div>
+  <div id="scAns" class="key" hidden></div>
+</div>
+<h3>Dvije jedrilice</h3>
+<figure>
+<svg viewBox="0 0 720 330" role="img" aria-label="Pravila za dvije jedrilice: lijeve uzde ustupaju desnim, a privjetrinska ustupa zavjetrinskoj">
+  <rect width="720" height="330" fill="var(--sea)" rx="6"/>
+  <line x1="360" y1="10" x2="360" y2="320" stroke="var(--line)" stroke-width="2"/>
+  <defs><g id="sb"><path d="M0 -26 C10 -14 11 6 9 22 L-9 22 C-11 6 -10 -14 0 -26 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><circle cx="0" cy="-8" r="2.5" fill="var(--ink)"/></g></defs>
+  <g stroke="var(--ink)" stroke-width="2"><line x1="180" y1="30" x2="180" y2="72" marker-end="url(#ar)"/><line x1="540" y1="30" x2="540" y2="72" marker-end="url(#ar)"/></g>
+  <g font-family="Barlow Condensed" font-size="15" fill="var(--ink)"><text x="190" y="50">vjetar</text><text x="550" y="50">vjetar</text></g>
+  <g transform="translate(90 170) rotate(90)"><use href="#sb"/><path d="M0 -8 Q 14 2 16 18" fill="none" stroke="var(--magenta)" stroke-width="3"/></g>
+  <g transform="translate(275 205) rotate(-90)"><use href="#sb"/><path d="M0 -8 Q -14 2 -16 18" fill="none" stroke="var(--magenta)" stroke-width="3"/></g>
+  <path d="M120 170 L215 190" stroke="var(--muted)" stroke-dasharray="4 4"/><path d="M245 205 L150 185" stroke="var(--muted)" stroke-dasharray="4 4"/>
+  <g font-family="Barlow Condensed" font-size="16" fill="var(--ink)">
+    <text x="20" y="100" font-weight="700" fill="var(--port)">A: lijeve uzde, ustupa put</text><text x="20" y="118">vjetar mu dolazi s lijeve strane</text>
+    <text x="215" y="250" font-weight="700" fill="var(--stbd)">B: desne uzde</text><text x="215" y="268">zadržava kurs i brzinu</text>
+    <text x="20" y="310" font-size="18" font-weight="700">Različite uzde</text>
+  </g>
+  <g transform="translate(460 130) rotate(90)"><use href="#sb"/><path d="M0 -8 Q 14 2 16 18" fill="none" stroke="var(--magenta)" stroke-width="3"/></g>
+  <g transform="translate(520 220) rotate(80)"><use href="#sb"/><path d="M0 -8 Q 14 2 16 18" fill="none" stroke="var(--magenta)" stroke-width="3"/></g>
+  <g font-family="Barlow Condensed" font-size="16" fill="var(--ink)">
+    <text x="495" y="108" font-weight="700" fill="var(--port)">A: privjetrinska</text><text x="495" y="126">bliža vjetru, ustupa put</text>
+    <text x="560" y="250" font-weight="700" fill="var(--stbd)">B: zavjetrinska</text><text x="560" y="268">zadržava kurs</text>
+    <text x="380" y="310" font-size="18" font-weight="700">Iste uzde</text>
+  </g>
+</svg>
+<figcaption>Ljubičasta crta je glavno jedro. Ono je uvijek na zavjetrinskoj strani, suprotno od vjetra.</figcaption>
+</figure>
+<div class="cols">
+  <div class="card"><h4>Različite uzde</h4><p>Jedrilica s vjetrom s lijeve strane (lijeve uzde) ustupa put jedrilici s vjetrom s desne strane (desne uzde).</p></div>
+  <div class="card"><h4>Iste uzde</h4><p>Privjetrinska jedrilica (bliža vjetru) ustupa put zavjetrinskoj.</p></div>
+  <div class="card"><h4>Koja je strana privjetrinska</h4><p>Po pravilima, privjetrinska strana je suprotna od strane na kojoj je glavno jedro. Kod križnog jedra to je strana suprotna od najvećeg sošnog jedra.</p></div>
+  <div class="card"><h4>Nisi siguran</h4><p>Ako imaš vjetar s lijeve strane, a ne možeš odrediti s koje strane vjetar ima jedrilica privjetrinski od tebe, ustupi joj put.</p></div>
+  <div class="card"><h4>Jedrilica na motor</h4><p>Čim joj radi motor, i kad su jedra podignuta, jedrilica je motorni brod. Gubi prednost pred jedrilicama i ribarima.</p></div>
+  <div class="card"><h4>Uski kanal</h4><p>Plovi što bliže desnoj strani kanala. Mali brod i jedrilica ne smiju smetati velikom brodu koji može ploviti samo unutar kanala.</p></div>
+  <div class="card"><h4>Brod koji ustupa</h4><p>Manevrira na vrijeme i odlučno, velikom promjenom kursa koju drugi jasno vidi. Ne prelazi drugom brodu ispred pramca.</p></div>
+</div>
+</div></section>
+
+<section class="topic" id="svjetla" data-title="Svjetla i dnevni znakovi"><div class="wrap">
+<header><h2>Svjetla i dnevni znakovi</h2></header>
+<p class="intro">Noću brod prepoznaješ samo po svjetlima. Iz njihovog rasporeda znaš što je, kamo plovi i tko ima prednost.</p>
+<figure>
+<div id="arcs"></div>
+<figcaption>Sektori svjetala motornog broda u plovidbi gledano odozgo. Bočna svjetla svijetle po 112,5°, jarbolno 225°, krmeno 135°, a ukupno pokrivaju puni krug od 360°.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th>Svjetlo</th><th>Boja i luk</th><th>Vidljivost za brodice kraće od 12 metara</th></tr>
+<tr><td>Jarbolno (prednje)</td><td>Bijelo, 225°, prema naprijed</td><td>2 nautičke milje</td></tr>
+<tr><td>Bočna</td><td>Lijevo crveno, desno zeleno, po 112,5°</td><td>1 nautička milja</td></tr>
+<tr><td>Krmeno</td><td>Bijelo, 135°, prema natrag</td><td>2 nautičke milje</td></tr>
+<tr><td>Sveokolno</td><td>Jedna boja, 360°</td><td>2 nautičke milje</td></tr>
+</table></div>
+<h3>Svjetla i znakovi koje moraš znati</h3>
+<div id="lightCards" class="flash"></div>
+<p style="font-size:.9rem;color:var(--muted)">Dodirni karticu da vidiš opis. Na karticama su nacrtana svjetla po kojima se brod prepoznaje, a par crveno-zeleno znači bočna svjetla gledana od pramca. Dnevni znak se podiže danju na mjesto gdje se najbolje vidi.</p>
+<div class="key"><strong>Brod na zračnom jastuku <span class="asked">★ pitano na ispitu</span></strong>Kad plovi iznad vode (ne istiskuje vodu), uz svjetla motornog broda (jarbolno, bočna i krmeno) ima i <b>žuto bljeskajuće svjetlo vidljivo sa svih strana</b>. Žuto bljeskajuće svjetlo znači da je brod brz i da se brzo približava. Danju nema posebnog znaka.</div>
+<div class="key"><strong>Male brodice</strong>
+<ul>
+<li>Motorna brodica kraća od 12 metara smije umjesto jarbolnog i krmenog svjetla imati jedno sveokolno bijelo uz bočna svjetla.</li>
+<li>Motorna brodica kraća od 7 metara i sporija od 7 čvorova smije imati samo jedno sveokolno bijelo svjetlo.</li>
+<li>Jedrilica pod jedrima nikad nema jarbolno svjetlo. Čim upali motor, postaje motorni brod i pali jarbolno svjetlo, a danju ističe stožac s vrhom dolje.</li>
+<li>Čamac na vesla mora imati spremnu električnu svjetiljku s bijelim svjetlom.</li>
+</ul></div>
+<h3>Svjetla jedrilice</h3>
+<figure>
+<svg viewBox="0 0 720 280" role="img" aria-label="Tri mogućnosti svjetala jedrilice pod jedrima i svjetla jedrilice na motor">
+  <rect width="720" height="280" fill="var(--night)" rx="6"/>
+  <g stroke="#2B465B" stroke-width="2"><line x1="180" y1="10" x2="180" y2="270"/><line x1="360" y1="10" x2="360" y2="270"/><line x1="540" y1="10" x2="540" y2="270"/></g>
+  <g fill="#1B2C3B" stroke="#33506A" stroke-width="1.5">
+    <path d="M60 205 L120 205 L112 222 L68 222 Z"/><line x1="90" y1="205" x2="90" y2="45"/>
+    <path d="M240 205 L300 205 L292 222 L248 222 Z"/><line x1="270" y1="205" x2="270" y2="45"/>
+    <path d="M420 205 L480 205 L472 222 L428 222 Z"/><line x1="450" y1="205" x2="450" y2="45"/>
+    <path d="M600 205 L660 205 L652 222 L608 222 Z"/><line x1="630" y1="205" x2="630" y2="45"/>
+  </g>
+  <g>
+    <circle cx="78" cy="198" r="6" fill="#35D07A"/><circle cx="102" cy="198" r="6" fill="#FF4D4D"/>
+    <circle cx="263" cy="46" r="6" fill="#35D07A"/><circle cx="277" cy="46" r="6" fill="#FF4D4D"/>
+    <circle cx="450" cy="50" r="6" fill="#FF4D4D"/><circle cx="450" cy="72" r="6" fill="#35D07A"/><circle cx="438" cy="198" r="6" fill="#35D07A"/><circle cx="462" cy="198" r="6" fill="#FF4D4D"/>
+    <circle cx="630" cy="110" r="6" fill="#F7F3D2"/><circle cx="618" cy="198" r="6" fill="#35D07A"/><circle cx="642" cy="198" r="6" fill="#FF4D4D"/>
+  </g>
+  <g font-family="Barlow Condensed" font-size="15" fill="#E8F0F5" text-anchor="middle">
+    <text x="90" y="246">Bočna svjetla</text><text x="90" y="263">i krmeno (osnovno)</text>
+    <text x="270" y="246">Trobojno svjetlo na vrhu</text><text x="270" y="263">jarbola, samo do 20 metara</text>
+    <text x="450" y="246">Može dodati crveno iznad</text><text x="450" y="263">zelenog, ne uz trobojno</text>
+    <text x="630" y="246">Na motor: plus jarbolno</text><text x="630" y="263">bijelo, danju stožac dolje</text>
+  </g>
+</svg>
+<figcaption>Svi prizori su gledani od pramca. Jedrilica kraća od 7 metara, ako ne može imati svjetla, mora imati spremnu svjetiljku s bijelim svjetlom.</figcaption>
+</figure>
+
+<h3>Tegljenje</h3>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Svjetla tegljača i tegljenog broda s boka i s krme te dnevni znak romb">
+  <rect width="480" height="300" fill="var(--night)" rx="6"/>
+  <rect x="480" width="240" height="300" fill="#CFE7F5" rx="6"/><rect x="480" y="200" width="240" height="100" fill="#2F6E93"/>
+  <line x1="240" y1="10" x2="240" y2="290" stroke="#2B465B" stroke-width="2"/>
+  <g fill="#1B2C3B" stroke="#33506A" stroke-width="1.5">
+    <path d="M30 190 L100 190 L92 208 L40 208 Z"/><rect x="45" y="172" width="34" height="18"/><line x1="58" y1="172" x2="58" y2="70"/>
+    <path d="M150 192 L225 192 L218 208 L157 208 Z"/>
+    <path d="M330 175 L390 175 L384 192 L336 192 Z"/><line x1="360" y1="175" x2="360" y2="95"/>
+    <path d="M300 208 L420 208 L410 240 L310 240 Z"/>
+  </g>
+  <path d="M100 200 Q 125 215 150 200" stroke="#5f7d93" fill="none" stroke-width="2"/>
+  <g>
+    <circle cx="58" cy="78" r="6" fill="#F7F3D2"/><circle cx="58" cy="100" r="6" fill="#F7F3D2"/><circle cx="36" cy="180" r="6" fill="#35D07A"/>
+    <circle cx="155" cy="184" r="6" fill="#35D07A"/>
+    <circle cx="360" cy="150" r="5" fill="#FFC107"/><circle cx="360" cy="166" r="5" fill="#F7F3D2"/>
+    <circle cx="360" cy="226" r="7" fill="#F7F3D2"/>
+  </g>
+  <g font-family="Barlow Condensed" font-size="15" fill="#E8F0F5">
+    <text x="70" y="82">dva jarbolna bijela</text><text x="70" y="98">(tri ako je tegalj</text><text x="70" y="114">dulji od 200 metara)</text>
+    <text x="10" y="236">tegljač:</text><text x="10" y="252">jarbolna</text><text x="10" y="268">i zeleno</text><text x="150" y="236">tegljeni brod:</text><text x="150" y="252">samo bočna</text><text x="150" y="268">i krmeno</text>
+    <text x="250" y="40">s krme:</text><text x="372" y="146" fill="#FFC107">žuto svjetlo za tegljenje</text><text x="372" y="162">iznad krmenog bijelog</text><text x="250" y="270">bliže je krmeno svjetlo</text><text x="250" y="286">tegljenog broda</text>
+  </g>
+  <g>
+    <path d="M500 195 L560 195 L553 212 L507 212 Z" fill="#B71C1C" stroke="#1d2b36"/><rect x="512" y="178" width="30" height="17" fill="#F4F4F0" stroke="#1d2b36"/><line x1="528" y1="178" x2="528" y2="100" stroke="#1d2b36" stroke-width="3"/>
+    <path d="M528 108 L538 124 L528 140 L518 124 Z" fill="#111"/>
+    <path d="M560 203 Q 600 222 640 203" stroke="#1d2b36" fill="none" stroke-width="2"/>
+    <path d="M640 195 L708 195 L702 214 L646 214 Z" fill="#555" stroke="#1d2b36"/><line x1="674" y1="195" x2="674" y2="150" stroke="#1d2b36" stroke-width="3"/>
+    <path d="M674 150 L684 166 L674 182 L664 166 Z" fill="#111"/>
+  </g>
+  <g font-family="Barlow Condensed" font-size="15" fill="#10283D"><text x="492" y="40">danju, tegalj dulji</text><text x="492" y="56">od 200 metara:</text><text x="492" y="72">romb na tegljaču i na</text><text x="492" y="88">tegljenom brodu</text></g>
+</svg>
+<figcaption>Žuto svjetlo za tegljenje ima isti luk kao krmeno (135°) i stoji okomito iznad njega. Duljina tegljenja mjeri se od krme tegljača do krme tegljenog broda.</figcaption>
+</figure>
+<div class="cols">
+  <div class="card"><h4>Tegljač</h4><p>Dva bijela jarbolna svjetla okomito, a tri ako je tegalj dulji od 200 metara. Uz to bočna svjetla, krmeno i žuto svjetlo za tegljenje iznad krmenog.</p></div>
+  <div class="card"><h4>Tegljeni brod</h4><p>Samo bočna i krmeno svjetlo, bez jarbolnog. Danju romb ako je tegalj dulji od 200 metara.</p></div>
+  <div class="card"><h4>Guranje ispred sebe i bočno</h4><p>Tegljač koji gura ili vuče bočno ima dva jarbolna svjetla, bočna i krmeno, ali nema žuto svjetlo za tegljenje.</p></div>
+  <div class="card"><h4>Tegljenje koje ograničava manevar</h4><p>Ako tegljač ne može skrenuti s kursa, dodaje i crveno-bijelo-crveno (danju kugla, romb, kugla).</p></div>
+  <div class="card"><h4>Zvuk u magli</h4><p>Tegljač: jedan dugi i dva kratka. Tegljeni brod s posadom odmah nakon toga: jedan dugi i tri kratka.</p></div>
+  <div class="card"><h4>Na moru</h4><p>Nikad ne prolazi između tegljača i tegljenog broda: uže može biti ispod površine i ne vidi se.</p></div>
+</div>
+<div class="trainer" id="trainer">
+  <h4>Trenažer svjetala i dnevnih znakova</h4>
+  <div class="trmodes" id="trModes" role="group" aria-label="Doba dana"><button type="button" data-m="night">Noć</button><button type="button" data-m="day">Dan</button><button type="button" data-m="mix">Miješano</button></div>
+  <div class="score"><span id="trQ"></span> &nbsp; <span id="trScore">Točno 0 od 0</span></div>
+  <svg class="scene" id="scene" viewBox="0 0 600 260" role="img" aria-label="Noćni prizor sa svjetlima broda"></svg>
+  <div class="opts" id="trOpts"></div>
+  <div class="fb" id="trFb" aria-live="polite"></div>
+  <button class="nx" id="trNext">Sljedeći brod</button>
+</div>
+</div></section>
+
+<section class="topic" id="zvuk" data-title="Zvučni signali"><div class="wrap">
+<header><h2>Zvučni signali</h2></header>
+<p class="intro">Kratki zvuk traje oko jedne sekunde, dugi od četiri do šest sekundi. Klikni na signal da ga čuješ.</p>
+<div class="tbl"><table id="soundTbl">
+<tr><th>Signal</th><th>Značenje</th><th></th></tr>
+</table></div>
+<h3>Signali u magli i smanjenoj vidljivosti</h3>
+<div class="tbl"><table id="fogTbl">
+<tr><th>Signal</th><th>Tko ga daje</th><th></th></tr>
+</table></div>
+<div class="key"><strong>Brodica kraća od 12 metara</strong>Ne mora imati sva zvučna sredstva propisana za veće brodove, ali mora imati drugo sredstvo kojim daje učinkovit zvučni signal (sirena, zviždaljka) u razmacima ne dužim od dvije minute.</div>
+</div></section>
+
+<section class="topic" id="oznake" data-title="Oznake na moru (IALA A)"><div class="wrap">
+<header><h2>Oznake na moru</h2></header>
+<p class="intro">Europa i Jadran koriste sustav IALA A (Međunarodno udruženje za pomorska navigacijska pomagala i svjetionike, regija A). Plutače i stupovi pokazuju gdje je sigurna voda, a gdje opasnost.</p>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Ulazak u luku: crvene oznake lijevo, zelene desno">
+  <rect width="720" height="300" fill="var(--sea)" rx="6"/>
+  <rect width="720" height="40" fill="var(--land)"/>
+  <path d="M0 40 L310 40 L310 64 L0 92 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M720 40 L410 40 L410 64 L720 92 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="360" y="26" text-anchor="middle" font-family="Barlow Condensed" font-size="17" fill="var(--ink)">luka</text>
+  <g id="lateralRow"></g>
+  <use href="#boat" transform="translate(360 270)"/>
+  <path d="M360 240 L360 50" stroke="var(--magenta)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#am)"/>
+  <g font-family="Barlow Condensed" font-size="17" font-weight="600"><text x="20" y="288" fill="var(--port)">lijeva strana: crveno, valjak</text><text x="700" y="288" text-anchor="end" fill="var(--stbd)">desna strana: zeleno, stožac</text></g>
+</svg>
+<figcaption>Smjer oznaka određen je dolaskom s mora prema luci. Pri izlasku iz luke crvene su ti s desne strane.</figcaption>
+</figure>
+<div class="key"><strong>Kardinalne oznake: stošci pokazuju gdje je crno <span class="asked">★ pitano na ispitu</span></strong>
+<ul>
+<li>Sjeverna: oba stošca prema gore, crno iznad žutog. Sigurna voda je sjeverno od oznake.</li>
+<li>Južna: oba stošca prema dolje, žuto iznad crnog. Prođi južno.</li>
+<li>Istočna: stošci spojeni bazama (romb), crno-žuto-crno. Prođi istočno.</li>
+<li>Zapadna: stošci spojeni vrhovima (pješčani sat), žuto-crno-žuto. Prođi zapadno.</li>
+<li>Svjetlo je uvijek bijelo, kratki (K Bl) ili vrlo kratki (VK Bl) bljeskovi. Broj bljeskova odgovara satu: istok K Bl (3), jug K Bl (6) i jedan D Bl (dugi bljesak), zapad K Bl (9), sjever neprekidno.</li>
+</ul></div>
+<h3>Sve oznake na karticama</h3>
+<div id="ialaCards" class="flash"></div>
+</div></section>
+
+<section class="topic" id="navigacija" data-title="Karta i navigacija"><div class="wrap">
+<header><h2>Karta i navigacija</h2></header>
+<p class="intro">Položaj, udaljenost i brzina. Ovo je dio u kojem povjerenstvo voli pitati da nešto izmjeriš ili izračunaš.</p>
+<figure>
+<svg viewBox="0 0 720 330" role="img" aria-label="Geografska širina i dužina na zemaljskoj kugli">
+  <rect width="720" height="330" fill="var(--surface)"/>
+  <g transform="translate(180 165)" fill="none" stroke="var(--ink)">
+    <circle r="130" fill="var(--sea)" stroke-width="2"/>
+    <ellipse rx="130" ry="30" stroke-width="2"/>
+    <ellipse rx="130" ry="30" transform="translate(0 -70) scale(.76)" stroke-dasharray="4 4"/>
+    <ellipse rx="45" ry="130" stroke-width="1.5"/>
+    <line x1="0" y1="-130" x2="0" y2="130" stroke-width="1.5"/>
+    <circle cx="66" cy="-62" r="6" fill="var(--magenta)" stroke="none"/>
+    <path d="M0 0 L66 -62" stroke="var(--magenta)" stroke-dasharray="3 3"/>
+  </g>
+  <g font-family="Barlow Condensed" font-size="16" fill="var(--ink)">
+    <text x="320" y="170">ekvator (0° širine)</text><text x="150" y="20">sjeverni pol</text><text x="190" y="315">početni meridijan (Greenwich, 0° dužine)</text>
+    <text x="255" y="95" fill="var(--magenta)">tvoja pozicija</text>
+  </g>
+  <g font-family="Barlow" font-size="15" fill="var(--ink)">
+    <text x="420" y="60" font-weight="600">Geografska širina</text>
+    <text x="420" y="82">od 0° na ekvatoru do 90° na polu</text>
+    <text x="420" y="102">sjeverna ili južna. Jadran: oko 42° do 45,5° sjeverno.</text>
+    <text x="420" y="150" font-weight="600">Geografska dužina</text>
+    <text x="420" y="172">od 0° u Greenwichu do 180°</text>
+    <text x="420" y="192">istočna ili zapadna. Jadran: oko 13° do 19,5° istočno.</text>
+    <text x="420" y="240" font-weight="600">Zapis pozicije</text>
+    <text x="420" y="262">43° 30,5' sjeverno, 16° 26,2' istočno</text>
+    <text x="420" y="282">1° = 60 minuta, 1 minuta = 60 sekundi</text>
+  </g>
+</svg>
+</figure>
+<div class="cols">
+  <div class="card"><h4>Nautička milja</h4><p>1 nautička milja = 1852 metra = jedna minuta geografske širine. Kabel je desetina milje, oko 185 metara.</p></div>
+  <div class="card"><h4>Čvor</h4><p>Jedinica brzine: jedna nautička milja na sat. Brodica koja plovi 10 čvorova za sat prijeđe 10 milja, odnosno oko 18,5 kilometara.</p></div>
+  <div class="card"><h4>Mjerenje na karti</h4><p>Udaljenost mjeri šestarom na bočnoj skali širine (lijevi ili desni rub karte), u visini mjesta gdje mjeriš. Nikad na gornjoj ili donjoj skali dužine.</p></div>
+  <div class="card"><h4>Kurs i smjer</h4><p>Izražava se u stupnjevima od 000° do 360°, od sjevera u smjeru kazaljke na satu. Istok je 090°, jug 180°, zapad 270°.</p></div>
+</div>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Isječak pomorske karte s dubinama, izobatama, hridi, podrtinom i svjetionikom">
+  <rect width="720" height="300" fill="var(--surface)"/>
+  <rect x="40" y="10" width="640" height="260" fill="var(--sea)" stroke="var(--ink)"/>
+  <path d="M40 10 L330 10 C310 60 250 80 200 120 C150 160 80 150 40 180 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M40 210 C120 180 200 190 250 150 C300 110 350 60 380 10" fill="none" stroke="var(--sea2)" stroke-width="2"/>
+  <path d="M520 150 C540 120 600 120 610 150 C620 180 560 195 520 150 Z" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M500 150 C520 100 620 100 630 150 C640 200 540 215 500 150 Z" fill="none" stroke="var(--sea2)" stroke-width="2" stroke-dasharray="5 4"/>
+  <g font-family="Barlow Condensed" font-style="italic" font-size="15" fill="var(--ink)"><text x="230" y="195">12</text><text x="330" y="160">27</text><text x="420" y="230">38</text><text x="450" y="90">31</text><text x="150" y="240">18</text><text x="640" y="230">45</text></g>
+  <g transform="translate(400 120)" stroke="var(--ink)" stroke-width="2"><line x1="-7" y1="0" x2="7" y2="0"/><line x1="0" y1="-7" x2="0" y2="7"/><line x1="-5" y1="-5" x2="5" y2="5"/><line x1="-5" y1="5" x2="5" y2="-5"/></g>
+  <g transform="translate(300 230)" stroke="var(--ink)" stroke-width="2" fill="none"><line x1="-14" y1="0" x2="14" y2="0"/><line x1="-6" y1="-6" x2="-6" y2="6"/><line x1="6" y1="-6" x2="6" y2="6"/><line x1="0" y1="-8" x2="0" y2="8"/></g>
+  <g transform="translate(565 140)"><path d="M0 0 L46 -40 A62 62 0 0 1 60 -10 Z" fill="var(--magenta)" opacity=".4"/><circle r="6" fill="var(--magenta)"/></g>
+  <g font-family="Barlow Condensed" font-size="15" fill="var(--ink)">
+    <text x="412" y="116">hrid ispod površine</text><text x="318" y="250">podrtina</text><text x="575" y="103" fill="var(--magenta)">svjetionik</text>
+    <text x="70" y="226">izobata (linija iste dubine)</text><text x="160" y="258">dubine u metrima</text>
+  </g>
+  <text x="40" y="292" font-family="Barlow" font-size="14" fill="var(--muted)">Pojednostavljeni crtež. Prave karte za Jadran izdaje HHI (Hrvatski hidrografski institut).</text>
+</svg>
+</figure>
+<h3>Kalkulator puta, brzine i vremena</h3>
+<figure>
+<div class="calc">
+  <label>Brzina (čvorovi)<input type="number" id="cSpeed" value="12" min="0" step="0.5"></label>
+  <label>Vrijeme (minute)<input type="number" id="cTime" value="45" min="0" step="1"></label>
+  <label>Udaljenost (nautičke milje)<input type="number" id="cDist" value="" min="0" step="0.1"></label>
+  <label>Računaj<select id="cWhat"><option value="d">udaljenost</option><option value="t">vrijeme</option><option value="v">brzinu</option></select></label>
+</div>
+<div class="out" id="cOut"></div>
+<figcaption>Put = brzina × vrijeme. Pravilo šezdesetice: brzina u čvorovima × minute ÷ 60 = milje. Na 12 čvorova prijeđeš 1 milju svakih 5 minuta.</figcaption>
+</figure>
+<p><a href="#karta">Vježbaj čitanje karte, kurs i poziciju na tvojim kartama →</a></p>
+<div class="key"><strong>Nautičke publikacije</strong>Uz kartu koriste se Peljar (opis obale, luka i sidrišta), Popis svjetala i signala te Oglas za pomorce, koji objavljuje promjene na kartama i privremene opasnosti.</div>
+</div></section>
+
+<section class="topic" id="kompas" data-title="Kompas i kurs"><div class="wrap">
+<header><h2>Kompas i kurs</h2></header>
+<p class="intro">Magnetski kompas ne pokazuje pravi sjever. Dvije pogreške treba znati razlikovati i znati ih zbrojiti.</p>
+<figure>
+<div class="calc">
+  <label>Smjer računanja<select id="kDir"><option value="k2p">kompasni u pravi</option><option value="p2k">pravi u kompasni</option></select></label>
+  <label id="kInL">Kompasni kurs (°)<input type="number" id="kIn" value="120" min="0" max="360"></label>
+  <label>Devijacija (°, istok +)<input type="number" id="kDev" value="2" step="0.5"></label>
+  <label>Varijacija (°, istok +)<input type="number" id="kVar" value="4" step="0.5"></label>
+</div>
+<div class="kgrid">
+  <svg id="kSvg" viewBox="0 0 520 520" role="img" aria-label="Pravi, magnetski i kompasni sjever i kurs broda s kutovima"></svg>
+  <div id="kOut" class="ksteps"></div>
+</div>
+<figcaption id="kCap"></figcaption>
+</figure>
+<div class="key"><strong>Formula</strong>
+<ul>
+<li>MK (magnetski kurs) = KK (kompasni kurs) + devijacija</li>
+<li>PK (pravi kurs) = MK (magnetski kurs) + varijacija</li>
+<li>Obrnuto, od karte prema kompasu: KK (kompasni kurs) = PK (pravi kurs) − varijacija − devijacija</li>
+</ul>
+Na Jadranu je varijacija danas mala i istočna, nekoliko stupnjeva. Točan iznos i godišnju promjenu očitaj s ruže na karti.</div>
+
+</div></section>
+
+<section class="topic" id="karta" data-title="Rad s pomorskom kartom"><div class="wrap">
+<header><h2>Rad s pomorskom kartom</h2></header>
+<p class="intro">Čitanje karte, kurs, udaljenost i pozicija na četiri vježbovne karte. Područja su izmišljena, ali karte imaju sve što ima prava pomorska karta: mrežu i rubne skale, dubine, oznake, svjetla i kompasnu ružu. Na dnu je radni stol na kojem sve možeš vježbati.</p>
+
+<div class="cols">
+  <div class="card"><h4>Čitanje karte</h4><p>Zaglavlje, mjerilo, dubine, opasnosti, svjetla i kratice.</p></div>
+  <div class="card"><h4>Udaljenost</h4><p>Šestarom na bočnoj skali širine, jedna minuta je jedna nautička milja.</p></div>
+  <div class="card"><h4>Kurs i azimut</h4><p>Pravi kurs s ruže na karti, zatim preračun u kompasni preko varijacije i devijacije.</p></div>
+  <div class="card"><h4>Pozicija</h4><p>Očitati koordinate točke i ucrtati zadane koordinate.</p></div>
+  <div class="card"><h4>Terestrička navigacija</h4><p>Pozicija iz dva azimuta na objekte i zbrojena pozicija iz kursa, brzine i vremena.</p></div>
+</div>
+
+<h3>Zaglavlje karte</h3>
+<div class="anat">
+  <div class="crop" data-c="v1" data-box="90,955,455,1122"></div>
+  <div>
+    <p><b>Naslov i mjerilo.</b> Vježbovne karte su u mjerilu oko 1 : 50 000. Hrvatske obalne karte za plovidbu uz obalu najčešće su u mjerilu 1 : 100 000, gdje je 1 centimetar na karti 1 kilometar u prirodi. Planovi luka imaju krupnije mjerilo, pa pokazuju više detalja.</p>
+    <p><b>Dubine</b> se odnose na vrlo nisku vodu (srednju razinu nižih niskih voda živih morskih mijena). Stvarna dubina je zato gotovo uvijek jednaka ili veća od upisane. <b>Visine</b> svjetionika i vrhova mjere se od srednje razine mora.</p>
+    <p><b>Skala</b> u zaglavlju pokazuje nautičke milje, ali udaljenost se na ispitu mjeri šestarom na bočnoj skali širine.</p>
+  </div>
+  <div class="crop" data-c="v1" data-box="140,120,385,380" style="--cw:320px"></div>
+  <div>
+    <p><b>Kompasna ruža</b> služi za očitavanje pravog kursa. Vanjski krug ima stupnjeve od 000° do 360°, a sjever ruže je pravi (zemljopisni) sjever.</p>
+    <p>Uz okomitu crtu piše <b>varijacija</b>: na vježbovnoj karti 1 „2°20'E 2016 (6'E)“. To znači da je 2016. varijacija bila 2°20' istočno i da raste 6' godišnje.</p>
+    <p><b>Pozicije sa satelitskog uređaja.</b> Uređaj radi u sustavu WGS-84 (Svjetski geodetski sustav 1984). Starije karte izrađene su u drugom sustavu i na njima piše koliko poziciju s uređaja treba pomaknuti prije ucrtavanja, obično oko 0,3 minute. Na vježbovnim kartama pomaka nema.</p>
+  </div>
+</div>
+<div class="key"><strong>Varijacija za ovu godinu</strong>Od godine na karti do <span class="yr">2026</span>. prošlo je <span id="vy">10</span> godina. Promjena: <span id="vy2">10</span> × 6' = <span id="vd">60'</span> = <span id="vd2">1°00'</span>. Varijacija za vježbovnu kartu 1 u <span class="yr">2026</span>.: 2°20' + <span id="vd3">1°00'</span> = <b id="vres">3°20' istočno</b>. Na ispitu se računa uvijek s tekućom godinom.</div>
+
+<h3>Dubine, obala i opasnosti <span class="asked">★ pitano na ispitu</span></h3>
+<div class="anat">
+  <div class="crop" data-c="v1" data-box="540,255,905,460"></div>
+  <div>
+    <p><b>Brojevi u moru su dubine u metrima.</b> Mali broj dolje desno su desetinke: 12<sub>8</sub> znači 12,8 metara.</p>
+    <p><b>Izobate</b> spajaju točke iste dubine (5, 10, 20, 50 metara). Plavo obojeno more je plitko: tamnije do 5 metara, svjetlije do 10 metara. Što su izobate gušće, dno se strmije spušta.</p>
+    <p><b>Slova u moru</b> opisuju dno: P pijesak, M mulj, K kamen, Š šljunak. Za sidrenje traži P ili M.</p>
+  </div>
+  <div class="crop" data-c="v1" data-box="610,680,800,825" style="--cw:300px"></div>
+  <div>
+    <p><b>Broj u isprekidanom krugu</b> je osamljena plićina s tom dubinom: (3) je plićina od 3 metra. Ovdje je označena i sjevernom kardinalnom oznakom, pa prolaziš sjeverno od nje.</p>
+    <p><b>Kratice imena</b>: Rt (rt), U (uvala), L (luka), Hr (hrid), Plič (plićina), Gr (greben). Cijeli popis znakova je u publikaciji „Znaci i kratice na hrvatskim pomorskim kartama“ (Karta 1) Hrvatskog hidrografskog instituta.</p>
+  </div>
+</div>
+
+<h3>Ostali znakovi</h3>
+<div class="sym">
+  <div class="card"><div class="crop" data-c="v2" data-box="560,262,940,372"></div><p><b>Podmorski kabel i zabranjeno sidrenje.</b> Valovita ljubičasta linija je kabel, a precrtana sidra označavaju da se tu ne sidri.</p></div>
+  <div class="card"><div class="crop" data-c="v2" data-box="610,380,1220,560"></div><p><b>Ulaz u luku.</b> Lateralne oznake (crvene lijevo, zelene desno pri ulasku), lučka svjetla na lukobranima i pokriveni smjer 090°: kad su dvije oznake na kopnu jedna iza druge, plovilo je na sigurnoj liniji.</p></div>
+  <div class="card"><div class="crop" data-c="v3" data-box="540,120,900,520"></div><p><b>Sektorsko svjetlo.</b> Crtkane linije iz svjetionika dijele sektore. Dok vidiš bijelo, na sigurnoj si liniji kroz prolaz. Crveno znači da si skrenuo prema opasnosti.</p></div>
+  <div class="card"><div class="crop" data-c="v3" data-box="105,630,405,825"></div><p><b>Posebno područje.</b> Uzgajalište ribe omeđeno je posebnim oznakama: žuta, sa žutim križem, žuto svjetlo.</p></div>
+  <div class="card"><div class="crop" data-c="v3" data-box="1045,625,1305,735"></div><p><b>Nova opasnost.</b> Plavo-žuta oznaka uz podrtinu koja još nije upisana u karte i publikacije.</p></div>
+  <div class="card"><div class="crop" data-c="v4" data-box="100,745,455,885"></div><p><b>Zabranjeno područje.</b> Ljubičasta isprekidana granica s natpisom, na primjer vojno vježbalište. U njega se ne uplovljava.</p></div>
+</div>
+
+<h3>Svjetla na karti</h3>
+<div class="anat">
+  <div class="crop" data-c="v4" data-box="555,530,820,690"></div>
+  <div>
+    <p>Svjetionik je zvjezdica s ljubičastim „plamenom“. Pokraj je karakteristika, na primjer Rt Oštri na vježbovnoj karti 4:</p>
+    <p style="font-family:var(--cond);font-size:1.5rem;margin:6px 0">B Bl(3) 15s 45m 20M</p>
+    <div class="chips"><span>B = bijelo</span><span>Bl(3) = skupina od 3 bljeska</span><span>15s = niz se ponavlja svakih 15 sekundi</span><span>45m = visina svjetla 45 metara</span><span>20M = domet 20 nautičkih milja</span></div>
+    <p>Ispod piše „Nauto 30s 2M“: nautofon, zvučni signal za maglu, svakih 30 sekundi, čuje se do 2 milje.</p>
+  </div>
+</div>
+<h4 style="font-family:var(--cond);font-size:1.3rem;margin:24px 0 4px">Karakter (ritam) svjetla</h4>
+<p style="margin-top:0">Bijeli dijelovi trake su svjetlo, tamni dijelovi tama. Ljubičasta crta ispod pokazuje jedan period. Gumb ▶ pokreće to svjetlo u simulatoru ispod tablice.</p>
+<div class="tbl"><table class="kar">
+<tr><th style="min-width:220px">Svjetlosni niz</th><th>Kratica</th><th>Opis</th><th>Gdje ga sretneš</th><th></th></tr>
+<tbody id="karBody"></tbody>
+</table></div>
+<div class="tbl"><table>
+<tr><th>Oznaka</th><th>Značenje</th><th>Primjer s vježbovnih karata</th></tr>
+<tr><td>B, C, Z, Ž</td><td>Boja: bijelo, crveno, zeleno, žuto. Kad uz ritam nema boje, svjetlo je bijelo.</td><td>Lučka svjetla Luka Brižna: C Bl 3s i Z Bl 3s (karta 1)</td></tr>
+<tr><td>BC, BCZ</td><td>Sektorsko svjetlo: u različitim smjerovima vidi se u različitoj boji. Granice sektora su crtkane crte na karti.</td><td>Rt Vrata: BC Bl 4s 18m 8/5M, bijelo vidljivo 8, crveno 5 milja (karta 3)</td></tr>
+<tr><td>Broj sa s</td><td>Period: vrijeme u sekundama od početka jednog niza do početka sljedećeg.</td><td>Rt Kosa: Bl(2) 10s (karta 1)</td></tr>
+<tr><td>Broj sa m</td><td>Visina svjetla iznad srednje razine mora, u metrima.</td><td>Rt Pećina: 22m (karta 2)</td></tr>
+<tr><td>Broj sa M</td><td>Domet svjetla u nautičkim miljama.</td><td>Rt Oštri: 20M (karta 4)</td></tr>
+<tr><td>Nauto, Siren, Racon</td><td>Nautofon i sirena su zvučni signali za maglu. Racon je radarski far koji se na radaru vidi kao Morseov znak.</td><td>Rt Oštri: Nauto 30s 2M (karta 4)</td></tr>
+</table></div>
+<div class="lamp">
+  <div class="bulb" id="bulb"></div>
+  <div class="exp">
+    <label for="lampSel" style="font-size:.9rem;opacity:.8">Svjetlo s tvojih karata</label><br>
+    <select id="lampSel"></select>
+    <p id="lampTxt" style="margin:8px 0 6px"></p>
+    <svg id="lampBar" viewBox="0 0 520 44" aria-hidden="true"></svg>
+  </div>
+</div>
+
+<h3>Kurs na karti, korak po korak <span class="asked">★ pitano na ispitu</span></h3>
+<figure>
+<svg viewBox="0 0 720 340" role="img" aria-label="Prenošenje kursa na kompasnu ružu paralelnim ravnalom">
+  <rect width="720" height="340" fill="var(--sea)" rx="6"/>
+  <path d="M0 0 L250 0 C230 50 170 70 120 110 C80 140 30 130 0 150 Z" fill="var(--land)" stroke="var(--ink)"/>
+  <g transform="translate(520 170)" stroke="var(--magenta)" fill="none"><circle r="120" stroke-width="1.5"/><circle r="104" stroke-dasharray="1 5"/><line x1="0" y1="-128" x2="0" y2="128" stroke-width="1"/><line x1="-128" y1="0" x2="128" y2="0" stroke-width="1"/>
+  <g font-family="Barlow Condensed" font-size="14" fill="var(--magenta)" stroke="none" text-anchor="middle"><text y="-128">000°</text><text x="146" y="5">090°</text><text y="142">180°</text><text x="-146" y="5">270°</text></g></g>
+  <circle cx="90" cy="230" r="6" fill="var(--ink)"/><text x="60" y="258" font-family="Barlow Condensed" font-size="17" fill="var(--ink)">A (polazak)</text>
+  <circle cx="330" cy="310" r="6" fill="var(--ink)"/><text x="300" y="334" font-family="Barlow Condensed" font-size="17" fill="var(--ink)">B (cilj)</text>
+  <line x1="90" y1="230" x2="330" y2="310" stroke="var(--ink)" stroke-width="2.5"/>
+  <line x1="520" y1="170" x2="634" y2="208" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <g transform="translate(300 215) rotate(18.4)"><rect x="-150" y="-10" width="300" height="20" fill="var(--yellow)" opacity=".75" stroke="var(--ink)"/><rect x="-150" y="22" width="300" height="20" fill="var(--yellow)" opacity=".75" stroke="var(--ink)"/></g>
+  <text x="640" y="225" font-family="Barlow Condensed" font-size="18" fill="var(--ink)" font-weight="700">108°</text>
+  <text x="390" y="40" font-family="Barlow" font-size="14" fill="var(--ink)">paralelno ravnalo (ili dva trokuta) prenosi smjer</text>
+  <text x="390" y="58" font-family="Barlow" font-size="14" fill="var(--ink)">crte A–B u središte ruže, bez promjene kuta</text>
+</svg>
+</figure>
+<ol class="steps">
+<li>Spoji polazište i cilj ravnom crtom. Provjeri da crta ne prolazi preko kopna, plićina ni hridi.</li>
+<li>Paralelnim ravnalom ili s dva trokuta prenesi smjer crte u središte najbliže kompasne ruže.</li>
+<li>Na vanjskom krugu ruže očitaj <b>pravi kurs</b> u smjeru plovidbe, od A prema B. Pazi da ne očitaš suprotni smjer (razlika 180°).</li>
+<li>Izmjeri udaljenost šestarom na bočnoj skali širine, u visini tvoje crte.</li>
+<li>Izračunaj varijaciju za ovu godinu i preračunaj: MK (magnetski kurs) = PK (pravi kurs) − varijacija, KK (kompasni kurs) = MK − devijacija. Istočne vrijednosti se oduzimaju kad ideš od karte prema kompasu.</li>
+<li>Vrijeme plovidbe = udaljenost ÷ brzina.</li>
+</ol>
+<div class="key"><strong>Riješen primjer na vježbovnoj karti 4</strong><span id="exText">…</span></div>
+
+<h3>Očitavanje i ucrtavanje pozicije <span class="asked">★ pitano na ispitu</span></h3>
+<div class="cols">
+  <div class="card"><h4>Očitavanje</h4><p>Ravnalom povuci od točke vodoravnu crtu do bočnog ruba karte i očitaj širinu. Zatim okomitu crtu do gornjeg ili donjeg ruba i očitaj dužinu. Ili šestarom: jedan krak na točku, drugi na najbližu crtu mreže, pa taj razmak prenesi na rub.</p></div>
+  <div class="card"><h4>Ucrtavanje</h4><p>Na bočnom rubu nađi zadanu širinu i povuci vodoravnu crtu. Na gornjem rubu nađi dužinu i povuci okomitu. Pozicija je u sjecištu. Upiši vrijeme uz točku.</p></div>
+  <div class="card"><h4>Rub karte</h4><p>Rub je podijeljen na minute (crno-bijela polja) i desetinke minute (crtice). Na planovima luka rub je često podijeljen na sekunde: 6 sekundi je jedna desetinka minute.</p></div>
+</div>
+
+<h3>Pozicija iz dva azimuta</h3>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Pozicija u sjecištu dvaju azimuta na svjetionike">
+  <rect width="720" height="300" fill="var(--sea)" rx="6"/>
+  <path d="M0 0 L720 0 L720 60 C600 90 520 40 430 70 C330 100 260 50 160 80 C90 100 40 70 0 90 Z" fill="var(--land)" stroke="var(--ink)"/>
+  <g fill="var(--magenta)"><circle cx="190" cy="78" r="7"/><circle cx="560" cy="68" r="7"/></g>
+  <line x1="190" y1="78" x2="420" y2="268" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="560" y1="68" x2="330" y2="285" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="377" cy="232" r="9" fill="none" stroke="var(--port)" stroke-width="3"/>
+  <g font-family="Barlow Condensed" font-size="17" fill="var(--ink)"><text x="140" y="112">svjetionik 1</text><text x="530" y="102">svjetionik 2</text><text x="395" y="240" fill="var(--port)">pozicija</text>
+  <text x="200" y="180">azimut 320°</text><text x="470" y="180">azimut 045°</text></g>
+</svg>
+</figure>
+<ol class="steps">
+<li>Kompasom istovremeno izmjeri smjer (azimut) prema dva objekta koja prepoznaješ na karti. Najbolje je da se smjerovi sijeku pod kutom blizu 90°.</li>
+<li>Preračunaj kompasne azimute u prave: pravi azimut = kompasni azimut + devijacija + varijacija (istok plus, zapad minus).</li>
+<li>Kroz svaki objekt povuci crtu pravog azimuta. Crta ide od objekta prema moru, u suprotnom smjeru od izmjerenog (azimut ± 180°).</li>
+<li>Pozicija je u sjecištu. S tri azimuta dobiješ mali trokut, a pozicija je u njegovom središtu.</li>
+</ol>
+<div class="cols">
+  <div class="card"><h4>Azimut i udaljenost</h4><p>Ako znaš smjer i udaljenost do jednog objekta (radar, poznata visina), pozicija je na crti azimuta, na toj udaljenosti od objekta.</p></div>
+  <div class="card"><h4>Zbrojena pozicija</h4><p>Iz zadnje sigurne pozicije, kursa, brzine i proteklog vremena izračunaš gdje bi trebao biti. Vjetar i struja to mijenjaju, pa je treba provjeriti opažanjem.</p></div>
+</div>
+
+<div class="wb" id="wb">
+  <div class="wbtop">
+  <div class="wbhead"><h3>Radni stol: vježbaj na pravoj karti</h3><button type="button" class="btn2" id="wbFull" aria-pressed="false">⛶ Proširi na cijeli zaslon</button></div>
+  <div class="bar" id="wbCharts"></div>
+  <div class="bar" id="wbModes">
+    <button data-m="pos" aria-pressed="true">Očitaj poziciju</button>
+    <button data-m="course" aria-pressed="false">Kurs i udaljenost</button>
+    <button data-m="plot" aria-pressed="false">Ucrtaj poziciju</button>
+    <button data-m="brg" aria-pressed="false">Dva azimuta</button>
+    <button data-m="dr" aria-pressed="false">Zbrojena pozicija</button>
+    <label><input type="checkbox" id="wbLive" checked> Koordinate pokazivača</label>
+  </div>
+  </div>
+  <div class="viewer" id="viewer">
+    <div class="loading" id="wbLoad">Učitavam kartu…</div>
+    <img id="wbImg" alt="Pomorska karta">
+    <svg class="ov" id="wbOv"></svg>
+    <div class="zoom"><button id="zIn" aria-label="Povećaj">+</button><button id="zOut" aria-label="Smanji">−</button><button id="zFit" aria-label="Cijela karta" style="font-size:.8rem">⤢</button></div>
+    <div class="readout" id="wbRead" hidden></div>
+  </div>
+  <div class="wbside">
+  <p style="font-size:.85rem;color:var(--muted);margin:6px 0 0">Povuci za pomicanje, kotačić ili dva prsta za povećanje. Klik na kartu radi ono što je odabrano gore.</p>
+  <div class="wbpanel" id="wbPanel"></div>
+  <div class="chartinfo" id="wbInfo"></div>
+  <div class="task">
+    <h3 style="margin-top:0">Zadaci</h3>
+    <div class="bar" id="tkTypes">
+      <button data-t="read">Očitaj poziciju</button>
+      <button data-t="plot">Ucrtaj poziciju</button>
+      <button data-t="course">Kurs i udaljenost</button>
+      <button data-t="light">Karakteristika svjetla</button>
+      <button data-t="var">Varijacija</button>
+      <button data-t="kk">Kompasni kurs</button>
+    </div>
+    <div id="tkBox"><p style="color:var(--muted)">Odaberi vrstu zadatka. Zadatak se postavlja na odabranoj karti, a koordinate pokazivača se skrivaju dok ga rješavaš.</p></div>
+  </div>
+  </div>
+</div>
+</div></section>
+
+<section class="topic" id="meteo" data-title="Vrijeme i vjetrovi Jadrana"><div class="wrap">
+<header><h2>Vrijeme i vjetrovi Jadrana</h2></header>
+<p class="intro">Bura, jugo i maestral su obavezno pitanje. Klikni na vjetar u ruži da vidiš opis i znakove po kojima ga prepoznaješ.</p>
+<figure>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:center">
+  <svg class="rose" id="rose" viewBox="-160 -160 320 320" role="img" aria-label="Ruža vjetrova Jadrana"></svg>
+  <div class="windinfo" id="windInfo" aria-live="polite"><p style="color:var(--muted)">Odaberi vjetar.</p></div>
+</div>
+<figcaption>Ime vjetra govori odakle puše. Bura puše sa sjeveroistoka prema moru, jugo s jugoistoka.</figcaption>
+</figure>
+<div class="tbl"><table>
+<tr><th></th><th>Bura</th><th>Jugo</th></tr>
+<tr><td>Smjer</td><td>Sjeveroistok, s kopna</td><td>Jugoistok, s mora</td></tr>
+<tr><td>Kako puše</td><td>Na mahove (refuli), naglo počinje</td><td>Ravnomjerno, jača postupno kroz dan-dva</td></tr>
+<tr><td>Vrijeme</td><td>Vedro, suho, hladno, dobra vidljivost</td><td>Oblačno, vlažno, kiša, mutan horizont</td></tr>
+<tr><td>More</td><td>Kratki strmi valovi, pjena i posolica</td><td>Dugi visoki valovi, mrtvo more i nakon prestanka</td></tr>
+<tr><td>Tlak zraka</td><td>Raste</td><td>Pada</td></tr>
+<tr><td>Najava</td><td>Oblak „kapa“ na Velebitu i Biokovu, hladan zrak</td><td>Sparina, glavobolja, dulji valovi s juga, pad tlaka</td></tr>
+<tr><td>Zaklon</td><td>Uz obalu pod vjetrom nema zaklona, traži lučicu otvorenu prema jugozapadu</td><td>Luke i uvale otvorene prema sjeveru</td></tr>
+</table></div>
+<h3>Beaufortova ljestvica</h3>
+<div class="tbl"><table>
+<tr><th>Stupanj</th><th>Naziv</th><th>Brzina (čvorovi)</th><th>Izgled mora</th></tr>
+<tr><td>0</td><td>Tišina</td><td>manje od 1</td><td>Glatko kao ogledalo</td></tr>
+<tr><td>1–2</td><td>Lahor, povjetarac</td><td>1–6</td><td>Mreškanje, mali valići</td></tr>
+<tr><td>3</td><td>Slab vjetar</td><td>7–10</td><td>Valići se počinju lomiti</td></tr>
+<tr><td>4</td><td>Umjeren vjetar</td><td>11–16</td><td>Česte bijele krijeste</td></tr>
+<tr><td>5</td><td>Umjereno jak vjetar</td><td>17–21</td><td>Umjereni valovi, mnogo krijesta, malo posolice</td></tr>
+<tr><td>6</td><td>Jak vjetar</td><td>22–27</td><td>Veliki valovi, pjena. Opasno za malu brodicu.</td></tr>
+<tr><td>7</td><td>Žestok vjetar</td><td>28–33</td><td>More se gomila, pjena u prugama</td></tr>
+<tr><td>8–9</td><td>Olujni, jak olujni</td><td>34–47</td><td>Visoki valovi, gusta pjena, smanjena vidljivost</td></tr>
+<tr><td>10–12</td><td>Žestoki olujni do orkan</td><td>48 i više</td><td>Iznimno visoki valovi, more potpuno bijelo</td></tr>
+</table></div>
+<div class="cols">
+  <div class="card"><h4>Gdje pratiti prognozu</h4><p>DHMZ (Državni hidrometeorološki zavod) na meteo.hr objavljuje prognozu za Jadran. Obalne radio postaje Rijeka, Split i Dubrovnik emitiraju je na VHF (vrlo visoka frekvencija) radiju.</p></div>
+  <div class="card"><h4>Grmljavinski oblak</h4><p>Kumulonimbus raste u visinu kao nakovanj. Pod njim su nagli udari vjetra iz svih smjerova, pljusak i munje. Što prije potraži zaklon.</p></div>
+  <div class="card"><h4>Barometar</h4><p>Brz pad tlaka znači pogoršanje i jači vjetar, najčešće jugo. Rast tlaka uz hladan zrak može najaviti buru.</p></div>
+</div>
+</div></section>
+
+<section class="topic" id="sigurnost" data-title="Sigurnost i poziv u pomoć"><div class="wrap">
+<header><h2>Sigurnost i poziv u pomoć</h2></header>
+<p class="intro">Što učiniti kad nešto pođe po zlu: poziv u pomoć, čovjek u moru, požar i prodor vode.</p>
+<div class="cols">
+  <div class="card" style="border-left:4px solid var(--port)"><h4>MAYDAY</h4><p>Poziv u pomoć. Neposredna i ozbiljna opasnost za život ljudi ili brodicu: tonjenje, požar, čovjek u moru.</p></div>
+  <div class="card" style="border-left:4px solid var(--yellow)"><h4>PAN-PAN</h4><p>Hitnost. Ozbiljan problem bez neposredne opasnosti za život: kvar motora blizu obale, lakša ozljeda.</p></div>
+  <div class="card" style="border-left:4px solid var(--stbd)"><h4>SÉCURITÉ</h4><p>Sigurnost. Upozorenje drugima: plutajući predmet, ugašeno svjetlo, olujno upozorenje.</p></div>
+</div>
+<div class="key"><strong>Brojevi i kanali</strong>
+<ul>
+<li>Kanal 16 na VHF (vrlo visoka frekvencija) radiju: poziv u pomoć i opće pozivanje. Kanal 70 služi za DSC (digitalni selektivni poziv) i ne koristi se za govor.</li>
+<li>Telefon 195: Nacionalna središnjica za usklađivanje traganja i spašavanja na moru u Rijeci.</li>
+<li>Telefon 112: jedinstveni broj za hitne službe.</li>
+</ul></div>
+<h3>Kako izgovoriti poziv MAYDAY</h3>
+<figure>
+<ol class="steps">
+<li>„MAYDAY, MAYDAY, MAYDAY“</li>
+<li>„Ovdje brodica Galeb, Galeb, Galeb“ (ime ili oznaka brodice tri puta)</li>
+<li>„MAYDAY, brodica Galeb“</li>
+<li>Pozicija: „dvije milje jugozapadno od svjetionika Pokonji dol“ ili koordinate</li>
+<li>Vrsta opasnosti: „prodor vode, tonemo“</li>
+<li>Potrebna pomoć: „trebamo hitnu pomoć“</li>
+<li>Broj osoba na brodici: „četiri osobe“</li>
+<li>Ostalo: „napuštamo brodicu, imamo prsluke“</li>
+<li>„Prijem“ (OVER) i otpusti tipku za govor</li>
+</ol>
+</figure>
+<h3>Čovjek u moru</h3>
+<figure>
+<svg viewBox="0 0 720 260" role="img" aria-label="Manevar prilaska čovjeku u moru: okret prema strani na koju je pao, prilaz protiv vjetra">
+  <rect width="720" height="260" fill="var(--sea)" rx="6"/>
+  <path d="M100 200 L300 200 C360 200 380 150 380 120 C380 70 320 50 280 70 C250 85 250 120 270 140" fill="none" stroke="var(--magenta)" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#am)"/>
+  <use href="#boat" transform="translate(80 200) rotate(90) scale(.9)"/>
+  <g transform="translate(250 160)"><circle r="16" fill="none" stroke="#E53935" stroke-width="6"/><circle r="6" fill="var(--ink)"/></g>
+  <g transform="translate(600 70)" stroke="var(--ink)" stroke-width="2"><line x1="40" y1="0" x2="-30" y2="0" marker-end="url(#ar)"/><line x1="40" y1="16" x2="-10" y2="16" marker-end="url(#ar)"/></g>
+  <g font-family="Barlow Condensed" font-size="16" fill="var(--ink)"><text x="575" y="110">vjetar</text><text x="200" y="195">čovjek i kolut</text><text x="390" y="110">okret</text><text x="120" y="80">prilaz polako, protiv vjetra,</text><text x="120" y="98">čovjek uz bok, motor u praznom hodu</text></g>
+</svg>
+</figure>
+<ol class="steps">
+<li>Viči „čovjek u moru“ i odmah baci kolut za spašavanje ili bilo što što pluta.</li>
+<li>Odredi jednu osobu koja samo gleda i rukom pokazuje gdje je čovjek. Ne smije ga izgubiti iz vida.</li>
+<li>Okreni krmu i vijak od čovjeka u moru, okretom prema strani na koju je pao.</li>
+<li>Pritisni tipku za pamćenje pozicije na uređaju za satelitsku navigaciju ako ga imaš. Po potrebi pošalji MAYDAY.</li>
+<li>Priđi polako, protiv vjetra ili valova, tako da čovjek bude uz bok kod pramca, a ne kod krme.</li>
+<li>U blizini čovjeka stavi motor u prazni hod da ga vijak ne ozlijedi, zatim ga izvuci na brodicu.</li>
+</ol>
+<div class="cols">
+  <div class="card"><h4>Požar</h4><p>Zatvori dovod goriva i ugasi motor. Okreni brodicu da vjetar odnosi plamen i dim od ljudi. Aparat usmjeri u podnožje plamena. Na zapaljeno gorivo ne lij vodu.</p></div>
+  <div class="card"><h4>Prodor vode</h4><p>Pronađi mjesto prodora, začepi ga (čepovi, krpe, jastuci). Pali pumpu, izbacuj vodu vjedrom, svi u prsluke. Ako ne ide, poziv u pomoć.</p></div>
+  <div class="card"><h4>Nasukanje</h4><p>Odmah ugasi motor ili stavi u prazni hod. Provjeri prodor vode i ozljede. Ne vozi naprijed jače. Pokušaj se odvojiti krmom, prebacivanjem tereta ili uz pomoć drugog plovila.</p></div>
+  <div class="card"><h4>Pothlađenost</h4><p>Osoba izvučena iz mora: skini mokru odjeću, utopli je dekama, daj joj toplo slatko piće ako je pri svijesti. Ne trljaj kožu i ne daj alkohol.</p></div>
+</div>
+<h3>Signali opasnosti</h3>
+<p>Svaki od ovih signala znači da je netko u opasnosti i treba pomoć: crvena ručna baklja ili raketa s padobranom, narančasti dim, polagano dizanje i spuštanje ispruženih ruku, neprekidan zvuk sirene, SOS (Morseov signal opasnosti) svjetlom ili zvukom, riječ MAYDAY preko radija, zastave N i C jedna iznad druge, četvrtasta zastava s kuglom iznad ili ispod nje.</p>
+</div></section>
+
+<section class="topic" id="manevar" data-title="Manevriranje, vez i sidrenje"><div class="wrap">
+<header><h2>Manevriranje, vez i sidrenje</h2></header>
+<p class="intro">Kako se brodica ponaša pod motorom, kako pristati i kako sigurno usidriti.</p>
+<div class="cols">
+  <div class="card"><h4>Učinak vijka</h4><p>Desnokretni vijak pri vožnji krmom zanosi krmu ulijevo. Zato brodica s jednim motorom lakše pristaje lijevim bokom uz obalu.</p></div>
+  <div class="card"><h4>Brodica nema kočnicu</h4><p>Zaustavlja se vožnjom krmom. Prilazi obali sporo, onoliko brzo koliko treba da kormilo još djeluje.</p></div>
+  <div class="card"><h4>Vjetar i struja</h4><p>Pristaj protiv vjetra ili struje. Tako imaš više kontrole i možeš se zaustaviti bez jake vožnje krmom.</p></div>
+  <div class="card"><h4>Izvanbrodski motor</h4><p>Kormilariš okretanjem cijelog motora. Bez gasa nema ni kormilarenja.</p></div>
+</div>
+<figure>
+<svg viewBox="0 0 720 300" role="img" aria-label="Sidrenje: duljina lanca tri do pet puta veća od dubine">
+  <rect width="720" height="300" fill="var(--paper)"/>
+  <rect y="90" width="720" height="210" fill="var(--sea)"/>
+  <line x1="0" y1="90" x2="720" y2="90" stroke="var(--sea2)" stroke-width="3"/>
+  <path d="M0 250 C200 255 400 245 720 255 L720 300 L0 300 Z" fill="var(--land)"/>
+  <path d="M560 60 L690 60 L700 52 C690 85 675 100 640 104 L585 104 C570 100 562 90 560 75 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M680 70 C620 140 420 230 160 246" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 3"/>
+  <g transform="translate(140 246)" stroke="var(--ink)" stroke-width="3" fill="none"><path d="M20 0 L-14 0"/><path d="M-14 0 L-24 -12 M-14 0 L-24 10"/></g>
+  <line x1="40" y1="90" x2="40" y2="250" stroke="var(--magenta)" stroke-width="2" marker-end="url(#am)"/>
+  <g font-family="Barlow Condensed" font-size="17" fill="var(--ink)"><text x="48" y="175" fill="var(--magenta)">dubina d</text><text x="330" y="190">lanac: 3 do 5 puta d</text><text x="330" y="210" font-size="15" fill="var(--muted)">konop: 5 do 7 puta d, a u jakom vjetru više</text><text x="110" y="280">dno: pijesak i mulj dobro drže</text></g>
+  <g transform="translate(560 30)" stroke="var(--ink)" stroke-width="2"><line x1="120" y1="0" x2="40" y2="0" marker-end="url(#ar)"/></g><text x="520" y="22" font-family="Barlow Condensed" font-size="15" fill="var(--ink)">vjetar</text>
+</svg>
+</figure>
+<ol class="steps">
+<li>Izaberi sidrište zaštićeno od vjetra koji puše i koji je najavljen, s dnom od pijeska ili mulja. Izbjegavaj livade posidonije i kamenje.</li>
+<li>Priđi polako pramcem u vjetar i zaustavi se iznad mjesta gdje želiš sidro.</li>
+<li>Spuštaj sidro dok ne dotakne dno, zatim izdaj lanac dok brodica polako ide krmom.</li>
+<li>Kad je lanac izdan, kratko daj krmom da se sidro ukopa.</li>
+<li>Uzmi dvije oznake na obali i provjeravaj da se ne pomiču. Ako se pomiču, sidro „ore“ i treba ponoviti.</li>
+</ol>
+<div class="key"><strong>Vez krmom (mediteranski vez)</strong>U marini se brodica veže krmom prema obali s dvije krmene cime, a pramac drži muring. To je deblji konop vezan preko lanca za betonski blok na dnu. Od muringa do obale vodi tanka uzica, vezana na obali pored samog veza.
+<ol style="margin:8px 0 0;padding-left:22px">
+<li>Priđi krmom polako. Blizu obale stavi motor u prazni hod.</li>
+<li>Prvo veži privjetrinsku krmenu cimu, zatim zavjetrinsku. Obje ostavi malo labave.</li>
+<li>Uzicu uzmi s obale kod krme (kukom ili ti je doda mornar). Vodi je s vanjske strane bokobrana prema pramcu i njome izvuci muring.</li>
+<li>Zategni muring i veži ga na pramčanu bitvu.</li>
+<li>Tek onda dotegni krmene cime, tako da krma ostane oko metar od obale.</li>
+</ol>
+Pazi da ni uzica ni muring ne uđu u vijak.</div>
+<h3>Čvorovi</h3>
+<div class="cols">
+  <div class="card"><h4>Osmica</h4><p>Zaustavni čvor na kraju konopa, da konop ne iscuri kroz koloturnik ili okov.</p></div>
+  <div class="card"><h4>Pasica</h4><p>Petlja koja se ne steže i lako se odvezuje. Za vezivanje oko stupa i za spašavanje čovjeka iz mora.</p></div>
+  <div class="card"><h4>Volta na bitvi</h4><p>Vezivanje cime za bitvu: obilazak, nekoliko osmica preko krakova i završni zahvat.</p></div>
+  <div class="card"><h4>Okretaj i dva polušlaga</h4><p>Vezivanje za prsten, stup ili kolut. Drži pod opterećenjem i lako se odveže.</p></div>
+  <div class="card"><h4>Škotski uzao</h4><p>Spajanje dvaju konopa, i kad su različite debljine.</p></div>
+</div>
+</div></section>
+
+<section class="topic" id="motor" data-title="Motor i održavanje"><div class="wrap">
+<header><h2>Motor i održavanje</h2></header>
+<p class="intro">Osnove koje sprečavaju najčešće kvarove na moru.</p>
+<div class="cols">
+  <div class="card"><h4>Kontrolni mlaz vode</h4><p>Motor hlađen morem izbacuje mlaz vode. Ako mlaza nema, odmah ugasi motor: začepljen usis (vrećica, alge) ili istrošen rotor pumpe dovode do pregrijavanja.</p></div>
+  <div class="card"><h4>Benzinske pare</h4><p>Teže su od zraka i skupljaju se na dnu brodice. Prije paljenja unutrašnjeg benzinskog motora prozrači motorni prostor, inače prijeti eksplozija.</p></div>
+  <div class="card"><h4>Točenje goriva</h4><p>Motor ugašen, nitko ne puši, putnici na kopnu. Ne točiti do vrha jer se gorivo širi na suncu. Obriši proliveno gorivo.</p></div>
+  <div class="card"><h4>Dvotaktni i četverotaktni</h4><p>Dvotaktnom motoru ulje se dodaje u gorivo ili ga miješa pumpa. Četverotaktni ima ulje u karteru i treba mu provjeravati razinu.</p></div>
+  <div class="card"><h4>Paljenje</h4><p>Ručica gasa u praznom hodu, sigurnosna narukvica pričvršćena, otvoren odušak spremnika goriva i stisnuta pumpica na crijevu.</p></div>
+  <div class="card"><h4>Motor se gasi ili ne pali</h4><p>Najčešće: nema goriva, zatvoren odušak spremnika, zrak u crijevu, prljav filter goriva, mokra ili istrošena svjećica.</p></div>
+</div>
+</div></section>
+
+<section class="topic" id="kviz" data-title="Kviz za ponavljanje"><div class="wrap">
+<header><h2>Kviz za ponavljanje</h2></header>
+<p class="intro">Pitanja iz svih tema u slučajnom redoslijedu. Nakon odgovora vidiš objašnjenje.</p>
+<div class="quizbar"><span class="score" id="qScore">Točno 0 od 0</span><button class="btn" id="qReset">Nova runda</button></div>
+<div id="quiz"></div>
+</div></section>
+
+<footer>
+<p>Priručnik za učenje, nije službeni ispitni materijal. Propisi se mijenjaju, pa brojeve i postupke provjeri u važećem pravilniku i u lučkoj kapetaniji.</p>
+</footer>
+</main>
+</div>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS="http://www.w3.org/2000/svg";
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- navigation, progress ---------- */
+const topics=$$("section.topic");
+const learned=new Set(store.get("bb-learned",[]));
+const toc=$("#toc");
+topics.forEach(sec=>{
+  const li=document.createElement("li");
+  li.innerHTML=`<a href="#${sec.id}">${sec.dataset.title}</a>`;
+  toc.appendChild(li);
+  const b=document.createElement("button");
+  b.className="learned"; b.type="button";
+  b.dataset.id=sec.id;
+  $("header",sec).appendChild(b);
+  b.addEventListener("click",()=>{learned.has(sec.id)?learned.delete(sec.id):learned.add(sec.id);store.set("bb-learned",[...learned]);paint()});
+});
+function paint(){
+  $$(".learned").forEach(b=>{const on=learned.has(b.dataset.id);b.setAttribute("aria-pressed",on);b.textContent=on?"✓ Naučeno":"Označi kao naučeno"});
+  $$("#toc a").forEach(a=>a.classList.toggle("done",learned.has(a.getAttribute("href").slice(1))));
+  const n=topics.filter(t=>learned.has(t.id)).length;
+  $("#progBar").style.width=(n/topics.length*100)+"%";
+  $("#progTxt").textContent=`${n} od ${topics.length} tema naučeno`;
+}
+paint();
+const side=$("#side"), mb=$("#menuBtn");
+mb.addEventListener("click",()=>{const o=side.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+toc.addEventListener("click",e=>{if(e.target.closest("a")){side.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")side.classList.remove("open")});
+
+/* theme */
+function setTheme(t){if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);$$(".theme button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));store.set("bb-theme",t)}
+$$(".theme button").forEach(b=>b.addEventListener("click",()=>setTheme(b.dataset.t)));
+setTheme(store.get("bb-theme","auto"));
+
+/* countdown */
+(function(){const exam=new Date(2026,10,27);const now=new Date();now.setHours(0,0,0,0);const d=Math.round((exam-now)/864e5);
+  if(d>0){$("#cdDays").textContent=d;$("#cdTxt").textContent=(d===1?"dan":"dana")+" do ispita 27. studenoga 2026.";$("#countdown").hidden=false}
+  else if(d===0){$("#cdDays").textContent="Danas";$("#cdTxt").textContent="je ispit. Sretno!";$("#countdown").hidden=false}})();
+
+/* tabs */
+$$(".tabs").forEach(t=>{const bs=$$("button",t);bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);$("#"+x.dataset.p).hidden=!on})}))});
+
+/* ---------- light arcs ---------- */
+(function(){
+  const cx=360,cy=200;
+  const pt=(a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+  const sec=(a1,a2,r,fill,op)=>{const p1=pt(a1,r),p2=pt(a2,r);const large=(a2-a1)>180?1:0;return `<path d="M${cx} ${cy} L${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${r} ${r} 0 ${large} 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} Z" fill="${fill}" opacity="${op}" stroke="${fill}" stroke-width="1.5"/>`};
+  const lab=(a,r,t,c)=>{const p=pt(a,r);return `<text x="${p[0].toFixed(0)}" y="${p[1].toFixed(0)}" text-anchor="middle" fill="${c}">${t}</text>`};
+  $("#arcs").innerHTML=`<svg viewBox="0 0 720 380" role="img" aria-label="Sektori svjetala"><rect width="720" height="380" fill="var(--night)" rx="6"/>
+  ${sec(-112.5,112.5,165,"#F4F1D0",.18)}${sec(0,112.5,115,"#3BD37F",.45)}${sec(-112.5,0,115,"#FF5A5A",.45)}${sec(112.5,247.5,115,"#F4F1D0",.4)}
+  <path d="M${cx} ${cy-30} C${cx+12} ${cy-16} ${cx+12} ${cy+8} ${cx+10} ${cy+28} L${cx-10} ${cy+28} C${cx-12} ${cy+8} ${cx-12} ${cy-16} ${cx} ${cy-30} Z" fill="#DDE6EC" stroke="#fff"/>
+  <g font-family="Barlow Condensed" font-size="17">${lab(0,175,"jarbolno bijelo 225°","#F4F1D0")}${lab(60,140,"zeleno 112,5°","#7BE6A9")}${lab(-60,140,"crveno 112,5°","#FF9C9C")}${lab(180,138,"krmeno bijelo 135°","#F4F1D0")}
+  <text x="20" y="366" fill="#9DB3C3" font-size="15">Pramac je prema gore. Granica jarbolnog i krmenog svjetla je 22,5° iza poprečnice.</text></g></svg>`;
+})();
+
+/* ---------- day shapes & light icons ---------- */
+function shape(t,x,y,c="var(--ink)"){
+  switch(t){
+    case"ball":return `<circle cx="${x}" cy="${y}" r="9" fill="${c}"/>`;
+    case"coneUp":return `<path d="M${x} ${y-10} L${x+10} ${y+8} L${x-10} ${y+8} Z" fill="${c}"/>`;
+    case"coneDown":return `<path d="M${x} ${y+10} L${x+10} ${y-8} L${x-10} ${y-8} Z" fill="${c}"/>`;
+    case"diamond":return `<path d="M${x} ${y-12} L${x+9} ${y} L${x} ${y+12} L${x-9} ${y} Z" fill="${c}"/>`;
+    case"cyl":return `<rect x="${x-8}" y="${y-13}" width="16" height="26" fill="${c}"/>`;
+    case"hour":return `<path d="M${x-10} ${y-14} L${x+10} ${y-14} L${x} ${y} Z M${x-10} ${y+14} L${x+10} ${y+14} L${x} ${y} Z" fill="${c}"/>`;
+    case"flagA":return `<path d="M${x-12} ${y-10} L${x} ${y-10} L${x} ${y+10} L${x-12} ${y+10} Z" fill="#fff" stroke="var(--ink)"/><path d="M${x} ${y-10} L${x+16} ${y-10} L${x+8} ${y} L${x+16} ${y+10} L${x} ${y+10} Z" fill="#1E4FA8"/>`;
+    case"flagH":return `<rect x="${x-12}" y="${y-10}" width="12" height="20" fill="#fff" stroke="var(--ink)"/><rect x="${x}" y="${y-10}" width="12" height="20" fill="#D32F2F"/>`;
+  }
+  return "";
+}
+const LC={w:"#F7F3D2",r:"#FF4D4D",g:"#35D07A",y:"#FFC107"};
+function lightIcon(cols,day){
+  let s=`<svg viewBox="0 0 140 110" width="140" aria-hidden="true"><rect x="0" y="0" width="66" height="110" rx="6" fill="#06111C"/>`;
+  const n=cols.length, gap=Math.min(26,80/Math.max(n,1)), y0=55-(n-1)*gap/2;
+  cols.forEach((c,i)=>{const Y=y0+i*gap;if(c==="rg"){s+=`<circle cx="22" cy="${Y}" r="5" fill="${LC.g}"/><circle cx="44" cy="${Y}" r="5" fill="${LC.r}"/>`;return}s+=`<circle cx="33" cy="${Y}" r="9" fill="${LC[c]}" opacity=".25"/><circle cx="33" cy="${Y}" r="5" fill="${LC[c]}"/>`});
+  s+=`<rect x="74" y="0" width="66" height="110" rx="6" fill="var(--sea)"/>`;
+  const m=day.length, dg=28, d0=55-(m-1)*dg/2;
+  day.forEach((t,i)=>{s+=shape(t,107,d0+i*dg)});
+  return s+`<text x="33" y="104" font-size="10" text-anchor="middle" fill="#9DB3C3" font-family="Barlow">noć</text><text x="107" y="104" font-size="10" text-anchor="middle" fill="var(--muted)" font-family="Barlow">dan</text></svg>`;
+}
+const lightData=[
+ ["Brod na sidru",["w"],["ball"],"Noću jedno sveokolno bijelo svjetlo (veći brod dva: prednje više). Danju crna kugla na pramcu."],
+ ["Ne može manevrirati",["r","r"],["ball","ball"],"Dva crvena sveokolna svjetla okomito. Ako ima vožnju kroz vodu, još i bočna i krmeno svjetlo. Danju dvije kugle."],
+ ["Ograničena sposobnost manevriranja",["r","w","r"],["ball","diamond","ball"],"Crveno-bijelo-crveno okomito. Danju kugla, romb, kugla. Na primjer brod koji polaže kabel ili jaruža."],
+ ["Ograničen gazom",["r","r","r"],["cyl"],"Tri crvena sveokolna svjetla okomito uz svjetla motornog broda. Danju valjak."],
+ ["Ribarski brod koji koća",["g","w"],["hour"],"Zeleno iznad bijelog. Pamtilica: zelena livada, bijela ovca, koćarica „pase“ dno. Danju dva stošca spojena vrhovima."],
+ ["Ribarski brod (ne koća)",["r","w"],["hour"],"Crveno iznad bijelog, na primjer brod s plivaricom ili parangalom. Danju isti znak kao koćarica."],
+ ["Nasukan brod",["r","r","w"],["ball","ball","ball"],"Sidreno svjetlo i dva crvena okomito. Danju tri kugle okomito."],
+ ["Peljarski brod",["w","r"],["flagH"],"Bijelo iznad crvenog. Pamtilica: bijela kapa, crveni nos peljara. Danju zastava H."],
+ ["Jedrilica pod jedrima",["rg"],[],"Samo bočna svjetla i krmeno, bez jarbolnog. Do 20 metara smije umjesto toga imati trobojno svjetlo na vrhu jarbola. Danju nema znaka."],
+ ["Jedrilica na motor",["w","rg"],["coneDown"],"Motorni brod: jarbolno bijelo, bočna i krmeno. Danju stožac s vrhom prema dolje, i kad su jedra podignuta."],
+ ["Tegljač, tegalj do 200 metara",["w","w","rg"],[],"Dva jarbolna bijela okomito, bočna, krmeno i žuto svjetlo za tegljenje iznad krmenog. Danju nema znaka."],
+ ["Tegljač, tegalj dulji od 200 metara",["w","w","w","rg"],["diamond"],"Tri jarbolna bijela okomito, bočna, krmeno i žuto iznad krmenog. Danju romb."],
+ ["Tegljeni brod",["rg"],["diamond"],"Samo bočna svjetla i krmeno. Danju romb ako je tegalj dulji od 200 metara."],
+ ["Brod na zračnom jastuku",["y","w","rg"],[],"Kad plovi iznad vode: žuto bljeskajuće sveokolno svjetlo, uz jarbolno, bočna i krmeno svjetlo motornog broda. Danju nema znaka."],
+ ["Ronioci pod vodom",["r","w","r"],["flagA"],"Brod koji podržava ronioce ima ograničenu sposobnost manevriranja. Danju kruta zastava A, bijelo-plava. Drži se podalje."]
+];
+$("#lightCards").innerHTML=lightData.map(d=>`<button class="fc" type="button" aria-pressed="false"><span class="in"><span class="f">${lightIcon(d[1],d[2])}<b style="font-family:var(--cond);font-size:1.05rem;margin-top:8px">${d[0]}</b><span>dodirni za opis</span></span><span class="b"><b>${d[0]}</b>${d[3]}</span></span></button>`).join("");
+
+/* ---------- trainer ---------- */
+const types=[
+ {n:"Motorni brod kraći od 50 metara u plovidbi",m:1,s:1,st:1,a:[]},
+ {n:"Motorni brod dulji od 50 metara u plovidbi",m:2,s:1,st:1,a:[]},
+ {n:"Jedrilica pod jedrima",m:0,s:1,st:1,a:[],sail:1},
+ {n:"Tegljač, tegalj do 200 metara",m:0,mv:2,s:1,st:1,a:[],tow:1},
+ {n:"Tegljač, tegalj dulji od 200 metara",m:0,mv:3,s:1,st:1,a:[],tow:1},
+ {n:"Brod na sidru",m:0,s:0,st:0,a:["w"]},
+ {n:"Brod koji ne može manevrirati, bez vožnje",m:0,s:0,st:0,a:["r","r"]},
+ {n:"Brod koji ne može manevrirati, s vožnjom",m:0,s:1,st:1,a:["r","r"]},
+ {n:"Brod ograničene sposobnosti manevriranja",m:1,s:1,st:1,a:["r","w","r"]},
+ {n:"Brod ograničen gazom",m:1,s:1,st:1,a:["r","r","r"]},
+ {n:"Koćarica u ribolovu",m:0,s:1,st:1,a:["g","w"]},
+ {n:"Ribarski brod u ribolovu (ne koća)",m:0,s:1,st:1,a:["r","w"]},
+ {n:"Nasukan brod",m:0,s:0,st:0,a:["r","r","w"]},
+ {n:"Peljarski brod na dužnosti",m:0,s:1,st:1,a:["w","r"]},
+ {n:"Brod na zračnom jastuku",m:1,s:1,st:1,a:["y"],hov:1}
+];
+const aspects={pramac:"Brod ti dolazi ravno u susret, pramcem prema tebi.",lijevi:"Vidiš mu lijevi bok (crveno): plovi s tvoje lijeve strane udesno. Ako ti je s desne strane, ti ustupaš put.",desni:"Vidiš mu desni bok (zeleno): plovi s tvoje desne strane ulijevo.",krma:"Vidiš mu krmu: udaljava se od tebe."};
+let tr={ok:0,all:0,cur:null};
+function glow(x,y,c,r=6){return `<circle cx="${x}" cy="${y}" r="${r*3}" fill="${LC[c]}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${LC[c]}"/>`}
+function drawScene(t,asp){
+  let s=`<rect width="600" height="260" fill="#030B14"/><rect y="185" width="600" height="75" fill="#06182A"/><line x1="0" y1="185" x2="600" y2="185" stroke="#123049"/>`;
+  for(let i=0;i<40;i++){s+=`<circle cx="${(i*137)%600}" cy="${(i*53)%170}" r="${i%3?0.8:1.3}" fill="#BFD3E6" opacity=".5"/>`}
+  const cx=300; let topY=40;
+  const stackH=t.a.length*28;
+  t.a.forEach((c,i)=>{s+=t.hov?`<g class="blink">${glow(cx,topY+i*28,c)}</g>`:glow(cx,topY+i*28,c)});
+  let y=topY+stackH+10; if(t.a.length===0)y=70;
+  if(asp!=="krma"&&t.mv){const X=asp==="pramac"?cx:cx+(asp==="lijevi"?20:-20);for(let i=0;i<t.mv;i++)s+=glow(X,y+i*22,"w");y+=(t.mv-1)*22}
+  if(asp!=="krma"&&t.m){
+    if(t.m===2){
+      if(asp==="pramac"){s+=glow(cx,y+20,"w")+glow(cx,y-5,"w")}
+      else{const f=asp==="lijevi"?1:-1;s+=glow(cx+f*55,y+25,"w")+glow(cx-f*60,y,"w")}
+    } else {s+=glow(asp==="pramac"?cx:cx+(asp==="lijevi"?20:-20),y+10,"w")}
+  }
+  const sy=y+70;
+  if(t.var==="tri"){ // trobojno svjetlo na vrhu jarbola
+    if(asp==="pramac"){s+=glow(cx+9,46,"r",4)+glow(cx-9,46,"g",4)}else if(asp==="lijevi")s+=glow(cx,46,"r",5);else if(asp==="desni")s+=glow(cx,46,"g",5);else s+=glow(cx,46,"w",5);
+    $("#scene").innerHTML=s;return}
+  if(t.var==="rg"&&asp!=="krma"||t.var==="rg"&&asp==="krma"){s+=glow(cx,40,"r")+glow(cx,66,"g")}
+  if(t.s){
+    if(asp==="pramac"){s+=glow(cx+26,sy,"r")+glow(cx-26,sy,"g")}
+    else if(asp==="lijevi")s+=glow(cx+40,sy,"r");
+    else if(asp==="desni")s+=glow(cx-40,sy,"g");
+  }
+  if(t.st&&asp==="krma"){s+=glow(cx,sy+5,"w");if(t.tow)s+=glow(cx,sy-17,"y")}
+  $("#scene").innerHTML=s;
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const dayTypes=[
+ {n:"Brod na sidru",sh:["ball"],k:"m",e:"Jedna crna kugla na pramčanom dijelu, tamo gdje se vidi najbolje. Noću sveokolno bijelo svjetlo."},
+ {n:"Brod koji ne može manevrirati",sh:["ball","ball"],k:"m",e:"Dvije crne kugle okomito. Noću dva crvena svjetla."},
+ {n:"Brod ograničene sposobnosti manevriranja",sh:["ball","diamond","ball"],k:"m",e:"Kugla, romb, kugla. Noću crveno-bijelo-crveno."},
+ {n:"Brod ograničen gazom",sh:["cyl"],k:"m",e:"Crni valjak. Noću tri crvena svjetla okomito."},
+ {n:"Ribarski brod u ribolovu",sh:["hour"],k:"m",e:"Dva stošca spojena vrhovima. Danju je znak isti za koćaricu i ostale ribarske brodove, razlikuju se tek noću po svjetlima."},
+ {n:"Nasukan brod",sh:["ball","ball","ball"],k:"m",e:"Tri crne kugle okomito. Noću sidreno svjetlo i dva crvena."},
+ {n:"Jedrilica na motor",sh:["coneDown"],k:"s",fwd:1,e:"Jedrilica koja plovi na motor (i kad su jedra podignuta) ističe stožac s vrhom prema dolje. Pravila je smatraju motornim brodom."},
+ {n:"Jedrilica pod jedrima",sh:[],k:"s",e:"Jedrilica samo pod jedrima nema dnevni znak. Ima prednost pred motornim brodom."},
+ {n:"Brod koji podržava ronioce",sh:["flagA"],k:"m",e:"Kruta zastava A (bijelo-plava). Ronioci su pod vodom, drži se podalje i uspori."},
+ {n:"Peljarski brod na dužnosti",sh:["flagH"],k:"m",e:"Zastava H (bijelo-crvena). Noću bijelo iznad crvenog."},
+ {n:"Motorni brod u plovidbi",sh:[],k:"m",e:"Motorni brod u plovidbi danju nema dnevni znak."},
+ {n:"Tegljenje dulje od 200 metara",sh:["diamond"],k:"t",e:"Romb na tegljaču i na tegljenom brodu. Kraće tegljenje danju nema znaka. Nikad ne prolazi između njih."}
+];
+function drawDay(d){
+  let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC5E8"/><stop offset="1" stop-color="#DCEFF8"/></linearGradient></defs><rect width="600" height="185" fill="url(#sky)"/><rect y="185" width="600" height="75" fill="#2F6E93"/><path d="M0 200 Q 40 195 80 200 T 160 200 T 240 200 T 320 200 T 400 200 T 480 200 T 560 200 T 640 200" stroke="#5C93B3" fill="none"/>`;
+  if(d.k==="t"){s+=`<path d="M60 172 L220 172 L205 205 L75 205 Z" fill="#B71C1C" stroke="#1d2b36" stroke-width="2"/><rect x="90" y="140" width="80" height="32" fill="#F4F4F0" stroke="#1d2b36" stroke-width="2"/><line x1="130" y1="140" x2="130" y2="30" stroke="#1d2b36" stroke-width="4"/><path d="M220 190 Q 330 215 420 192" stroke="#1d2b36" fill="none" stroke-width="2"/><path d="M410 180 L570 180 L560 208 L420 208 Z" fill="#5a5f63" stroke="#1d2b36" stroke-width="2"/><line x1="490" y1="180" x2="490" y2="95" stroke="#1d2b36" stroke-width="4"/>`;
+    s+=`<g transform="translate(130 70) scale(1.5)">${shape("diamond",0,0,"#111")}</g><g transform="translate(490 120) scale(1.5)">${shape("diamond",0,0,"#111")}</g>`;$("#scene").innerHTML=s;$("#scene").setAttribute("aria-label","Dnevni prizor tegljenja");return}
+  if(d.k==="s"){
+    s+=`<path d="M205 178 L420 178 L400 205 L220 205 Z" fill="#F4F4F0" stroke="#1d2b36" stroke-width="2"/><line x1="320" y1="178" x2="320" y2="28" stroke="#1d2b36" stroke-width="4"/><line x1="320" y1="34" x2="210" y2="176" stroke="#1d2b36" stroke-width="1.5"/>`;
+    if(d.n==="Jedrilica pod jedrima")s+=`<path d="M324 36 L324 170 L410 170 Z" fill="#fff" stroke="#9aa"/><path d="M316 40 L316 170 L222 170 Z" fill="#fff" stroke="#9aa"/>`;
+    else s+=`<path d="M324 150 L324 170 L340 170 Z" fill="#fff" stroke="#9aa"/><path d="M405 182 Q 430 186 455 182" stroke="#fff" fill="none" stroke-width="2" opacity=".8"/>`;
+  } else {
+    s+=`<path d="M170 172 L440 172 L420 208 L195 208 Z" fill="#B71C1C" stroke="#1d2b36" stroke-width="2"/><rect x="190" y="160" width="250" height="12" fill="#1d2b36"/><rect x="235" y="128" width="110" height="32" fill="#F4F4F0" stroke="#1d2b36" stroke-width="2"/><g fill="#1d2b36">${[250,272,294,316].map(x=>`<rect x="${x}" y="137" width="14" height="10"/>`).join("")}</g><line x1="300" y1="128" x2="300" y2="16" stroke="#1d2b36" stroke-width="4"/>`;
+  }
+  const mx=d.k==="s"?(d.fwd?262:320):300;let y=d.fwd?96:(d.k==="s"?52:[56,46,36][d.sh.length-1]||56);
+  d.sh.forEach(t=>{s+=`<g transform="translate(${mx} ${y}) scale(1.5)">${shape(t,0,0,"#111")}</g>`;y+=32});
+  $("#scene").innerHTML=s;$("#scene").setAttribute("aria-label","Dnevni prizor broda s dnevnim znakovima");
+}
+let trMode=store.get("bb-trmode","mix");
+function newRound(){
+  const day=trMode==="day"||(trMode==="mix"&&Math.random()<.5);
+  $("#trQ").textContent=day?"Danju: koji je to brod?":"Noću: što vidiš?";
+  let t,opts,fbExtra;
+  if(day){t=dayTypes[Math.floor(Math.random()*dayTypes.length)];drawDay(t);opts=shuffle([t,...shuffle(dayTypes.filter(x=>x!==t)).slice(0,3)]);fbExtra=t.e}
+  else{
+    t=types[Math.floor(Math.random()*types.length)];
+    let asp="sve";
+    t.var=null;if(t.sail){const r=Math.random();t.var=r<.3?"tri":r<.55?"rg":null}
+    if(t.s||t.m||t.mv){const pool=t.m===2?["lijevi","desni"]:["pramac","lijevi","desni"];if((t.a.length&&t.st)||t.tow)pool.push("krma");asp=pool[Math.floor(Math.random()*pool.length)]}
+    tr.cur={t,asp};drawScene(t,asp);$("#scene").setAttribute("aria-label","Noćni prizor sa svjetlima broda");
+    opts=shuffle([t,...shuffle(types.filter(x=>x!==t)).slice(0,3)]);fbExtra=(asp==="sve"?"Sveokolna svjetla vide se iz svakog smjera.":aspects[asp])+(t.hov?" Žuto bljeskajuće sveokolno svjetlo ima brod na zračnom jastuku kad plovi iznad vode.":"")+(t.var==="tri"?" Ova jedrilica ima trobojno svjetlo na vrhu jarbola (dopušteno do 20 metara).":t.var==="rg"?" Crveno iznad zelenog na vrhu jarbola smije imati samo jedrilica pod jedrima.":t.ms?" Jedrilica na motor ima jarbolno svjetlo kao motorni brod.":t.tow&&asp==="krma"?" Žuto svjetlo iznad krmenog znači da taj brod tegli. Iza njega je tegljeni brod.":t.tow?` ${t.mv} jarbolna svjetla okomito znače tegljenje.`:t.sail?" Bez jarbolnog svjetla: to je jedrilica.":"");
+  }
+  $("#trOpts").innerHTML=opts.map(o=>`<button type="button">${o.n}</button>`).join("");
+  $("#trFb").textContent="";
+  $$("#trOpts button").forEach((b,i)=>b.addEventListener("click",()=>{
+    if($("#trOpts").dataset.done==="1")return;
+    $("#trOpts").dataset.done="1";tr.all++;
+    const right=opts[i]===t; if(right)tr.ok++;
+    $$("#trOpts button").forEach((x,j)=>{if(opts[j]===t)x.classList.add("ok");else if(j===i)x.classList.add("bad")});
+    $("#trFb").textContent=(right?"Točno. ":"Netočno, to je: "+t.n+". ")+fbExtra;
+    $("#trScore").textContent=`Točno ${tr.ok} od ${tr.all}`;
+  }));
+  $("#trOpts").dataset.done="0";
+}
+$$("#trModes button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===trMode);b.addEventListener("click",()=>{trMode=b.dataset.m;store.set("bb-trmode",trMode);$$("#trModes button").forEach(x=>x.setAttribute("aria-pressed",x===b));newRound()})});
+$("#trNext").addEventListener("click",newRound);newRound();
+
+/* ---------- sounds ---------- */
+let actx=null;
+function play(code){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  if(actx.state==="suspended")actx.resume();
+  let t=actx.currentTime+.05;
+  const beep=(d,f=380)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="sawtooth";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.03);g.gain.setValueAtTime(.12,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d);t+=d+.28};
+  if(code==="bell"){for(let i=0;i<14;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=1250;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3);t+=.17}return}
+  [...code].forEach(c=>beep(c==="."?.35:1.5));
+}
+const vis=c=>c==="bell"?"🔔 zvono":[...c].map(x=>x==="."?"●":"▬▬").join(" ");
+const sounds=[[".","Mijenjam kurs udesno"],["..","Mijenjam kurs ulijevo"],["...","Vozim krmom (unatrag)"],[".....","Ne razumijem tvoje namjere ili sumnjam da dovoljno izbjegavaš sudar (najmanje pet kratkih)"],["-","Približavam se zavoju ili mjestu gdje se ne vidi. Brod iza zavoja odgovara istim signalom."],["--.","Uski kanal: namjeravam te prestići s tvoje desne strane"],["--..","Uski kanal: namjeravam te prestići s tvoje lijeve strane"],["-.-.","Odgovor broda kojeg se prestiže: slažem se"]];
+const fog=[["-","Motorni brod koji ima vožnju kroz vodu, najmanje svake dvije minute"],["--","Motorni brod u plovidbi, ali zaustavljen (bez vožnje kroz vodu), svake dvije minute"],["-..","Jedrilica, ribarski brod, brod koji ne može manevrirati, brod ograničene sposobnosti manevriranja ili ograničen gazom, brod koji tegli"],["-...","Tegljeni brod s posadom, odmah nakon signala tegljača"],["bell","Brod na sidru: brzo zvonjenje oko pet sekundi, svake minute"]];
+function fill(id,arr){const tb=$(id);arr.forEach(([c,m])=>{const tr=document.createElement("tr");tr.innerHTML=`<td style="white-space:nowrap;font-size:1.1rem">${vis(c)}</td><td>${m}</td><td><button type="button" class="learned" style="padding:4px 12px">▶ Slušaj</button></td>`;$("button",tr).addEventListener("click",()=>play(c));tb.appendChild(tr)})}
+fill("#soundTbl",sounds);fill("#fogTbl",fog);
+
+/* ---------- IALA ---------- */
+const COL={r:"#D32F2F",g:"#2E7D32",y:"#F2C230",k:"#1A1A1A",w:"#FFFFFF",b:"#1E5BB8"};
+function buoy(bands,top,opt={}){
+  const W=160,H=230; let s=`<svg viewBox="0 0 ${W} ${H}" width="120" aria-hidden="true"><rect width="${W}" height="${H}" fill="var(--sea)" rx="6"/>`;
+  const x0=50,x1=110,yt=95,yb=190, id="c"+Math.random().toString(36).slice(2,8);
+  s+=`<defs><clipPath id="${id}"><path d="M${x0+10} ${yt} L${x1-10} ${yt} L${x1} ${yb} L${x0} ${yb} Z"/></clipPath></defs><g clip-path="url(#${id})">`;
+  if(opt.vert){const n=6,w=(x1-x0)/n;for(let i=0;i<n;i++)s+=`<rect x="${x0+i*w}" y="${yt}" width="${w+.5}" height="${yb-yt}" fill="${COL[bands[i%2]]}"/>`}
+  else{const h=(yb-yt)/bands.length;bands.forEach((c,i)=>{s+=`<rect x="${x0}" y="${yt+i*h}" width="${x1-x0}" height="${h+.5}" fill="${COL[c]}"/>`})}
+  s+=`</g><path d="M${x0+10} ${yt} L${x1-10} ${yt} L${x1} ${yb} L${x0} ${yb} Z" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=`<rect x="40" y="${yb}" width="80" height="12" rx="3" fill="#555"/><path d="M20 ${yb+18} Q 45 ${yb+10} 80 ${yb+18} T 140 ${yb+18}" stroke="#fff" fill="none" opacity=".6"/>`;
+  s+=`<line x1="80" y1="${yt}" x2="80" y2="30" stroke="var(--ink)" stroke-width="3"/>`;
+  const tc=COL[opt.tc||"k"];
+  const cone=(cy,up)=>up?`<path d="M80 ${cy-13} L94 ${cy+9} L66 ${cy+9} Z" fill="${tc}"/>`:`<path d="M80 ${cy+13} L94 ${cy-9} L66 ${cy-9} Z" fill="${tc}"/>`;
+  switch(top){
+    case"can":s+=`<rect x="68" y="34" width="24" height="26" fill="${tc}"/>`;break;
+    case"cone":s+=cone(48,true);break;
+    case"N":s+=cone(34,true)+cone(64,true);break;
+    case"S":s+=cone(34,false)+cone(64,false);break;
+    case"E":s+=cone(36,true)+cone(62,false);break;
+    case"W":s+=cone(36,false)+cone(62,true);break;
+    case"2b":s+=`<circle cx="80" cy="36" r="11" fill="${tc}"/><circle cx="80" cy="64" r="11" fill="${tc}"/>`;break;
+    case"ball":s+=`<circle cx="80" cy="50" r="13" fill="${tc}"/>`;break;
+    case"x":s+=`<path d="M68 38 L92 62 M92 38 L68 62" stroke="${tc}" stroke-width="7"/>`;break;
+    case"plus":s+=`<path d="M80 34 L80 66 M64 50 L96 50" stroke="${tc}" stroke-width="7"/>`;break;
+  }
+  if(opt.light)s+=`<circle cx="80" cy="18" r="9" fill="${opt.light}" opacity=".3"/><circle cx="80" cy="18" r="4.5" fill="${opt.light}"/>`;
+  return s+"</svg>";
+}
+const ialaData=[
+ ["Lateralna lijeva",buoy(["r"],"can",{tc:"r",light:"#FF4D4D"}),"Crvena, vršna oznaka valjak. Ulazeći u luku ostavljaš je s lijeve strane. Svjetlo crveno."],
+ ["Lateralna desna",buoy(["g"],"cone",{tc:"g",light:"#35D07A"}),"Zelena, vršna oznaka stožac vrhom gore. Ulazeći u luku ostavljaš je s desne strane. Svjetlo zeleno."],
+ ["Sjeverna kardinalna",buoy(["k","y"],"N",{light:"#fff"}),"Crno iznad žutog, stošci gore. Prođi sjeverno. Svjetlo bijelo, neprekidno brzo bljeskanje."],
+ ["Istočna kardinalna",buoy(["k","y","k"],"E",{light:"#fff"}),"Crno-žuto-crno, stošci spojeni bazama. Prođi istočno. Svjetlo: 3 bljeska."],
+ ["Južna kardinalna",buoy(["y","k"],"S",{light:"#fff"}),"Žuto iznad crnog, stošci dolje. Prođi južno. Svjetlo: 6 bljeskova i jedan dugi."],
+ ["Zapadna kardinalna",buoy(["y","k","y"],"W",{light:"#fff"}),"Žuto-crno-žuto, stošci spojeni vrhovima. Prođi zapadno. Svjetlo: 9 bljeskova."],
+ ["Osamljena opasnost",buoy(["k","r","k"],"2b",{light:"#fff"}),"Crna s crvenim pojasom, dvije crne kugle. Postavljena na samu opasnost, oko nje je plovna voda. Svjetlo bijelo, skupina od 2 bljeska."],
+ ["Sigurna voda",buoy(["r","w"],"ball",{vert:1,tc:"r",light:"#fff"}),"Crveno-bijele okomite pruge, crvena kugla. Oko oznake je plovna voda, često označava sredinu kanala ili prilaz. Svjetlo bijelo, izofazno, dugi bljesak ili Morse A."],
+ ["Posebna oznaka",buoy(["y"],"x",{tc:"y",light:"#F2C230"}),"Žuta, žuti križ X. Označava posebno područje: kupalište, uzgajalište, cjevovod, vojno vježbalište. Svjetlo žuto."],
+ ["Nova opasnost",buoy(["b","y"],"plus",{vert:1,tc:"y",light:"#4D8BFF"}),"Plavo-žute okomite pruge, žuti uspravni križ. Nova podrtina ili opasnost još nije na kartama. Svjetlo naizmjenično plavo i žuto."]
+];
+$("#ialaCards").innerHTML=ialaData.map(d=>`<button class="fc" type="button" aria-pressed="false"><span class="in"><span class="f">${d[1]}<b style="font-family:var(--cond);font-size:1.05rem;margin-top:6px">${d[0]}</b><span>dodirni za opis</span></span><span class="b"><b>${d[0]}</b>${d[2]}</span></span></button>`).join("");
+$$(".fc").forEach(c=>c.addEventListener("click",()=>c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true")));
+/* lateral row in harbour diagram */
+(function(){let s="";[[230,235],[265,175],[295,122]].forEach(([x,y])=>{s+=`<rect x="${x-9}" y="${y-22}" width="18" height="28" fill="#D32F2F" stroke="var(--ink)"/><rect x="${x-6}" y="${y-34}" width="12" height="10" fill="#D32F2F"/>`});
+[[490,235],[455,175],[425,122]].forEach(([x,y])=>{s+=`<path d="M${x-10} ${y+6} L${x-7} ${y-22} L${x+7} ${y-22} L${x+10} ${y+6} Z" fill="#2E7D32" stroke="var(--ink)"/><path d="M${x} ${y-38} L${x+7} ${y-26} L${x-7} ${y-26} Z" fill="#2E7D32"/>`});
+$("#lateralRow").innerHTML=s})();
+
+/* ---------- calculators ---------- */
+function calc(){
+  const v=parseFloat($("#cSpeed").value),t=parseFloat($("#cTime").value),d=parseFloat($("#cDist").value),w=$("#cWhat").value;
+  const f=(n,k=1)=>n.toLocaleString("hr-HR",{maximumFractionDigits:k});
+  [["d","#cDist"],["t","#cTime"],["v","#cSpeed"]].forEach(([k,id])=>{const el=$(id);el.disabled=k===w;el.placeholder=k===w?"računa se":"";el.style.opacity=k===w?.55:1});
+  const ok=x=>!isNaN(x)&&x>=0;
+  const st=a=>`<ol class="steps" style="margin:8px 0 0;font-size:.98rem">${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+  let o="Upiši dva poznata podatka.";
+  if(w==="d"&&ok(v)&&ok(t)){const h=t/60,r=v*h;o=`Udaljenost: <b>${f(r,2)}</b> nautičkih milja`+st([
+    `Osnovna formula: put = brzina × vrijeme. Brzina je u čvorovima (milje na sat), pa vrijeme mora biti u satima.`,
+    `Minute u sate: ${f(t,1)} minuta ÷ 60 = ${f(h,3)} sati.`,
+    `Put: ${f(v,1)} čvorova × ${f(h,3)} sati = <b>${f(r,2)} milja</b>.`,
+    `Brže napamet (pravilo šezdesetice): ${f(v,1)} × ${f(t,1)} ÷ 60 = ${f(r,2)} milja.`,
+    `U kilometrima: ${f(r,2)} × 1,852 = ${f(r*1.852,2)} kilometara.`])}
+  if(w==="t"&&v>0&&ok(d)){const h=d/v,m=h*60;o=`Vrijeme: <b>${hm(m)}</b>`+st([
+    `Iz formule put = brzina × vrijeme slijedi vrijeme = put ÷ brzina.`,
+    `Vrijeme: ${f(d,2)} milja ÷ ${f(v,1)} čvorova = ${f(h,3)} sati.`,
+    `Sati u minute: ${f(h,3)} × 60 = ${f(m,1)} minuta.`,
+    m>=60?`Rastavi na sate i minute: ${f(m,1)} minuta = ${Math.floor(Math.round(m)/60)} × 60 + ${Math.round(m)%60} = <b>${hm(m)}</b>.`:`Zaokruženo: <b>${hm(m)}</b>.`,
+    `Brže napamet: ${f(d,2)} × 60 ÷ ${f(v,1)} = ${f(m,1)} minuta.`])}
+  if(w==="v"&&t>0&&ok(d)){const h=t/60,r=d/h;o=`Brzina: <b>${f(r,1)}</b> čvorova`+st([
+    `Iz formule put = brzina × vrijeme slijedi brzina = put ÷ vrijeme. Vrijeme mora biti u satima.`,
+    `Minute u sate: ${f(t,1)} minuta ÷ 60 = ${f(h,3)} sati.`,
+    `Brzina: ${f(d,2)} milja ÷ ${f(h,3)} sati = <b>${f(r,1)} čvorova</b>.`,
+    `Brže napamet: ${f(d,2)} × 60 ÷ ${f(t,1)} = ${f(r,1)} čvorova.`])}
+  $("#cOut").innerHTML=o;
+}
+["cSpeed","cTime","cDist","cWhat"].forEach(i=>$("#"+i).addEventListener("input",calc));calc();
+function kcalc(){
+  const nf=(v,k)=>v.toFixed(k).replace(".",",");
+  const dir=$("#kDir").value,x=parseFloat($("#kIn").value)||0,dev=parseFloat($("#kDev").value)||0,va=parseFloat($("#kVar").value)||0;
+  const n=a=>((a%360)+360)%360, f=a=>String(Math.round(n(a)*10)/10).padStart(3,"0")+"°", sg=a=>(a>=0?"+ ":"− ")+nf(Math.abs(a),Math.abs(a)%1?1:0)+"°";
+  const ew=a=>a===0?"0°":`${nf(Math.abs(a),Math.abs(a)%1?1:0)}° ${a>0?"istočno (+)":"zapadno (−)"}`;
+  $("#kInL").firstChild.textContent=dir==="k2p"?"Kompasni kurs (°)":"Pravi kurs (°)";
+  let kk,mk,pk,steps;
+  const wrap=v=>(v>=360||v<0)?` → ${v>=360?"oduzmi":"dodaj"} 360° → ${f(v)}`:"";
+  if(dir==="k2p"){kk=x;mk=x+dev;pk=mk+va;
+    steps=`<p>Zadano: KK (kompasni kurs) ${f(kk)}, devijacija ${ew(dev)}, varijacija ${ew(va)}. Od kompasa prema karti ispravke se <b>dodaju</b> s predznakom.</p><ol>
+    <li>Kompas → magnetski: MK (magnetski kurs) = KK + devijacija = ${f(kk)} ${sg(dev)} = <b>${f(mk)}</b>${wrap(mk)}</li>
+    <li>Magnetski → pravi: PK (pravi kurs) = MK + varijacija = ${f(mk)} ${sg(va)} = <b>${f(pk)}</b>${wrap(pk)}</li>
+    <li>Provjera u jednom koraku: PK = KK + devijacija + varijacija = ${f(kk)} ${sg(dev)} ${sg(va)} = ${f(pk)}</li></ol>
+    <p class="big">PK (pravi kurs) = ${f(pk)}</p>`}
+  else{pk=x;mk=x-va;kk=mk-dev;
+    steps=`<p>Zadano: PK (pravi kurs) ${f(pk)} izmjeren na karti, varijacija ${ew(va)}, devijacija ${ew(dev)}. Od karte prema kompasu ispravke se <b>oduzimaju</b> s predznakom.</p><ol>
+    <li>Pravi → magnetski: MK (magnetski kurs) = PK − varijacija = ${f(pk)} ${sg(-va)} = <b>${f(mk)}</b>${wrap(mk)}</li>
+    <li>Magnetski → kompas: KK (kompasni kurs) = MK − devijacija = ${f(mk)} ${sg(-dev)} = <b>${f(kk)}</b>${wrap(kk)}</li>
+    <li>Provjera u jednom koraku: KK = PK − varijacija − devijacija = ${f(pk)} ${sg(-va)} ${sg(-dev)} = ${f(kk)}</li></ol>
+    <p class="big">KK (kompasni kurs) = ${f(kk)}</p>`}
+  steps+=`<div class="hint">Na crtežu se svaki kurs mjeri od svog sjevera u smjeru kazaljke na satu do žute crte kursa: PK od pravog, MK od magnetskog, KK od kompasnog sjevera. Istočna varijacija i devijacija pomiču sjever udesno, pa je kut od tog sjevera do kursa manji.</div>`;
+  $("#kOut").innerHTML=steps;
+  /* drawing */
+  const tot=Math.abs(va)+Math.abs(dev);const k=tot>0?Math.min(Math.max(28/tot,1),6):1;
+  const aT=0,aM=va*k,aC=(va+dev)*k,aK=n(pk);const cx=255,cy=244;
+  const P=(a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+  const line=(a,r,col,w,lab,lx)=>{const [x2,y2]=P(a,r);const [lx2,ly2]=P(a,r+16);return `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" marker-end="url(#kh${col.replace(/\W/g,"")})"/>`+(lab?`<text x="${lx2}" y="${ly2}" fill="${col}" text-anchor="${lx||"middle"}" font-family="Barlow Condensed" font-size="17" font-weight="700">${lab}</text>`:"")};
+  const arc=(a1,a2,r,col,lab,dash)=>{let d=n(a2-a1);if(d<0.01)return "";const [x1,y1]=P(a1,r),[x2,y2]=P(a1+d,r);const [lx,ly]=P(a1+d/2,r+(lab.length>8?-16:14));
+    return `<path d="M${x1} ${y1} A${r} ${r} 0 ${d>180?1:0} 1 ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="4 4"':""}/><text x="${lx}" y="${ly+5}" fill="${col}" text-anchor="middle" font-family="Barlow Condensed" font-size="16" font-weight="600" stroke="var(--surface)" stroke-width="4" paint-order="stroke">${lab}</text>`};
+  const cols={t:"var(--ink)",m:"#D32F2F",c:"#1C7A48",k:"#E3A008"};
+  const mk2=(id,c)=>`<marker id="kh${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="${c}"/></marker>`;
+  let svg=`<defs>${Object.values(cols).map(c=>mk2(c.replace(/\W/g,""),c)).join("")}</defs><rect width="520" height="520" fill="var(--surface)"/>`;
+  svg+=`<circle cx="${cx}" cy="${cy}" r="232" fill="none" stroke="var(--line)" stroke-dasharray="2 6"/>`;
+  svg+=arc(aT,aK,190,cols.t,"PK "+f(pk))+arc(aM,aK,150,cols.m,"MK "+f(mk))+arc(aC,aK,110,cols.c,"KK "+f(kk));
+  if(va)svg+=(va>0?arc(aT,aM,222,cols.m,"var",1):arc(aM,aT,222,cols.m,"var",1));
+  if(dev)svg+=(dev>0?arc(aM,aC,206,cols.c,"dev",1):arc(aC,aM,206,cols.c,"dev",1));
+  svg+=line(aT,232,cols.t,3)+line(aM,232,cols.m,3)+line(aC,232,cols.c,3)+line(aK,235,cols.k,5);
+  svg+=`<g font-family="Barlow Condensed" font-size="15" font-weight="600">${[["pravi sjever",cols.t],["magnetski sjever",cols.m],["kompasni sjever",cols.c],["kurs broda",cols.k]].map(([t,c],i)=>`<line x1="${12+(i%2)*250}" y1="${486+Math.floor(i/2)*22}" x2="${36+(i%2)*250}" y2="${486+Math.floor(i/2)*22}" stroke="${c}" stroke-width="4"/><text x="${42+(i%2)*250}" y="${491+Math.floor(i/2)*22}" fill="${c}">${t}</text>`).join("")}</g>`;
+  svg+=`<g transform="translate(${cx} ${cy}) rotate(${aK}) scale(.9)"><use href="#boat"/></g>`;
+  $("#kSvg").innerHTML=svg;
+  $("#kCap").textContent=k>1.01?`Kutovi varijacije i devijacije na crtežu su povećani oko ${Math.round(k)} puta da se razlikuju. Kurs je nacrtan u pravom smjeru. Brojevi uz lukove su točni.`:`Brojevi uz lukove su točni.`;
+}
+["kDir","kIn","kDev","kVar"].forEach(i=>$("#"+i).addEventListener("input",kcalc));kcalc();
+
+/* ---------- wind rose ---------- */
+const winds=[
+ ["Tramontana",0,"Sjever","Hladan sjeverni vjetar, obično kratkotrajan, zimi može biti jak. Vedro vrijeme."],
+ ["Bura",45,"Sjeveroistok","Najopasniji vjetar Jadrana. Puše s kopna na mahove (refuli), naglo počinje i može prijeći 100 kilometara na sat, najjače pod Velebitom (Senj) i u Velebitskom kanalu. Vrijeme vedro i hladno, more kratko i strmo. Znakovi: oblak „kapa“ na planinama, hladan zrak, rast tlaka."],
+ ["Levant",90,"Istok","Vlažan istočni vjetar, često donosi oblačno i kišovito vrijeme."],
+ ["Jugo",135,"Jugoistok","Topao i vlažan vjetar s mora. Jača postupno, diže duge visoke valove, donosi oblake i kišu, najjači na južnom Jadranu. Znakovi: pad tlaka, sparina, mutan horizont, valovi s juga prije vjetra."],
+ ["Oštro",180,"Jug","Južni vjetar, sličan jugu, donosi valove i kišu."],
+ ["Lebić",225,"Jugozapad","Nagao i opasan, diže velike valove u lukama i uvalama otvorenim prema jugozapadu. Često nastupa kad jugo okreće. Ne ostaj na sidrištu otvorenom prema jugozapadu."],
+ ["Pulenat",270,"Zapad","Zapadni vjetar, ljeti često predvečer i kratkotrajan, može donijeti nevrijeme."],
+ ["Maestral",315,"Sjeverozapad","Ljetni dnevni vjetar s mora. Počinje prijepodne, najjači poslijepodne, slabi do večeri. Znak stabilnog lijepog vremena, ugodan za jedrenje."]
+];
+(function(){
+  let s=`<circle r="150" fill="var(--sea)"/><circle r="85" fill="none" stroke="var(--sea2)" stroke-width="2"/>`;
+  for(let a=0;a<360;a+=22.5){const r1=a%45?70:40,x=Math.sin(a*Math.PI/180),y=-Math.cos(a*Math.PI/180);s+=`<line x1="${(x*r1).toFixed(1)}" y1="${(y*r1).toFixed(1)}" x2="${(x*92).toFixed(1)}" y2="${(y*92).toFixed(1)}" stroke="var(--ink)" stroke-width="${a%45?1:1.5}" opacity=".5"/>`}
+  s+=`<path d="M0 -60 L9 -9 L0 0 L-9 -9 Z" fill="var(--ink)"/><path d="M0 60 L9 9 L0 0 L-9 9 Z" fill="var(--muted)"/>`;
+  winds.forEach((w,i)=>{const x=Math.sin(w[1]*Math.PI/180)*118,y=-Math.cos(w[1]*Math.PI/180)*118;
+    s+=`<g class="w" data-i="${i}" tabindex="0" role="button" aria-label="${w[0]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="30" fill="var(--surface)" stroke="var(--ink)"/><text class="lbl" x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" font-size="${w[0].length>8?13:15}" font-weight="600" fill="var(--ink)">${w[0]}</text></g>`});
+  $("#rose").innerHTML=s;
+  const pick=i=>{$$("#rose g.w").forEach(g=>g.classList.toggle("on",+g.dataset.i===i));const w=winds[i];$("#windInfo").innerHTML=`<h3 style="margin-top:0">${w[0]}</h3><p style="color:var(--muted);margin:2px 0 8px">Puše sa strane: ${w[2].toLowerCase()} (${String(w[1]).padStart(3,"0")}°)</p><p>${w[3]}</p>`};
+  $$("#rose g.w").forEach(g=>{g.addEventListener("click",()=>pick(+g.dataset.i));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(+g.dataset.i)}})});
+  pick(1);
+})();
+
+/* ---------- quiz ---------- */
+const Q=[
+ ["Kojom najvećom brzinom smiješ ploviti 200 metara od obale?",["8 čvorova","5 čvorova","12 čvorova","Bez ograničenja"],0,"Od 150 do 300 metara od obale najviše 8 čvorova, a bliže od 150 metara najviše 5."],
+ ["Od koje udaljenosti od obale smiješ glisirati?",["Više od 300 metara","Više od 150 metara","Više od 100 metara","Više od 50 metara"],0,"Glisiranje je dopušteno tek iza 300 metara od obale, ako lokalno nije zabranjeno."],
+ ["Na kojoj najmanjoj udaljenosti obilaziš plutaču koja označava ronioca?",["50 metara","10 metara","25 metara","150 metara"],0,"Svako plovilo obilazi oznaku ronioca na najmanje 50 metara."],
+ ["Dva motorna broda plove pramac u pramac. Što rade?",["Oba skreću udesno","Oba skreću ulijevo","Manji brod staje","Veći brod skreće"],0,"Oba skreću udesno i mimoilaze se lijevim bokovima."],
+ ["Drugom motornom brodu vidiš crveno bočno svjetlo, kursevi se križaju. Tko ustupa put?",["Ti","On","Onaj tko je brži","Onaj tko je manji"],0,"Crveno znači da ti je s desne strane. Brod koji drugoga ima s desne strane ustupa put."],
+ ["Jedrilica pod jedrima prestiže tvoju motornu brodicu. Tko se drži podalje?",["Jedrilica","Tvoja brodica","Nitko","Onaj koji je bliže obali"],0,"Brod koji prestiže uvijek se drži podalje, bez obzira na vrstu plovila."],
+ ["Kojeg je luka jarbolno svjetlo?",["225°","112,5°","135°","360°"],0,"Jarbolno 225°, bočna po 112,5°, krmeno 135°."],
+ ["Noću vidiš dva crvena svjetla okomito. Što je to?",["Brod koji ne može manevrirati","Brod na sidru","Peljarski brod","Koćarica"],0,"Dva crvena sveokolna svjetla označavaju brod koji ne može manevrirati."],
+ ["Zeleno svjetlo iznad bijelog označava:",["Koćaricu u ribolovu","Peljarski brod","Brod ograničen gazom","Jedrilicu"],0,"Zeleno iznad bijelog je koćarica. Crveno iznad bijelog je ribarski brod koji ne koća."],
+ ["Koji dnevni znak ističe brod na sidru?",["Crnu kuglu","Stožac vrhom dolje","Valjak","Dvije kugle"],0,"Brod na sidru danju ističe jednu crnu kuglu na pramcu."],
+ ["Jedrilica plovi na motor. Što danju ističe?",["Stožac vrhom prema dolje","Crnu kuglu","Zastavu A","Ništa"],0,"Jedrilica na motor je motorni brod i danju ističe stožac s vrhom prema dolje."],
+ ["Što znače tri kratka zvuka?",["Vozim krmom","Skrećem udesno","Skrećem ulijevo","Ne razumijem vaše namjere"],0,"Jedan kratki udesno, dva ulijevo, tri vožnja krmom."],
+ ["Koji zvučni signal u magli daje motorni brod s vožnjom kroz vodu?",["Jedan dugi svake dvije minute","Dva duga svake dvije minute","Pet kratkih","Zvono svake minute"],0,"Jedan dugi zvuk najmanje svake dvije minute. Dva duga daje zaustavljeni motorni brod."],
+ ["Ulaziš u luku. S koje strane ostavljaš crvene oznake?",["S lijeve","S desne","Svejedno","Prolaziš između dvije crvene"],0,"U sustavu IALA A (regija A) ulazeći u luku crveno je lijevo, zeleno desno."],
+ ["Vidiš kardinalnu oznaku: crno iznad žutog, oba stošca gore. Kuda prolaziš?",["Sjeverno od nje","Južno od nje","Istočno od nje","Bilo kuda"],0,"To je sjeverna kardinalna oznaka, sigurna voda je sjeverno."],
+ ["Oznaka crna s crvenim pojasom i dvije crne kugle označava:",["Osamljenu opasnost","Sigurnu vodu","Posebno područje","Novu opasnost"],0,"Oznaka osamljene opasnosti stoji na samoj opasnosti, oko nje je plovna voda."],
+ ["Žuta oznaka sa žutim križem X je:",["Posebna oznaka","Lateralna desna","Kardinalna zapadna","Sigurna voda"],0,"Posebna oznaka označava kupalište, uzgajalište, cjevovod i slična područja."],
+ ["Koliko metara ima jedna nautička milja?",["1852","1609","1000","1500"],0,"Nautička milja je 1852 metra, odnosno jedna minuta geografske širine. 1609 metara je kopnena milja."],
+ ["Gdje na karti mjeriš udaljenost?",["Na bočnoj skali širine","Na gornjoj skali dužine","Na donjoj skali dužine","Ravnalom u centimetrima"],0,"Na skali geografske širine, u visini mjesta gdje mjeriš."],
+ ["Ploviš 12 čvorova. Koliko prijeđeš za 30 minuta?",["6 nautičkih milja","12 nautičkih milja","3 nautičke milje","24 nautičke milje"],0,"12 × 30 ÷ 60 = 6 nautičkih milja."],
+ ["Kompasni kurs je 090°, devijacija +2°, varijacija +3°. Koliki je pravi kurs?",["095°","085°","091°","089°"],0,"MK (magnetski kurs) = 090 + 2 = 092°, PK (pravi kurs) = 092 + 3 = 095°."],
+ ["Što je devijacija?",["Pogreška kompasa zbog željeza i struje na brodu","Razlika pravog i magnetskog sjevera","Zanošenje broda zbog vjetra","Pogreška karte"],0,"Razlika pravog i magnetskog sjevera je varijacija (deklinacija)."],
+ ["Koji vjetar puše na mahove s kopna, sa sjeveroistoka?",["Bura","Jugo","Maestral","Lebić"],0,"Bura puše sa sjeveroistoka s refulima, uz vedro i hladno vrijeme."],
+ ["Koji je vjetar znak lijepog ljetnog vremena?",["Maestral","Jugo","Lebić","Levant"],0,"Maestral je dnevni ljetni vjetar sa sjeverozapada uz stabilno vrijeme."],
+ ["Što najčešće najavljuje jugo?",["Pad tlaka i sparina","Rast tlaka i hladnoća","Oblak kapa na Velebitu","Vrlo dobra vidljivost"],0,"Jugo dolazi s padom tlaka, sparinom i mutnim horizontom. Kapa na Velebitu najavljuje buru."],
+ ["Koji poziv koristiš kad brodica tone?",["MAYDAY","PAN-PAN","SÉCURITÉ","Prijem"],0,"MAYDAY je poziv u pomoć kod neposredne opasnosti za život ili brodicu."],
+ ["Na kojem se VHF (vrlo visoka frekvencija) kanalu govorom šalje poziv u pomoć?",["16","70","9","72"],0,"Kanal 16. Kanal 70 služi za DSC (digitalni selektivni poziv) i nije za govor."],
+ ["Koji je broj Nacionalne središnjice za traganje i spašavanje na moru?",["195","192","194","1987"],0,"195 je broj središnjice u Rijeci. Općenito vrijedi i 112."],
+ ["Čovjek je pao s desnog boka. Prvo što radiš?",["Vičeš i bacaš kolut, okrećeš krmu od njega","Daješ punu brzinu naprijed","Odmah skačeš za njim","Gasiš svjetla"],0,"Uzbuna, kolut, promatrač koji ga ne pušta iz vida, krma i vijak dalje od čovjeka."],
+ ["Koliko lanca izdaješ kod sidrenja?",["3 do 5 puta dubine","Koliko je dubina","2 puta dubine","Uvijek 10 metara"],0,"Lanca 3 do 5 puta dubine, konopa više, a u jakom vjetru još više."],
+ ["Iz motora hlađenog morem ne izlazi kontrolni mlaz vode. Što radiš?",["Odmah gasiš motor i provjeravaš usis","Dodaješ gas","Ploviš dalje do luke","Dolijevaš ulje"],0,"Bez hlađenja motor se pregrijava. Provjeri usis (vrećica, alge) i rotor pumpe."],
+ ["Zašto se prije paljenja prozračuje benzinski motorni prostor?",["Benzinske pare su teže od zraka i mogu eksplodirati","Da se motor ohladi","Zbog vlage","Nije potrebno"],0,"Pare se skupljaju na dnu brodice, jedna iskra može izazvati eksploziju."],
+ ["Na karti piše „B Bl(2) 10s 25m 10M“. Što je 10M?",["Domet svjetla 10 nautičkih milja","Visina 10 metara","Period 10 sekundi","Dubina 10 metara"],0,"M je domet u nautičkim miljama. Visina je 25m, a period 10s."],
+ ["Dubina na karti napisana kao 18 s malim 3 dolje desno znači:",["18,3 metra","18 metara, dno kamen","183 metra","18 metara ili 3 hvata"],0,"Mali broj su desetinke metra."],
+ ["Na koju se razinu odnose dubine na hrvatskim kartama?",["Srednja razina nižih niskih voda živih morskih mijena","Srednja razina mora","Najviša visoka voda","Razina u trenutku mjerenja"],0,"Vrlo niska voda, pa je stvarna dubina obično jednaka ili veća od upisane."],
+ ["Što na karti znači „Pot“ uz luk oko svjetionika?",["Potamnjeni sektor u kojem se svjetlo ne vidi","Pojačano svjetlo","Pristanište","Potopljena podrtina"],0,"Pot je potamnjeni sektor."],
+ ["Na karti piše varijacija 1°10'E 1991 (3'E). Kolika je 2026. godine?",["2°55' istočno","1°13' istočno","1°10' istočno","4°40' istočno"],0,"35 godina × 3' = 105' = 1°45', zbrojeno s 1°10' daje 2°55'."],
+ ["Pravi kurs je 120°, varijacija 3° istočno, devijacija 2° istočno. Kompasni kurs je:",["115°","125°","121°","119°"],0,"KK (kompasni kurs) = 120 − 3 − 2 = 115°."],
+ ["Na karti piše da pozicije sa satelitskog uređaja treba pomaknuti 0,29 minute istočno. Što radiš prije ucrtavanja?",["Dužinu s uređaja povećam za 0,29 minute","Dužinu smanjim za 0,29 minute","Ništa, pozicija s uređaja je uvijek točna na karti","Širinu povećam za 0,29 minute"],0,"Napomena na karti kaže koliko i u kojem smjeru pomaknuti poziciju dobivenu satelitskim sustavom, jer je karta izrađena u drugom geodetskom sustavu."],
+ ["Ucrtavaš poziciju iz azimuta na svjetionik. Kako crtaš crtu?",["Kroz svjetionik, u smjeru pravog azimuta, prema moru (azimut ± 180°)","Od broda u bilo kojem smjeru","Okomito na obalu","Kompasnim azimutom bez preračuna"],0,"Kompasni azimut se prvo preračuna u pravi, a crta ide kroz objekt."],
+ ["Noću vidiš jarbolno bijelo, bočna svjetla i iznad njih žuto svjetlo koje bljeska. Što je to?",["Brod na zračnom jastuku koji plovi iznad vode","Tegljač","Brod na sidru","Posebna oznaka"],0,"Žuto bljeskajuće sveokolno svjetlo ima brod na zračnom jastuku kad ne istiskuje vodu. Žuto svjetlo za tegljenje ne bljeska i vidi se samo s krme."],
+ ["Slovo P u moru na karti označava:",["Pijesak na dnu","Plićinu","Pristanište","Peljara"],0,"Slova opisuju dno: P pijesak, M mulj, K kamen, Š šljunak."],
+ ["Noću vidiš dva bijela jarbolna svjetla okomito, a s krme žuto iznad bijelog. Što je to?",["Tegljač koji tegli","Brod na sidru","Peljarski brod","Jedrilica na motor"],0,"Žuto svjetlo za tegljenje stoji iznad krmenog. Dva jarbolna okomito znače tegalj do 200 metara."],
+ ["Koja svjetla ima tegljeni brod?",["Bočna i krmeno","Jarbolno, bočna i krmeno","Samo sveokolno bijelo","Crveno iznad bijelog"],0,"Tegljeni brod nema jarbolno svjetlo, samo bočna i krmeno."],
+ ["Koji dnevni znak imaju tegljač i tegljeni brod kad je tegalj dulji od 200 metara?",["Romb","Kugla","Valjak","Stožac vrhom dolje"],0,"Romb na oba broda."],
+ ["Jedrilica pod jedrima noću ima:",["Bočna svjetla i krmeno, bez jarbolnog","Jarbolno, bočna i krmeno","Samo jarbolno","Dva crvena okomito"],0,"Jarbolno svjetlo ima tek kad plovi na motor. Do 20 metara smije umjesto toga imati trobojno svjetlo na vrhu jarbola."],
+ ["Dvije jedrilice plove s vjetrom s iste strane. Koja ustupa put?",["Privjetrinska (bliža vjetru)","Zavjetrinska","Veća","Ona koja je s desne strane"],0,"Pri istim uzdama privjetrinska ustupa zavjetrinskoj. Pri različitim uzdama ustupa ona s vjetrom s lijeve strane."],
+ ["Do koliko bruto tona smiješ upravljati s uvjerenjem kategorije B?",["30","15","50","100"],0,"Kategorija B: brodice i jahte za osobne potrebe do 30 bruto tona."],
+ ["Kod koje brzine voditelj mora nositi sigurnosnu narukvicu?",["Više od 20 čvorova","Više od 8 čvorova","Više od 5 čvorova","Uvijek"],0,"Brodice brže od 20 čvorova moraju imati sigurnosnu narukvicu pričvršćenu za voditelja."]
+];
+let qs={ok:0,all:0};
+function quiz(){
+  qs={ok:0,all:0};$("#qScore").textContent="Točno 0 od 0";
+  const box=$("#quiz");box.innerHTML="";
+  shuffle([...Q]).forEach((q,qi)=>{
+    const d=document.createElement("div");d.className="q";
+    const order=shuffle(q[1].map((t,i)=>i));
+    d.innerHTML=`<p>${qi+1}. ${q[0]}</p><div class="a">${order.map(i=>`<button type="button" data-i="${i}">${q[1][i]}</button>`).join("")}</div><div class="ex" hidden>${q[3]}</div>`;
+    $$("button",d).forEach(b=>b.addEventListener("click",()=>{
+      if(d.dataset.done)return;d.dataset.done=1;qs.all++;
+      const right=+b.dataset.i===q[2];if(right)qs.ok++;
+      $$("button",d).forEach(x=>{if(+x.dataset.i===q[2])x.classList.add("ok");else if(x===b)x.classList.add("bad")});
+      $(".ex",d).hidden=false;
+      $("#qScore").textContent=`Točno ${qs.ok} od ${qs.all} (ukupno ${Q.length} pitanja)`;
+    }));
+    box.appendChild(d);
+  });
+}
+$("#qReset").addEventListener("click",()=>{quiz();$("#kviz").scrollIntoView()});quiz();
+
+/* =========== CHART WORK =========== */
+const YEAR=new Date().getFullYear();
+$$(".yr").forEach(e=>e.textContent=YEAR);
+const CH={
+ v1:{n:"Karta 1",full:"Vježbovna karta 1, otoci Lastovac i Mrkan, mjerilo oko 1 : 50 000",src:"charts/vjezbovna-karta-1.svg",w:1400,h:1130,xs:[[90,970],[1310,985]],ys:[[891,2602],[108,2609]],vr:{v:140,y:2016,d:6},dat:null,tol:0.15,
+  L:[["Rt Kosa", 269, 624, "B Bl(2) 10s 21m 10M"], ["Rt Vir", 1119, 695, "B Bl 5s 15m 8M"], ["Hrid Galeb", 800, 355, "B Bl(2) 5s 9m 5M"], ["Luka Brižna, lijevi lukobran", 663, 389, "C Bl 3s 7m 3M"], ["Luka Brižna, desni lukobran", 677, 389, "Z Bl 3s 7m 3M"]]},
+ v2:{n:"Karta 2",full:"Vježbovna karta 2, Luka Zaton i ulazni kanal, mjerilo oko 1 : 50 000",src:"charts/vjezbovna-karta-2.svg",w:1400,h:1141,xs:[[90,900],[1310,915]],ys:[[901.36,2645],[108,2652]],vr:{v:110,y:2014,d:6},dat:null,tol:0.15,
+  L:[["Rt Pećina", 281, 285, "B Bl 5s 22m 11M"], ["Zapadna kardinalna oznaka", 658, 252, "B K Bl(9) 15s"], ["Lučko svjetlo, lijevi lukobran", 1000, 478, "C Bl 3s 6m 3M"], ["Lučko svjetlo, desni lukobran", 1012, 516, "Z Bl 3s 6m 3M"], ["Lijeva lateralna oznaka", 840, 458, "C Bl 4s"], ["Desna lateralna oznaka", 840, 528, "Z Bl 4s"], ["Južna kardinalna oznaka", 640, 790, "B K Bl(6)+D Bl 15s"]]},
+ v3:{n:"Karta 3",full:"Vježbovna karta 3, Prolaz Vratnik, mjerilo oko 1 : 50 000",src:"charts/vjezbovna-karta-3.svg",w:1400,h:1136,xs:[[90,1020],[1310,1035]],ys:[[895.82,2620],[108,2627]],vr:{v:120,y:2010,d:6},dat:null,tol:0.15,
+  L:[["Oznaka osamljene opasnosti", 659, 652, "B Bl(2) 5s"], ["Rt Vrata", 777, 479, "BC Bl 4s 18m 8/5M"], ["Oznaka sigurne vode", 659, 150, "B Izo 4s"], ["Posebna oznaka", 330, 790, "Ž Bl 4s"], ["Oznaka nove opasnosti", 1120, 680, "Pm Bl Ž/P 3s"], ["Sjeverna kardinalna oznaka", 520, 214, "B K Bl"]]},
+ v4:{n:"Karta 4",full:"Vježbovna karta 4, Rt Oštri i otvoreno more, mjerilo oko 1 : 50 000",src:"charts/vjezbovna-karta-4.svg",w:1400,h:1123,xs:[[90,1080],[1310,1095]],ys:[[883.01,2560],[108,2567]],vr:{v:150,y:2012,d:5},dat:null,tol:0.15,
+  L:[["Rt Oštri", 660, 587, "B Bl(3) 15s 45m 20M"], ["Istočna kardinalna oznaka", 990, 530, "B K Bl(3) 10s"], ["Oznaka sigurne vode", 640, 860, "B Izo 6s"], ["Lučko svjetlo, lijevi lukobran", 318, 360, "C Bl 3s 5m 3M"], ["Desna lateralna oznaka", 270, 600, "Z Bl 3s"]]}
+};
+const varNow=c=>{const r=c.vr;return r.v+(YEAR-r.y)*r.d};
+const dm=m=>{const s=m<0?"−":"";m=Math.abs(m);const d=Math.floor(m/60+1e-9),mi=Math.round(m-d*60);return `${s}${d}°${String(mi).padStart(2,"0")}'`};
+/* crops */
+$$(".crop").forEach(el=>{const c=CH[el.dataset.c],[x1,y1,x2,y2]=el.dataset.box.split(",").map(Number);const w=x2-x1,h=y2-y1;
+  el.style.setProperty("--ar",`${w}/${h}`);el.style.backgroundImage=`url("${c.src}")`;el.setAttribute("role","img");el.setAttribute("aria-label","Isječak s karte "+c.n);
+  const fit=()=>{const W=el.clientWidth||300,s=W/w;el.style.backgroundSize=`${c.w*s}px ${c.h*s}px`;el.style.backgroundPosition=`${-x1*s}px ${-y1*s}px`};
+  fit();new ResizeObserver(fit).observe(el)});
+/* variation key box (Hvar) */
+(function(){const c=CH.v1,yrs=YEAR-c.vr.y,ch=yrs*c.vr.d;$("#vy").textContent=yrs;$("#vy2").textContent=yrs;$("#vd").textContent=ch+"'";$("#vd2").textContent=dm(ch);$("#vd3").textContent=dm(ch);$("#vres").textContent=dm(varNow(c))+" istočno"})();
+
+/* geo */
+function pw(pairs,v,a,b){const P=[...pairs].sort((p,q)=>p[a]-q[a]);let i=0;while(i<P.length-2&&v>P[i+1][a])i++;const p=P[i],q=P[i+1];return p[b]+(v-p[a])*(q[b]-p[b])/(q[a]-p[a])}
+function interpX(c,v,inv){return inv?pw(c.xs,v,1,0):pw(c.xs,v,0,1)}
+function interpY(c,v,inv){if(c.ys.length===1){const [p,q]=c.ys[0];return inv?p+(q-v)*c.ky:q-(v-p)/c.ky}return inv?pw(c.ys,v,1,0):pw(c.ys,v,0,1)}
+const px2ll=(c,x,y)=>({lat:interpY(c,y,false),lon:interpX(c,x,false)});
+const ll2px=(c,lat,lon)=>({x:interpX(c,lon,true),y:interpY(c,lat,true)});
+function cd(a,b){const m=(a.lat+b.lat)/2*Math.PI/10800;const dn=b.lat-a.lat,de=(b.lon-a.lon)*Math.cos(m);let br=Math.atan2(de,dn)*180/Math.PI;if(br<0)br+=360;return{d:Math.hypot(dn,de),br}}
+function move(a,br,d){const r=br*Math.PI/180;const lat=a.lat+d*Math.cos(r);const m=(a.lat+lat)/2*Math.PI/10800;return{lat,lon:a.lon+d*Math.sin(r)/Math.cos(m)}}
+const n2=(v,k=2)=>v.toFixed(k).replace(".",",");
+function fmt(m,c,ns){const d=Math.floor(m/60),mi=m-d*60;let s=`${d}°${mi<10?"0":""}${n2(mi,c&&c.sec?2:1)}'`;if(c&&c.sec){const se=(mi-Math.floor(mi))*60;s+=` (${d}°${String(Math.floor(mi)).padStart(2,"0")}'${n2(se,0).padStart(2,"0")}")`}return s+" "+ns}
+const fmtP=(p,c)=>`${fmt(p.lat,c,"sjeverno")}, ${fmt(p.lon,c,"istočno")}`;
+const deg3=b=>String(Math.round(((b%360)+360)%360)%360).padStart(3,"0")+"°";
+const pn=v=>parseFloat(String(v).replace(",","."));
+function hm(min){min=Math.round(min);const h=Math.floor(min/60),m=min%60;const hs=h%10===1&&h%100!==11?"sat":(h%10>=2&&h%10<=4&&(h%100<12||h%100>14))?"sata":"sati";return (h?`${h} ${hs} i `:"")+`${m} minuta`}
+
+/* light simulator */
+function sched(ch){ // returns {col, seq:[[on,dur]...], per}
+  if(/^Pm/.test(ch)){const per=+((ch.match(/(\d+)s/)||[0,3])[1]);return{col:"#F2C230",seq:[[1,.5,"#F2C230"],[0,per/2-.5],[1,.5,"#4D8BFF"],[0,per/2-.5]],per}}
+  ch=ch.replace("VK Bl","VK").replace("K Bl","K").replace("D Bl","DBl");
+  const m=ch.match(/^(BC|B|C|Z|Ž)\s+(DBl|Bl|VK|K|Izo|Pk)?(?:\((\d+)\))?(?:\s*\+\s*\(?DBl\)?)?\s*(\d+)?s?/);
+  const col={B:"#FFF6D8",C:"#FF4D4D",Z:"#35D07A","Ž":"#F2C230",BC:"#FFF6D8"}[m[1]];const ty=m[2]||"F",n=+(m[3]||1),per=+(m[4]||0);let seq=[];
+  if(ty==="Bl"||((ty==="K"||ty==="VK")&&per)){const on=ty==="Bl"?.5:ty==="K"?.3:.15,gap=ty==="Bl"?1:ty==="K"?.7:.35;for(let i=0;i<n;i++){seq.push([1,on]);if(i<n-1)seq.push([0,gap])}const used=n*on+(n-1)*gap;seq.push([0,Math.max(per-used,.5)])}
+  else if(ty==="DBl"){seq=[[1,2],[0,per-2]]}
+  else if(ty==="Izo"){seq=[[1,per/2],[0,per/2]]}
+  else if(ty==="Pk"){seq=[[1,per*.75],[0,per*.25]]}
+  else if(ty==="K"){seq=[[1,.3],[0,.7]]}
+  else{seq=[[1,4]]}
+  return{col,seq,per:seq.reduce((a,b)=>a+b[1],0)};
+}
+const lampList=[];Object.values(CH).forEach(c=>c.L.forEach(l=>lampList.push([l[0]+" ("+c.n+")",l[3]])));
+const RP=(n,on,off)=>{const a=[];for(let i=0;i<n;i++){a.push([1,on]);a.push([0,off])}return a};
+const KAR=[
+ {k:"B, C, Z",d:"Stalno svjetlo: gori bez prekida.",w:"Lučka svjetla, rasvjeta lukobrana",x:"C",q:[[1,6]],show:6},
+ {k:"Bl",d:"Bljesak: svjetlo kraće od tame, jedan bljesak u periodu.",w:"Većina svjetionika, na primjer Rt Vir B Bl 5s (karta 1)",x:"B Bl 4s",q:[[1,.5],[0,3.5]]},
+ {k:"Pk",d:"Svjetlo s prekidima: svjetlo traje dulje od tame.",w:"Lučka i obalna svjetla",x:"C Pk 4s",q:[[1,3],[0,1]]},
+ {k:"Izo",d:"Izofazno: svjetlo i tama traju jednako.",w:"Oznaka sigurne vode B Izo 4s (karta 3)",x:"B Izo 4s",q:[[1,2],[0,2]]},
+ {k:"Bl (3)",d:"Bljeskovi u grupi: u svakom periodu skupina od 3 bljeska, pa duža tama.",w:"Rt Oštri B Bl(3) 15s (karta 4)",x:"B Bl(3) 10s",q:[...RP(2,.5,1),[1,.5],[0,6.5]]},
+ {k:"K Bl",d:"Kratki bljeskovi: neprekidno, 50 do 80 u minuti.",w:"Sjeverna kardinalna oznaka (karte 1 i 3)",x:"B K Bl",q:[[1,.3],[0,.7]],show:6},
+ {k:"VK Bl",d:"Vrlo kratki bljeskovi: neprekidno, 80 do 160 u minuti.",w:"Sjeverna kardinalna oznaka (druga varijanta)",x:"B VK Bl",q:[[1,.15],[0,.35]],show:6},
+ {k:"K Bl Pk",d:"Kratki bljeskovi na prekide: niz kratkih bljeskova, pa tama, pa opet.",w:"Rijetko, posebna svjetla",x:"B K Bl Pk 15s",q:[...RP(8,.3,.7),[1,.3],[0,6.7]]},
+ {k:"Pk (2)",d:"Svjetlo na prekide u grupama: svjetlo se u periodu prekine dvaput zaredom. U nekim udžbenicima piše Pk 2 Gp.",w:"Obalna svjetla",x:"B Pk(2) 8s",q:[[1,3],[0,.7],[1,.8],[0,.7],[1,2.8]]},
+ {k:"Pm",d:"Promjenjiva boja: svjetlo mijenja boju, na primjer bijelo pa crveno.",w:"Svjetla koja treba posebno istaknuti",x:"Pm B C 6s",q:[[1,3,"w"],[1,3,"r"]],col:"w"},
+ {k:"Mo (K)",d:"Svjetlo s Morseovim kodom: bljeskovi daju slovo. Slovo K je dugi, kratki, dugi.",w:"Oznake sigurne vode (Mo (A)), radarski farovi",x:"B Mo(K) 8s",q:[[1,1.5],[0,.5],[1,.5],[0,.5],[1,1.5],[0,3.5]]},
+ {k:"D Bl",d:"Dugi bljesak: bljesak traje 2 sekunde ili dulje.",w:"Južna kardinalna B K Bl(6)+D Bl 15s (karta 2)",x:"B D Bl 10s",q:[[1,2],[0,8]]}
+];
+KAR.forEach(r=>{lampList.push(["Karakter "+r.k,r.x,r.q,r.col]);r.li=lampList.length-1});
+const KC={w:"#FFF6D8",r:"#FF4D4D"};
+function strip(r){const per=r.q.reduce((a,b)=>a+b[1],0);const span=r.show||Math.min(per*2,20);const W=200,K=W/span;let s=`<rect x="8" y="4" width="${W}" height="20" fill="#0b1520"/>`;
+  let x=0;while(x<span){for(const [o,d,c] of r.q){if(x>=span)break;const w=Math.min(d,span-x);if(o)s+=`<rect x="${8+x*K}" y="7" width="${Math.max(w*K-0.6,1.2)}" height="14" fill="${KC[c||"w"]}"/>`;x+=d}}
+  if(!r.show)s+=`<line x1="8" y1="31" x2="${8+per*K}" y2="31" stroke="var(--magenta)" stroke-width="2"/><line x1="8" y1="27" x2="8" y2="35" stroke="var(--magenta)" stroke-width="2"/><line x1="${8+per*K}" y1="27" x2="${8+per*K}" y2="35" stroke="var(--magenta)" stroke-width="2"/><text x="${12+per*K}" y="35" font-size="10" fill="var(--muted)" font-family="Barlow">${n2(per,per%1?1:0)} s</text>`;
+  return `<svg viewBox="0 0 240 38" aria-hidden="true">${s}</svg>`}
+$("#karBody").innerHTML=KAR.map((r,i)=>`<tr><td>${strip(r)}</td><td>${r.k}</td><td>${r.d}</td><td>${r.w}</td><td><button type="button" data-i="${i}" aria-label="Pokaži u simulatoru">▶</button></td></tr>`).join("");
+$$("#karBody button").forEach(b=>b.addEventListener("click",()=>{lampSel.value=KAR[+b.dataset.i].li;setLamp();$(".lamp").scrollIntoView({block:"center"})}));
+const lampSel=$("#lampSel");lampSel.innerHTML=lampList.map((l,i)=>`<option value="${i}">${l[0]}: ${l[1]}</option>`).join("");
+let lamp=null,lampT0=0;
+function explain(ch){if(/^Pm/.test(ch)){const s=ch.match(/(\d+)s/);return `promjenjiva boja: žuti i plavi bljeskovi naizmjence${s?", period "+s[1]+" sekundi":""}`}ch=ch.replace("VK Bl","VK").replace("K Bl","K").replace("D Bl","DBl");const p=[];const m=ch.match(/^(BC|B|C|Z|Ž)/);p.push({B:"bijelo",C:"crveno",Z:"zeleno","Ž":"žuto",BC:"bijelo i crveno po sektorima"}[m[1]]);
+  const g=ch.match(/(DBl|Bl|VK|K|Izo|Pk)(?:\((\d+)\))?/);if(!g)p.push("stalno svjetlo");else{const t={Bl:"bljeskovi",DBl:"dugi bljesak",K:"kratki (brzi) bljeskovi",VK:"vrlo kratki bljeskovi",Izo:"izofazno, svjetlo i tama jednako",Pk:"na prekide, svjetlo dulje od tame"}[g[1]];p.push(g[2]?`${t} u skupini od ${g[2]}`:t)}
+  const s=ch.match(/(\d+)s/);if(s)p.push(`period ${s[1]} sekundi`);const h=ch.match(/(\d+)m\b/);if(h)p.push(`visina ${h[1]} metara`);const r=ch.match(/([\d/]+)M/);if(r)p.push(r[1].includes("/")?`domet ${r[1].split("/")[0]} milja bijelo i ${r[1].split("/")[1]} crveno`:`domet ${r[1]} nautičkih milja`);return p.join(", ")}
+function setLamp(){const l=lampList[+lampSel.value];if(l[2]){const per=l[2].reduce((a,b)=>a+b[1],0);lamp={col:KC[l[3]||"w"]||"#FFF6D8",seq:l[2].map(e=>[e[0],e[1],e[2]?KC[e[2]]:null]),per}}else lamp=sched(l[1]);lampT0=performance.now();
+  const kr=KAR.find(r=>r.li===+lampSel.value);$("#lampTxt").textContent=kr?kr.d:explain(l[1])+".";
+  let x=0,s="";const K=500/Math.max(lamp.per,.5);lamp.seq.forEach(([on,d,c])=>{if(on)s+=`<rect x="${10+x*K}" y="8" width="${Math.max(d*K-0.8,2)}" height="16" fill="${c||lamp.col}"/>`;x+=d});
+  s=`<rect x="10" y="8" width="500" height="16" fill="#0b1520" stroke="#2B465B"/>${s}<line id="lampCur" x1="10" y1="4" x2="10" y2="28" stroke="#fff" stroke-width="2"/><text x="10" y="42" fill="#9DB3C3" font-size="11" font-family="Barlow">0 s</text><text x="510" y="42" fill="#9DB3C3" font-size="11" text-anchor="end" font-family="Barlow">${n2(lamp.per,lamp.per%1?1:0)} s (period)</text>`;$("#lampBar").innerHTML=s;$("#bulb").style.color=lamp.col}
+lampSel.addEventListener("change",setLamp);setLamp();
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function tick(){if(lamp){const t=((performance.now()-lampT0)/1000)%lamp.per;let acc=0,on=0,cc=null;for(const [o,d,c] of lamp.seq){if(t<acc+d){on=o;cc=c;break}acc+=d}
+  const b=$("#bulb");const col=cc||lamp.col;b.classList.toggle("on",!!on);b.style.background=on?col:"#16222e";b.style.color=col;const cur=$("#lampCur");if(cur){const X=10+t*500/lamp.per;cur.setAttribute("x1",X);cur.setAttribute("x2",X)}}
+  if(!reduce)requestAnimationFrame(tick)})();
+
+/* worked example */
+(function(){const c=CH.v4,A=c.L[0],B=c.L[2];const a=px2ll(c,A[1],A[2]),b=px2ll(c,B[1],B[2]);const r=cd(a,b);const v=varNow(c)/60;const mk=r.br-v,kk=mk-1;const t=r.d/8*60;
+  $("#exText").innerHTML=`Od svjetionika Rt Oštri (${fmtP(a,c)}) do oznake sigurne vode južno od njega (${fmtP(b,c)}). Pravi kurs <b>${deg3(r.br)}</b>, udaljenost <b>${n2(r.d,1)} nautičkih milja</b>. Na karti piše varijacija 2°30'E 2012 (5'E), pa je ${YEAR}. ${dm(varNow(c))} istočno. Devijacija na tom kursu neka je 1° istočno. MK (magnetski kurs) = ${deg3(r.br)} − ${dm(varNow(c))} = ${deg3(mk)}, KK (kompasni kurs) = ${deg3(mk)} − 1° = <b>${deg3(kk)}</b>. Na 8 čvorova plovidba traje oko ${Math.round(t)} minuta. Provjeri sve to sam na radnom stolu ispod, alatom „Kurs i udaljenost“.`})();
+
+/* workbench */
+const V=$("#viewer"),IMG=$("#wbImg"),OV=$("#wbOv"),RD=$("#wbRead");
+let cur="v1",C=CH[cur],view={s:1,tx:0,ty:0},mode="pos",marks=[],sel=[],task=null;
+const live=$("#wbLive");
+$("#wbCharts").innerHTML=Object.entries(CH).map(([k,c])=>`<button data-k="${k}" aria-pressed="${k===cur}">${c.n}</button>`).join("");
+$$("#wbCharts button").forEach(b=>b.addEventListener("click",()=>loadChart(b.dataset.k)));
+function fitView(){const W=V.clientWidth,H=V.clientHeight;const s=Math.min(W/C.w,H/C.h);view={s,tx:(W-C.w*s)/2,ty:(H-C.h*s)/2};apply()}
+function apply(){IMG.style.transform=`translate(${view.tx}px,${view.ty}px) scale(${view.s})`;draw()}
+function loadChart(k){cur=k;C=CH[k];$$("#wbCharts button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));marks=[];sel=[];$("#wbLoad").hidden=false;
+  IMG.onload=()=>{$("#wbLoad").hidden=true;IMG.style.width=C.w+"px";IMG.style.height=C.h+"px";fitView();if(task)newTask(task.t)};IMG.onerror=()=>{$("#wbLoad").textContent="Karta se nije učitala. Osvježi stranicu."};
+  IMG.src=C.src;info();panel()}
+function info(){const v=varNow(C);$("#wbInfo").innerHTML=`<b>${C.full}</b>. Varijacija na karti ${dm(C.vr.v)} istočno ${C.vr.y}. (${C.vr.d}' godišnje), za ${YEAR}. <b>${dm(v)} istočno</b>. ${C.vr.note||""} ${C.dat?"Pozicije sa satelitskog uređaja pomakni "+C.dat+".":""}`}
+const toS=(x,y)=>({x:view.tx+x*view.s,y:view.ty+y*view.s});
+const toI=(sx,sy)=>({x:(sx-view.tx)/view.s,y:(sy-view.ty)/view.s});
+function zoomAt(f,sx,sy){const ns=Math.min(Math.max(view.s*f,Math.min(V.clientWidth/C.w,V.clientHeight/C.h)*.6),3.5);const k=ns/view.s;view.tx=sx-(sx-view.tx)*k;view.ty=sy-(sy-view.ty)*k;view.s=ns;apply()}
+function centerOn(x,y,s){view.s=s||Math.max(view.s,.6);view.tx=V.clientWidth/2-x*view.s;view.ty=V.clientHeight/2-y*view.s;apply()}
+$("#zIn").addEventListener("click",()=>zoomAt(1.4,V.clientWidth/2,V.clientHeight/2));
+$("#zOut").addEventListener("click",()=>zoomAt(1/1.4,V.clientWidth/2,V.clientHeight/2));
+$("#zFit").addEventListener("click",fitView);
+V.addEventListener("wheel",e=>{e.preventDefault();const r=V.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const ptrs=new Map();let drag=null,pinch=null;
+let lastMoved=0;
+V.addEventListener("pointerdown",e=>{if(e.target.closest(".zoom"))return;lastMoved=0;try{V.setPointerCapture(e.pointerId)}catch(_){}ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1)drag={x:e.clientX,y:e.clientY,tx:view.tx,ty:view.ty,moved:0};
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:view.s};drag=null}});
+V.addEventListener("pointermove",e=>{const r=V.getBoundingClientRect();
+  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const cx=(a.x+b.x)/2-r.left,cy=(a.y+b.y)/2-r.top;zoomAt(pinch.s*d/pinch.d/view.s,cx,cy);return}
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.hypot(dx,dy));if(drag.moved>4){view.tx=drag.tx+dx;view.ty=drag.ty+dy;apply()}}
+  if(live.checked&&!task&&e.pointerType==="mouse"){const p=toI(e.clientX-r.left,e.clientY-r.top);if(p.x>=0&&p.y>=0&&p.x<=C.w&&p.y<=C.h){RD.hidden=false;RD.textContent=fmtP(px2ll(C,p.x,p.y),C)}else RD.hidden=true}});
+function up(e){lastMoved=drag?drag.moved:(pinch?99:lastMoved);
+  ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(ptrs.size===0)drag=null}
+V.addEventListener("pointerup",up);
+V.addEventListener("click",e=>{if(e.target.closest(".zoom")||lastMoved>4)return;const r=V.getBoundingClientRect();const p=toI(e.clientX-r.left,e.clientY-r.top);if(p.x>=0&&p.y>=0&&p.x<=C.w&&p.y<=C.h)onClick(p)});V.addEventListener("pointercancel",e=>{ptrs.delete(e.pointerId);drag=null;pinch=null});
+V.addEventListener("pointerleave",()=>{if(!ptrs.size)RD.hidden=true});
+live.addEventListener("change",()=>{if(!live.checked)RD.hidden=true});
+new ResizeObserver(()=>{if(IMG.naturalWidth)draw()}).observe(V);
+
+function draw(){let s="";const dot=(x,y,col,lab)=>{const p=toS(x,y);s+=`<circle cx="${p.x}" cy="${p.y}" r="7" fill="none" stroke="${col}" stroke-width="3"/><circle cx="${p.x}" cy="${p.y}" r="2" fill="${col}"/>`;if(lab)s+=`<text x="${p.x+11}" y="${p.y-9}" font-family="Barlow Condensed" font-size="16" font-weight="700" fill="${col}" stroke="#fff" stroke-width="3" paint-order="stroke">${lab}</text>`};
+  marks.forEach(m=>{if(m.t==="pt")dot(m.x,m.y,m.c||"#C2185B",m.l);if(m.t==="ln"){const a=toS(m.x1,m.y1),b=toS(m.x2,m.y2);s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${m.c||"#C2185B"}" stroke-width="2.5" ${m.dash?'stroke-dasharray="8 6"':""}/>`}});
+  OV.innerHTML=s}
+
+function panel(){const P=$("#wbPanel");const v=varNow(C)/60;
+  $$("#wbModes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+  if(mode==="pos")P.innerHTML=`<div class="res" id="pRes">Klikni bilo gdje na karti da očitaš poziciju.</div>`;
+  if(mode==="course")P.innerHTML=`<div class="row"><label>Devijacija (°, istok +)<input id="cDev" value="0"></label><label>Brzina (čvorova)<input id="cSpd" value="6"></label><button class="btn3" id="cClr">Obriši</button></div><div class="res" id="pRes">Klikni polazište A, zatim cilj B.</div>`;
+  if(mode==="plot")P.innerHTML=`<div class="row"><label>Širina, stupnjevi<input id="pLd" value="${Math.floor(C.ys[0][1]/60)}"></label><label>minute<input id="pLm" placeholder="npr. 12,5"></label><label>Dužina, stupnjevi<input id="pOd" value="${Math.floor(C.xs[0][1]/60)}"></label><label>minute<input id="pOm" placeholder="npr. 27,4"></label><button class="btn2" id="pGo">Ucrtaj</button></div><div class="res" id="pRes">Upiši koordinate pa ucrtaj. Minute možeš upisati s decimalama.</div>`;
+  if(mode==="brg")P.innerHTML=`<div class="row"><label>Azimut na objekt 1 (°)<input id="b1" value=""></label><label>Azimut na objekt 2 (°)<input id="b2" value=""></label><label>Devijacija (°, istok +)<input id="bDev" value="0"></label><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="bComp" style="width:auto"> Unosim kompasne azimute</label><button class="btn2" id="bGo">Ucrtaj</button><button class="btn3" id="bClr">Obriši</button></div><div class="res" id="pRes">Klikni prvi pa drugi objekt na karti (svjetionik, rt, vrh), upiši azimute i ucrtaj.</div>`;
+  if(mode==="dr")P.innerHTML=`<div class="row"><label>Pravi kurs (°)<input id="dK" value="090"></label><label>Brzina (čvorova)<input id="dS" value="6"></label><label>Vrijeme (minute)<input id="dT" value="30"></label><button class="btn2" id="dGo">Izračunaj</button><button class="btn3" id="dClr">Obriši</button></div><div class="res" id="pRes">Klikni zadnju sigurnu poziciju, upiši kurs, brzinu i vrijeme.</div>`;
+  const clr=()=>{marks=[];sel=[];draw();$("#pRes").textContent=mode==="course"?"Klikni polazište A, zatim cilj B.":"Obrisano."};
+  ["cClr","bClr","dClr"].forEach(id=>{const b=$("#"+id);if(b)b.addEventListener("click",clr)});
+  if(mode==="course"){["cDev","cSpd"].forEach(id=>$("#"+id).addEventListener("input",courseRes))}
+  if(mode==="plot")$("#pGo").addEventListener("click",()=>{const lat=pn($("#pLd").value)*60+pn($("#pLm").value),lon=pn($("#pOd").value)*60+pn($("#pOm").value);if(isNaN(lat)||isNaN(lon)){$("#pRes").textContent="Upiši sve četiri vrijednosti.";return}
+    const p=ll2px(C,lat,lon);if(p.x<0||p.y<0||p.x>C.w||p.y>C.h){$("#pRes").textContent="Ta pozicija je izvan ove karte.";return}marks=[{t:"pt",x:p.x,y:p.y,l:"P"}];centerOn(p.x,p.y,Math.max(view.s,.7));$("#pRes").innerHTML=`Ucrtano: ${fmtP({lat,lon},C)}`});
+  if(mode==="brg")$("#bGo").addEventListener("click",brgRes);
+  if(mode==="dr")$("#dGo").addEventListener("click",drRes);
+}
+$$("#wbModes button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.m;marks=[];sel=[];draw();panel()}));
+function courseRes(){if(sel.length<2)return;const [A,B]=sel;const a=px2ll(C,A.x,A.y),b=px2ll(C,B.x,B.y);const r=cd(a,b);const v=varNow(C)/60,dev=pn($("#cDev").value)||0,sp=pn($("#cSpd").value)||0;const mk=r.br-v,kk=mk-dev;
+  $("#pRes").innerHTML=`Pravi kurs <b>${deg3(r.br)}</b> &nbsp; Udaljenost <b>${n2(r.d,2)}</b> nautičkih milja (${Math.round(r.d*1852)} metara)<br>MK (magnetski kurs) = ${deg3(r.br)} − ${dm(varNow(C))} varijacije = ${deg3(mk)} &nbsp; KK (kompasni kurs) = ${deg3(mk)} − ${n2(dev,1)}° devijacije = <b>${deg3(kk)}</b>${sp>0?`<br>Na ${n2(sp,1)} čvorova plovidba traje ${hm(r.d/sp*60)}`:""}<br><span style="color:var(--muted)">A: ${fmtP(a,C)}<br>B: ${fmtP(b,C)}</span>`}
+function brgRes(){if(sel.length<2){$("#pRes").textContent="Prvo klikni dva objekta na karti.";return}let b1=pn($("#b1").value),b2=pn($("#b2").value);if(isNaN(b1)||isNaN(b2)){$("#pRes").textContent="Upiši oba azimuta.";return}
+  let note="";if($("#bComp").checked){const add=(pn($("#bDev").value)||0)+varNow(C)/60;b1+=add;b2+=add;note=`Pravi azimuti: ${deg3(b1)} i ${deg3(b2)}. `}
+  const o1=px2ll(C,sel[0].x,sel[0].y),o2=px2ll(C,sel[1].x,sel[1].y);const m=Math.cos((o1.lat+o2.lat)/2*Math.PI/10800);
+  const u=b=>{const r=(b+180)*Math.PI/180;return[Math.sin(r),Math.cos(r)]};const [ax,ay]=u(b1),[bx,by]=u(b2);
+  const dx=(o2.lon-o1.lon)*m,dy=o2.lat-o1.lat;const det=ax*(-by)-(-bx)*ay;if(Math.abs(det)<1e-6){$("#pRes").textContent="Azimuti su usporedni, nema sjecišta.";return}
+  const t1=(dx*(-by)-(-bx)*dy)/det;if(t1<0){$("#pRes").textContent="Crte se sijeku iza objekta. Provjeri azimute (azimut je smjer od broda prema objektu).";return}
+  const P={lat:o1.lat+t1*ay,lon:o1.lon+t1*ax/m};const pp=ll2px(C,P.lat,P.lon);
+  const ext=(o,b,d)=>{const e=move(o,b+180,d);return ll2px(C,e.lat,e.lon)};const L=Math.max(t1*1.3,1);const e1=ext(o1,b1,L);const t2=Math.hypot(P.lat-o2.lat,(P.lon-o2.lon)*m);const e2=ext(o2,b2,Math.max(t2*1.3,1));
+  marks=[{t:"pt",x:sel[0].x,y:sel[0].y,l:"1",c:"#1E5BB8"},{t:"pt",x:sel[1].x,y:sel[1].y,l:"2",c:"#1E5BB8"},{t:"ln",x1:sel[0].x,y1:sel[0].y,x2:e1.x,y2:e1.y,c:"#1E5BB8"},{t:"ln",x1:sel[1].x,y1:sel[1].y,x2:e2.x,y2:e2.y,c:"#1E5BB8"},{t:"pt",x:pp.x,y:pp.y,l:"pozicija"}];draw();
+  $("#pRes").innerHTML=`${note}Pozicija: <b>${fmtP(P,C)}</b><br>Udaljenost od objekta 1: ${n2(t1,2)} milje, od objekta 2: ${n2(t2,2)} milje.`}
+function drRes(){if(!sel.length){$("#pRes").textContent="Prvo klikni polaznu poziciju.";return}const k=pn($("#dK").value),s=pn($("#dS").value),t=pn($("#dT").value);if([k,s,t].some(isNaN)){$("#pRes").textContent="Upiši kurs, brzinu i vrijeme.";return}
+  const a=px2ll(C,sel[0].x,sel[0].y);const d=s*t/60;const b=move(a,k,d);const pb=ll2px(C,b.lat,b.lon);
+  marks=[{t:"pt",x:sel[0].x,y:sel[0].y,l:"start"},{t:"ln",x1:sel[0].x,y1:sel[0].y,x2:pb.x,y2:pb.y,dash:1},{t:"pt",x:pb.x,y:pb.y,l:"zbrojena"}];draw();
+  $("#pRes").innerHTML=`Prijeđeno ${n2(d,2)} nautičkih milja. Zbrojena pozicija: <b>${fmtP(b,C)}</b>`}
+function onClick(p){
+  if(task){if(task.click)task.click(p);return}
+  const ll=px2ll(C,p.x,p.y);
+  if(mode==="pos"){marks=[{t:"pt",x:p.x,y:p.y}];draw();$("#pRes").innerHTML=`Pozicija: <b>${fmtP(ll,C)}</b>`}
+  if(mode==="course"){if(sel.length>=2){sel=[];marks=[]}sel.push(p);marks.push({t:"pt",x:p.x,y:p.y,l:sel.length===1?"A":"B"});if(sel.length===2){marks.push({t:"ln",x1:sel[0].x,y1:sel[0].y,x2:p.x,y2:p.y});courseRes()}else $("#pRes").textContent="Sad klikni cilj B.";draw()}
+  if(mode==="brg"){if(sel.length>=2){sel=[];marks=[]}sel.push(p);marks.push({t:"pt",x:p.x,y:p.y,l:String(sel.length),c:"#1E5BB8"});draw();$("#pRes").textContent=sel.length===1?"Sad klikni drugi objekt.":"Upiši azimute i klikni Ucrtaj."}
+  if(mode==="dr"){sel=[p];marks=[{t:"pt",x:p.x,y:p.y,l:"start"}];draw();$("#pRes").innerHTML=`Polazna pozicija: ${fmtP(ll,C)}. Klikni Izračunaj.`}
+}
+
+/* tasks */
+function rndPt(){const m=.12;return{x:C.w*(m+Math.random()*(1-2*m)),y:C.h*(m+Math.random()*(1-2*m))}}
+const TB=$("#tkBox");
+$$("#tkTypes button").forEach(b=>b.addEventListener("click",()=>newTask(b.dataset.t)));
+function endTask(){if(task){task=null;$$("#tkTypes button").forEach(b=>b.setAttribute("aria-pressed","false"))}}
+function fb(ok,txt){const f=$("#tkFb");f.className="fb "+(ok?"ok":"bad");f.innerHTML=(ok?"Točno. ":"Nije točno. ")+txt}
+function newTask(t){if(mode!=="pos"){mode="pos"}panel();$$("#tkTypes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));RD.hidden=true;marks=[];sel=[];task={t};
+  const tol=C.tol,c=C;const again=`<button class="btn3" id="tkNew">Novi zadatak</button> <button class="btn3" id="tkEnd">Završi</button>`;
+  if(t==="read"){const p=rndPt();const ll=px2ll(c,p.x,p.y);marks=[{t:"pt",x:p.x,y:p.y,l:"?"}];centerOn(p.x,p.y,Math.max(view.s,c.sec?.6:.45));
+    TB.innerHTML=`<p class="prompt">Očitaj poziciju označene točke na karti ${c.n}. Koristi rubne skale karte.</p><div class="wbpanel"><div class="row"><label>Širina °<input id="a1" value="${Math.floor(ll.lat/60)}"></label><label>minute<input id="a2"></label><label>Dužina °<input id="a3" value="${Math.floor(ll.lon/60)}"></label><label>minute<input id="a4"></label><button class="btn2" id="tkChk">Provjeri</button>${again}</div></div><div class="fb" id="tkFb"></div>`;
+    $("#tkChk").addEventListener("click",()=>{const la=pn($("#a1").value)*60+pn($("#a2").value),lo=pn($("#a3").value)*60+pn($("#a4").value);const e1=Math.abs(la-ll.lat),e2=Math.abs(lo-ll.lon);fb(e1<=tol&&e2<=tol,`Pozicija je ${fmtP(ll,c)}. Tvoja greška: ${n2(e1,2)}' po širini i ${n2(e2,2)}' po dužini (dopušteno ${n2(tol,2)}').`)})}
+  if(t==="plot"){const p=rndPt();const ll=px2ll(c,p.x,p.y);const r=v=>Math.round(v*(c.sec?100:10))/(c.sec?100:10);const L={lat:r(ll.lat),lon:r(ll.lon)};const tp=ll2px(c,L.lat,L.lon);fitView();
+    TB.innerHTML=`<p class="prompt">Klikni na karti ${c.n} poziciju <b>${fmtP(L,c)}</b>.</p><div class="row">${again}</div><div class="fb" id="tkFb"></div>`;
+    task.click=q=>{const g=px2ll(c,q.x,q.y);const e=cd(g,L).d;marks=[{t:"pt",x:q.x,y:q.y,l:"ti",c:"#1E5BB8"},{t:"pt",x:tp.x,y:tp.y,l:"točno"}];draw();fb(e<=tol,`Udaljen si ${n2(e,2)} nautičkih milja (${Math.round(e*1852)} metara) od zadane pozicije. Dopušteno ${n2(tol,2)} milje.`)}}
+  if(t==="course"){if(c.L.length<2){TB.innerHTML=`<p class="prompt">Za ovaj zadatak na karti trebaju barem dva svjetla ili oznake.</p>`;task=null;return}
+    const i=Math.floor(Math.random()*c.L.length);let j=Math.floor(Math.random()*(c.L.length-1));if(j>=i)j++;const A=c.L[i],B=c.L[j];const a=px2ll(c,A[1],A[2]),b=px2ll(c,B[1],B[2]);const r=cd(a,b);
+    marks=[{t:"pt",x:A[1],y:A[2],l:A[0]},{t:"pt",x:B[1],y:B[2],l:B[0]}];fitView();
+    TB.innerHTML=`<p class="prompt">Odredi pravi kurs i udaljenost od svjetla <b>${A[0]}</b> do svjetla <b>${B[0]}</b>, kao da plovi izravno (ne gledaj prolazi li crta preko kopna). Mjeri na papirnatoj karti ili procijeni prema mreži.</p><div class="wbpanel"><div class="row"><label>Pravi kurs (°)<input id="a1"></label><label>Udaljenost (milje)<input id="a2"></label><button class="btn2" id="tkChk">Provjeri</button>${again}</div></div><div class="fb" id="tkFb"></div>`;
+    $("#tkChk").addEventListener("click",()=>{const k=pn($("#a1").value),d=pn($("#a2").value);let e=Math.abs(((k-r.br)%360+540)%360-180);const okd=Math.abs(d-r.d)<=Math.max(c.sec?.03:.2,r.d*.05);
+      marks.push({t:"ln",x1:A[1],y1:A[2],x2:B[1],y2:B[2]});draw();fb(e<=3&&okd,`Pravi kurs je ${deg3(r.br)}, udaljenost ${n2(r.d,2)} milje. Tvoja greška kursa: ${Math.round(e)}°.`)})}
+  if(t==="light"){if(!c.L.length){TB.innerHTML=`<p class="prompt">Na ovoj karti nema pripremljenih svjetala.</p>`;task=null;return}
+    const A=c.L[Math.floor(Math.random()*c.L.length)];const pool=lampList.map(l=>l[1]).filter(x=>x!==A[3]);const opts=shuffle([A[3],...shuffle([...new Set(pool)]).slice(0,3)]);
+    marks=[{t:"pt",x:A[1],y:A[2],l:"?"}];centerOn(A[1],A[2],c.sec?1.2:.9);
+    TB.innerHTML=`<p class="prompt">Pročitaj s karte karakteristiku označenog svjetla (${A[0]}).</p><div id="lo" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${opts.map(o=>`<button class="btn3" data-v="${o}">${o}</button>`).join("")}</div><div class="row" style="margin-top:8px">${again}</div><div class="fb" id="tkFb"></div>`;
+    $$("#lo button").forEach(b=>b.addEventListener("click",()=>{$$("#lo button").forEach(x=>{x.style.borderColor=x.dataset.v===A[3]?"var(--stbd)":x===b?"var(--port)":"";x.style.borderWidth=x.dataset.v===A[3]||x===b?"2px":""});fb(b.dataset.v===A[3],`${A[0]}: ${A[3]}. To znači: ${explain(A[3])}.`)}))}
+  if(t==="var"){const v=varNow(c);TB.innerHTML=`<p class="prompt">Na karti ${c.n} piše varijacija ${dm(c.vr.v)} istočno ${c.vr.y}. (${c.vr.d}'E godišnje). Kolika je varijacija ${YEAR}. godine?</p><div class="wbpanel"><div class="row"><label>Stupnjevi<input id="a1"></label><label>Minute<input id="a2"></label><button class="btn2" id="tkChk">Provjeri</button>${again}</div></div><div class="fb" id="tkFb"></div>`;
+    $("#tkChk").addEventListener("click",()=>{const g=pn($("#a1").value)*60+(pn($("#a2").value)||0);fb(Math.abs(g-v)<=2,`${YEAR}. − ${c.vr.y}. = ${YEAR-c.vr.y} godina × ${c.vr.d}' = ${(YEAR-c.vr.y)*c.vr.d}'. ${dm(c.vr.v)} + ${dm((YEAR-c.vr.y)*c.vr.d)} = ${dm(v)} istočno.`)})}
+  if(t==="kk"){const pk=Math.floor(Math.random()*360),dev=Math.floor(Math.random()*7)-3,v=varNow(c)/60;const kk=pk-v-dev;
+    TB.innerHTML=`<p class="prompt">Na karti ${c.n} izmjerio si pravi kurs <b>${deg3(pk)}</b>. Varijacija za ${YEAR}. je ${dm(varNow(c))} istočno, a devijacija na tom kursu ${dev>=0?dev+"° istočno":(-dev)+"° zapadno"}. Koji kompasni kurs držiš?</p><div class="wbpanel"><div class="row"><label>Kompasni kurs (°)<input id="a1"></label><button class="btn2" id="tkChk">Provjeri</button>${again}</div></div><div class="fb" id="tkFb"></div>`;
+    $("#tkChk").addEventListener("click",()=>{const g=pn($("#a1").value);const e=Math.abs(((g-kk)%360+540)%360-180);fb(e<=1,`MK (magnetski kurs) = ${deg3(pk)} − ${n2(v,1)}° = ${n2(((pk-v)%360+360)%360,1)}°. KK (kompasni kurs) = MK − (${dev}°) = ${deg3(kk)}.`)})}
+  draw();
+  const nb=$("#tkNew");if(nb)nb.addEventListener("click",()=>newTask(t));const eb=$("#tkEnd");if(eb)eb.addEventListener("click",()=>{endTask();marks=[];draw();TB.innerHTML=`<p style="color:var(--muted)">Odaberi vrstu zadatka.</p>`});
+}
+loadChart("v1");
+
+/* fullscreen workbench */
+(function(){const W=$("#wb"),B=$("#wbFull");let pend=null;
+  function set(on){W.classList.toggle("full",on);document.body.classList.toggle("wbopen",on);B.setAttribute("aria-pressed",on);B.textContent=on?"✕ Zatvori cijeli zaslon":"⛶ Proširi na cijeli zaslon";
+    requestAnimationFrame(()=>{if(IMG.naturalWidth)fitView()});if(!on)W.scrollIntoView({block:"start"})}
+  B.addEventListener("click",()=>set(!W.classList.contains("full")));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&W.classList.contains("full"))set(false)});
+})();
+
+
+/* ---------- collision scenarios ---------- */
+const SC=[
+ {t:"Tri motorna broda",src:1,q:"Tri motorna broda kreću se prema istoj točki. Koji prolazi prvi?",
+  bg:"",b:[{l:"A",k:"MB",x:600,y:200,h:270},{l:"B",k:"MB",x:360,y:375,h:0},{l:"C",k:"MB",x:150,y:345,h:52}],first:0,
+  plan:["M560 200 L300 200","M360 335 L360 230","M180 320 L330 215"],
+  tr:[{d:"M560 200 L110 200",s:1,v:1.3},{d:"M360 335 C360 285 400 255 480 245",v:.6},{d:"M182 320 C230 300 280 310 330 340",v:.5}],
+  a:`<strong>Pravilo desnog: A prolazi prvi, zatim B, a C zadnji</strong><ul>
+  <li>A nema nikoga s desne strane. B i C su mu s lijeve strane, pa A zadržava kurs i brzinu.</li>
+  <li>B ima A s desne strane i ustupa mu put skretanjem udesno, iza krme broda A. C mu je s lijeve strane, pa B ima prednost pred C.</li>
+  <li>C ima i A i B s desne strane i ustupa put obojici: skreće udesno ili smanjuje brzinu dok ne prođu.</li>
+  <li>Kad imaš više brodova, za svaki par pitaj: „Je li mi s desne strane?“ Prvi prolazi onaj kojemu nitko nije s desne strane.</li></ul>`},
+ {t:"Jedrilica i dva motorna",src:1,q:"Jedrilica i dva motorna broda. Koji brod prolazi prvi?",
+  b:[{l:"A",k:"J",x:200,y:345,h:45},{l:"B",k:"MB",x:300,y:70,h:180},{l:"C",k:"MB",x:610,y:240,h:270}],first:0,
+  plan:["M225 320 L420 125","M300 105 L300 210","M575 240 L330 240"],
+  tr:[{d:"M225 320 L470 75",s:1,v:1.3},{d:"M300 105 C300 150 270 185 210 195",v:.55},{d:"M575 240 L505 240",dash:1,w:1,txt:[490,272,"uspori, prolazi zadnji"]}],
+  a:`<strong>Jedrilica ima prednost, a onda „desni“</strong><ul>
+  <li>A je jedrilica pod jedrima i oba motorna broda joj ustupaju put. A zadržava kurs i brzinu.</li>
+  <li>Između dva motorna broda vrijedi pravilo desnog: B je brodu C s desne strane, pa B prolazi prije C.</li>
+  <li>B skreće udesno i prolazi iza krme jedrilice.</li>
+  <li>C ustupa i jedrilici i brodu B: smanjuje brzinu ili stane dok oba ne prođu.</li></ul>`},
+ {t:"Jedrilica s lijeve strane",q:"Jedrilica ti dolazi s lijeve strane. Tvoj motorni brod (A) ide prema sjeveru. Tko prolazi prvi?",
+  b:[{l:"A",k:"MB",x:400,y:370,h:0},{l:"B",k:"J",x:120,y:200,h:90}],first:1,
+  plan:["M400 330 L400 200","M150 200 L380 200"],
+  tr:[{d:"M150 200 L640 200",s:1,v:1.2},{d:"M400 332 C400 290 430 265 520 262",v:.5}],
+  a:`<strong>B (jedrilica) prolazi prva</strong><ul><li>Pravilo desnog vrijedi samo između dva broda iste vrste. Motorni brod uvijek ustupa put jedrilici pod jedrima, s koje god strane dolazila.</li>
+  <li>A skreće udesno i prolazi iza krme jedrilice. Nikad ne prelazi ispred njezinog pramca.</li></ul>`},
+ {t:"Ribarski brod u ribolovu",q:"Ribarski brod koji koća, motorni brod i jedrilica. Tko prolazi prvi?",
+  b:[{l:"A",k:"R",x:360,y:300,h:300},{l:"B",k:"MB",x:610,y:120,h:240},{l:"C",k:"J",x:120,y:110,h:110}],first:0,
+  plan:["M330 283 L220 220","M580 137 L430 225","M150 120 L330 190"],
+  tr:[{d:"M330 283 L150 180",s:1},{d:"M580 137 C545 150 520 135 470 95"},{d:"M150 118 C200 130 230 100 250 60"}],
+  a:`<strong>A (ribarski brod u ribolovu) prolazi prvi</strong><ul><li>Ribarski brod u ribolovu (koća ili mreže) teško manevrira. Ustupaju mu i motorni brod i jedrilica.</li>
+  <li>B (motorni) skreće udesno, dalje od ribara i njegovih mreža. Koćarica vuče mrežu daleko iza krme, pa nikad ne prolazi blizu njezine krme.</li>
+  <li>C (jedrilica) ima prednost pred motornim brodom, ali ribaru ustupa i ona.</li></ul>`},
+ {t:"Brod koji ne može manevrirati",q:"Brod s kvarom kormila (dvije crne kugle), jedrilica i motorni brod. Tko prolazi prvi?",
+  b:[{l:"A",k:"NUC",x:180,y:250,h:80},{l:"B",k:"J",x:470,y:60,h:200},{l:"C",k:"MB",x:600,y:330,h:290}],first:0,
+  plan:["M215 244 L560 185","M460 93 L410 220","M567 318 L430 270"],
+  tr:[{d:"M215 244 L660 168",s:1},{d:"M460 93 C450 130 420 150 350 150",v:.6},{d:"M567 318 L510 298",dash:1,w:1,txt:[470,340,"uspori, čekaj"]}],
+  a:`<strong>A (ne može manevrirati) prolazi prvi</strong><ul><li>Brod koji ne može manevrirati je na vrhu ljestvice prednosti. Ustupaju mu svi.</li>
+  <li>B (jedrilica) skreće udesno i prolazi iza njegove krme. C (motorni) usporava i čeka da prođe.</li>
+  <li>Prepoznaješ ga danju po dvije crne kugle, noću po dva crvena svjetla okomito.</li></ul>`},
+ {t:"Jedrilica prestiže",q:"Jedrilica (A) brža je od motorne brodice (B) i prestiže je. Tko se drži podalje?",
+  b:[{l:"A",k:"J",x:200,y:250,h:85},{l:"B",k:"MB",x:430,y:210,h:90}],first:1,
+  plan:["M235 253 L400 265","M465 210 L560 210"],
+  tr:[{d:"M465 210 L670 210",s:1,v:.7},{d:"M235 253 C330 270 420 275 520 262 C580 255 620 240 660 236",v:1.5}],
+  a:`<strong>B (prestizani brod) zadržava kurs, A se drži podalje</strong><ul><li>Brod koji prestiže uvijek ustupa put, i kad je jedrilica, i kad prestizani brod ne bi inače imao prednost.</li>
+  <li>Prestizanje je kad dolaziš iz sektora iza broda, više od 22,5° iza njegove poprečnice. Noću tad vidiš samo njegovo krmeno svjetlo.</li>
+  <li>Prestizač ostaje prestizač dok potpuno ne prođe i ne udalji se.</li></ul>`},
+ {t:"Uski kanal",q:"Veliki brod plovi uskim kanalom, a ti motornom brodicom (B) želiš prijeći kanal. Tko prolazi prvi?",
+  bg:"chan",b:[{l:"A",k:"BIG",x:360,y:350,h:0},{l:"B",k:"MB",x:130,y:150,h:90}],first:0,
+  plan:["M360 300 L360 120","M160 150 L330 150"],
+  tr:[{d:"M360 290 L360 30",s:1},{d:"M160 150 L215 150",dash:1,w:1,txt:[60,112,"čeka da veliki brod prođe"]}],
+  a:`<strong>A (veliki brod u kanalu) prolazi prvi</strong><ul><li>Brodica i jedrilica ne smiju smetati brodu koji može ploviti samo unutar uskog kanala.</li>
+  <li>Kanal prijeđi tek kad je slobodno, što okomitije na smjer kanala.</li>
+  <li>Kad ploviš uzduž kanala, drži se što bliže njegovoj desnoj strani.</li></ul>`},
+ {t:"Drugi ne reagira",q:"Ti si A i ploviš prema sjeveru. Motorni brod B dolazi ti s lijeve strane i trebao bi ti ustupiti put, ali ne reagira i plovi ravno dalje.",so:0,
+  hint:"A ima prednost po pravilu, ali B se na to ne obazire i nastavlja ravno. Tko će u stvarnosti proći prvi?",
+  b:[{l:"A",k:"MB",x:420,y:370,h:0},{l:"B",k:"MB",x:120,y:150,h:90}],first:0,
+  plan:["M420 330 L420 170","M155 150 L400 150"],
+  tr:[{d:"M420 332 C420 300 440 285 470 280 C500 275 505 245 505 205",txt:[455,330,"pet kratkih, udesno ili uspori"]},{d:"M155 150 L660 150",dash:1,bad:1,txt:[480,135,"B ne poštuje prednost"]}],
+  a:`<strong>B prolazi prvi jer se ne obazire na prednost. A ima prednost, ali mora izbjeći sudar.</strong><ul>
+  <li>Po pravilu prednost ima A: B mu dolazi s lijeve strane, pa bi B trebao ustupiti put. A zato isprva zadržava kurs i brzinu.</li>
+  <li>Kad A vidi da B ne reagira, daje najmanje pet kratkih zvukova (sumnja u namjere drugoga) i smije sam manevrirati.</li>
+  <li>Kad se sudar više ne može izbjeći samo manevrom broda B, A <b>mora</b> učiniti sve da ga izbjegne. Prednost ne daje pravo na sudar.</li>
+  <li>A pritom ne skreće ulijevo, prema brodu koji mu dolazi s lijeve strane. Skreće udesno ili smanjuje brzinu i stane, pa nastavlja kad B prođe.</li>
+  <li>B je prekršio pravila i odgovoran je, ali i A bi odgovarao kad ne bi učinio što može da izbjegne sudar.</li></ul>`},
+ {t:"Izlaz iz luke",bg:"port",q:"Brod A izlazi iz luke, a brod B ulazi. Ulaz između lukobrana je uzak.",
+  hint:"U ulazu u luku vrijedi posebno pravilo: tko izlazi, a tko ulazi?",
+  b:[{l:"A",k:"MB",x:360,y:90,h:180},{l:"B",k:"MB",x:360,y:375,h:0}],first:0,
+  plan:["M360 125 L360 250","M360 340 L360 230"],
+  tr:[{d:"M360 126 L360 210 C360 250 330 272 270 290 L160 318",s:1},{d:"M360 340 C400 325 430 300 405 265 C390 245 368 230 362 200 L362 60",txt:[430,330,"čeka vani, desno od ulaza"]}],
+  a:`<strong>A (izlazi) prolazi prvi, B (ulazi) čeka</strong><ul>
+  <li>Brod koji izlazi iz luke ima prednost pred brodom koji ulazi u luku. To pravilo propisuje red u luci, a vrijedi u lukama i lučicama na cijeloj obali.</li>
+  <li>Razlog: brod u luci ima malo prostora za manevar i ne može se zaustaviti ni okrenuti, a brod vani može pričekati na otvorenom.</li>
+  <li>B se odmakne udesno od ulaza, ne zatvara ga, uspori ili stane i ulazi tek kad je ulaz slobodan.</li>
+  <li>U samom ulazu i u kanalu oba broda drže svoju desnu stranu i plove najmanjom brzinom potrebnom za upravljanje.</li></ul>`}
+];
+const SCC={MB:"var(--ink)",J:"#1E5BB8",R:"#7B4B2A",NUC:"#5b5b5b",BIG:"#333"};
+const SCN={MB:"motorni",J:"jedrilica",R:"ribar",NUC:"ne može manevrirati",BIG:"veliki brod"};
+function scBoat(b,i,isP){const big=b.k==="BIG"?1.7:1;let g=`<g id="scb${i}" transform="translate(${b.x} ${b.y})"><circle r="${b.k==="BIG"?60:42}" fill="transparent"/><g class="rot" transform="rotate(${b.h})"><g transform="scale(${big})"><path d="M0 -36 C14 -20 16 8 13 30 L-13 30 C-16 8 -14 -20 0 -36 Z" fill="${SCC[b.k]}" stroke="var(--surface)" stroke-width="1.5"/>`;
+  if(b.k==="J")g+=`<path d="M-2 -24 L-2 22 L-26 18 Z" fill="#fff" stroke="#1E5BB8"/>`;
+  if(b.k==="R")g+=`<path d="M0 32 L-40 110 M0 32 L40 110" stroke="#7B4B2A" stroke-dasharray="3 4"/><path d="M-40 110 Q0 125 40 110" stroke="#7B4B2A" fill="none" stroke-dasharray="3 4"/>`;
+  g+=`</g></g><circle r="15" fill="#fff" stroke="${SCC[b.k]}" stroke-width="2"/><text y="6" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="18" fill="#10283D">${b.l}</text>`;
+  if(b.k==="NUC")g+=`<circle cx="26" cy="-30" r="6" fill="#111"/><circle cx="26" cy="-16" r="6" fill="#111"/>`;
+  g+=`<text x="${b.k==="BIG"?75:0}" y="${b.k==="BIG"?0:(b.y>300?-46:52)}" text-anchor="middle" font-family="Barlow Condensed" font-size="15" fill="var(--muted)">${SCN[b.k]}</text>`;
+  if(isP)g+=`<circle cx="30" cy="-30" r="14" fill="#fff" stroke="var(--stbd)" stroke-width="3"/><text x="30" y="-24" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="17" fill="var(--stbd)">P</text>`;
+  return g+"</g>"}
+const ORD=[[0,1,2],[0,1,2],[1,0],[0,2,1],[0,1,2],[1,0],[0,1],[1,0],[0,1]];
+const WHY=[
+ ["A nema nikoga s desne strane: B i C su mu s lijeve. Zadržava kurs i brzinu.","B je imao A s desne strane i čekao ga je. C mu je s lijeve strane, pa sad prolazi B.","C je imao i A i B s desne strane, pa prolazi zadnji."],
+ ["Jedrilica pod jedrima ima prednost pred oba motorna broda.","Između dva motorna broda: B je brodu C s desne strane, pa B prolazi prije C. Skreće udesno, iza krme jedrilice.","C je ustupio put i jedrilici i brodu B. Sad prolazi zadnji."],
+ ["Jedrilica ima prednost pred motornim brodom, s koje god strane dolazila.","A je skrenuo udesno i prošao iza krme jedrilice."],
+ ["Ribarski brod u ribolovu ima prednost i pred jedrilicom i pred motornim brodom.","Jedrilica (C) ustupa ribaru, ali ima prednost pred motornim brodom.","Motorni brod (B) ustupa i ribaru i jedrilici, pa prolazi zadnji."],
+ ["Brod koji ne može manevrirati je na vrhu ljestvice prednosti.","Jedrilica (B) ima prednost pred motornim brodom.","Motorni brod (C) prolazi zadnji."],
+ ["Prestizani brod (B) zadržava kurs i brzinu.","Jedrilica koja prestiže (A) drži se podalje i prolazi uz njega tek kad je sigurno."],
+ ["Veliki brod koji može ploviti samo unutar kanala ima prednost.","Brodica prelazi kanal tek kad je slobodan, što okomitije na smjer kanala."],
+ ["B je trebao ustupiti put, ali se ne obazire na prednost broda A i plovi ravno dalje. U stvarnosti prolazi prvi.","A ima prednost, ali mora izbjeći sudar: daje pet kratkih zvukova, skreće udesno ili usporava i nastavlja tek kad B prođe. Nikad ne skreće ulijevo, prema B."],
+ ["Brod koji izlazi iz luke ima prednost pred brodom koji ulazi.","B je čekao izvan ulaza, odmaknut udesno, i ulazi tek kad je ulaz slobodan."]];
+SC.forEach((S,i)=>{S.ord=ORD[i];S.why=WHY[i]});
+let scI=0,scStep=0,scErr=0,scBusy=false,scRaf=null,scMoved=[],scGen=0,scQ=Promise.resolve();
+function scTrack(S,i){const b=S.b[i];let best=null,bd=1e9;S.tr.forEach(t=>{const m=t.d.match(/^M\s*([\d.]+)\s+([\d.]+)/);const d=Math.hypot(m[1]-b.x,m[2]-b.y);if(d<bd){bd=d;best=t}});return best}
+function scDraw(){const S=SC[scI];let s=`<rect width="720" height="420" fill="var(--sea)" rx="6"/>`;
+  if(S.bg==="port"){s+=`<rect width="720" height="185" fill="var(--sea2)" opacity=".45"/><rect width="720" height="34" fill="var(--land)"/><text x="40" y="24" font-family="Barlow Condensed" font-size="16" fill="var(--ink)">obala, luka</text><text x="40" y="120" font-family="Barlow Condensed" font-size="16" fill="var(--muted)">lučki bazen</text><text x="40" y="250" font-family="Barlow Condensed" font-size="16" fill="var(--muted)">otvoreno more</text><rect x="0" y="170" width="328" height="22" fill="var(--land)" stroke="var(--ink)"/><rect x="392" y="170" width="328" height="22" fill="var(--land)" stroke="var(--ink)"/><text x="130" y="186" font-family="Barlow Condensed" font-size="14" fill="var(--ink)">lukobran</text><text x="540" y="186" font-family="Barlow Condensed" font-size="14" fill="var(--ink)">lukobran</text><circle cx="322" cy="181" r="7" fill="#D32F2F"/><circle cx="398" cy="181" r="7" fill="#2E7D32"/>`}
+  if(S.bg==="chan"){s+=`<rect x="0" y="0" width="40" height="420" fill="var(--land)"/><rect x="680" y="0" width="40" height="420" fill="var(--land)"/><rect x="250" width="220" height="420" fill="var(--sea2)" opacity=".6"/><text x="360" y="20" text-anchor="middle" font-family="Barlow Condensed" font-size="15" fill="var(--muted)">označeni kanal</text>`;[60,200,340].forEach(y=>{s+=`<rect x="262" y="${y}" width="12" height="18" fill="#D32F2F"/><path d="M452 ${y+18} L458 ${y} L464 ${y+18} Z" fill="#2E7D32"/>`})}
+  S.plan.forEach(d=>{s+=`<path d="${d}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 6" fill="none"/>`});
+  s+=`<defs><marker id="scg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--stbd)"/></marker><marker id="scr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--port)"/></marker></defs><g id="scTr"></g>`;
+  S.b.forEach((b,i)=>s+=scBoat(b,i,false));
+  s+=`<g id="scPaths" opacity="0" fill="none" stroke="none" pointer-events="none"></g>`;
+  $("#scSvg").innerHTML=s;
+  S.b.forEach((b,i)=>{const g=$("#scb"+i);g.style.cursor="pointer";g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Brod "+b.l);
+    g.addEventListener("click",()=>scPick(i));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();scPick(i)}})})}
+function scShowTrack(i){const S=SC[scI],t=scTrack(S,i);const st=i===(S.so!==undefined?S.so:S.ord[0]);let s=`<path d="${t.d}" stroke="${t.bad?"var(--port)":st?"var(--stbd)":"var(--magenta)"}" stroke-width="3" opacity=".6" fill="none" ${t.dash?'stroke-dasharray="8 5"':""} marker-end="url(#${t.bad?"scr":st?"scg":"am"})"/>`;
+  if(t.txt&&!t.w)s+=`<text x="${t.txt[0]}" y="${t.txt[1]}" font-family="Barlow Condensed" font-size="16" fill="${t.bad?"var(--port)":"var(--magenta)"}">${t.txt[2]}</text>`;$("#scTr").insertAdjacentHTML("beforeend",s)}
+function scMove(i,done,clr){let cl=false;const C1=()=>{if(!cl){cl=true;clr&&clr()}};const S=SC[scI],b=S.b[i],t=scTrack(S,i);const p=document.createElementNS(NS,"path");p.setAttribute("d",`M${b.x} ${b.y} `+t.d.replace(/^M/,"L"));$("#scPaths").appendChild(p);
+  const L=p.getTotalLength(),e=p.getPointAtLength(L),e0=p.getPointAtLength(Math.max(L-3,0)),dx=e.x-e0.x,dy=e.y-e0.y,n=Math.hypot(dx,dy)||1;
+  const gen=scGen,el=$("#scb"+i),rot=el.querySelector(".rot"),v=120*(b.k==="R"?.7:b.k==="BIG"?.8:1);
+  const fin=()=>{C1();el.setAttribute("transform","translate(-200 -200)");done&&done()};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){fin();return}
+  const t0=performance.now();
+  (function step(now){if(gen!==scGen)return;const d=(now-t0)/1000*v;let x,y,ang;
+    if(d<=L){const q=p.getPointAtLength(d),q2=p.getPointAtLength(Math.min(d+2,L));x=q.x;y=q.y;const a=Math.atan2(q2.x-q.x,-(q2.y-q.y))*180/Math.PI;ang=d<25?b.h+((a-b.h+540)%360-180)*(d/25):a}
+    else{C1();const o=d-L;x=e.x+dx/n*o;y=e.y+dy/n*o;ang=Math.atan2(dx,-dy)*180/Math.PI}
+    el.setAttribute("transform",`translate(${x} ${y})`);rot.setAttribute("transform",`rotate(${ang})`);
+    if(x>-90&&x<810&&y>-90&&y<510&&d<1200)scRaf=requestAnimationFrame(step);else fin()})(t0)}
+function scPrompt(){const S=SC[scI];$("#scQ").textContent=scStep===0?(S.q+" Klikni brodove redom kojim prolaze: tko prolazi prvi?"):scStep<S.ord.length?"Tko prolazi sljedeći?":"Svi su prošli."}
+function scPick(i){const S=SC[scI];if(scStep>=S.ord.length||scMoved.includes(i))return;
+  const fb=$("#scFb");
+  if(i!==S.ord[scStep]){scErr++;fb.className="fb bad";fb.textContent=`Brod ${S.b[i].l} još nije na redu. `+(S.hint||"Pogledaj tko je kome s desne strane i tko je viši na ljestvici prednosti.");return}
+  fb.className="fb ok";fb.textContent="";scBusy=true;scShowTrack(i);
+  $("#scSteps").insertAdjacentHTML("beforeend",`<li><b>${S.b[i].l} (${SCN[S.b[i].k]})</b>: ${S.why[scStep]}</li>`);
+  scStep++;scPrompt();scMoved.push(i);
+  const last=scStep>=S.ord.length,gen=scGen;scQ=scQ.then(()=>new Promise(res=>{if(gen!==scGen){res();return}scMove(i,()=>{scBusy=false;if(last){$("#scAns").innerHTML=`<p style="margin:0 0 6px;font-weight:600;color:${scErr?"var(--port)":"var(--stbd)"}">${scErr?`Gotovo, uz ${scErr} ${scErr===1?"pogrešan klik":"pogrešna klika"}.`:"Točan redoslijed iz prve!"}</p>`+S.a;$("#scAns").hidden=false}},res)}))}
+function scAuto(){const S=SC[scI];scReset();const g=scGen;const go=()=>{if(g!==scGen)return;if(scStep<S.ord.length){const i=S.ord[scStep];scPick(i);const w=()=>{if(scBusy)setTimeout(w,100);else setTimeout(go,250)};setTimeout(w,100)}};go()}
+function scReset(){scGen++;scQ=Promise.resolve();if(scRaf)cancelAnimationFrame(scRaf);scStep=0;scErr=0;scBusy=false;scMoved=[];scDraw();scPrompt();$("#scSteps").innerHTML="";$("#scFb").textContent="";$("#scAns").hidden=true}
+function scShow(i){scI=i;$$("#scBtns button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));scReset()}
+$("#scBtns").innerHTML=SC.map((S,i)=>`<button type="button">${S.t}${S.src?" ★":""}</button>`).join("");
+$$("#scBtns button").forEach((b,i)=>b.addEventListener("click",()=>scShow(i)));
+$("#scPlay").addEventListener("click",scReset);$("#scAutoBtn").addEventListener("click",scAuto);scShow(0);
+
+})();
+</script>
+</body>
+</html>
