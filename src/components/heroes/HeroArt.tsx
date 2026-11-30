@@ -606,12 +606,26 @@ const ART: Record<RouteId, () => JSX.Element> = {
   quiz: Card,
 };
 
-export function HeroArt({ route, className }: { route: RouteId; className?: string }) {
+/**
+ * The art of a page. "full" is the hero (1200 by 420, pinned right).
+ * "thumbnail" shows only the drawn right half (x 600 to 1200), used on the
+ * home page cards, filling its box.
+ */
+export function HeroArt({
+  route,
+  className,
+  variant = 'full',
+}: {
+  route: RouteId;
+  className?: string;
+  variant?: 'full' | 'thumbnail';
+}) {
   const Art = ART[route];
+  const thumb = variant === 'thumbnail';
   return (
     <svg
-      viewBox="0 0 1200 420"
-      preserveAspectRatio="xMaxYMid meet"
+      viewBox={thumb ? '600 0 600 420' : '0 0 1200 420'}
+      preserveAspectRatio={thumb ? 'xMidYMid slice' : 'xMaxYMid meet'}
       aria-hidden="true"
       focusable="false"
       className={className}
