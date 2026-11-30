@@ -100,6 +100,28 @@ describe('buoyage page', () => {
   });
 });
 
+describe('boat and rules page', () => {
+  const html = read('hr/boat-and-rules/index.html');
+
+  it('has all three topics with headings and learned buttons', () => {
+    for (const id of ['boat', 'regulations', 'equipment']) {
+      expect(html).toContain(`id="${id}"`);
+      expect(html).toContain(`id="${id}-title"`);
+    }
+    expect(html.match(/Označi kao naučeno/g)).toHaveLength(3);
+  });
+
+  it('has the diagrams and the key numbers without JavaScript', () => {
+    expect(html).toContain('aria-label="Brodica odozgo s oznakama pramca');
+    expect(html).toContain('aria-label="Pojasevi uz obalu');
+    expect(html).toContain('aria-label="Osnovna oprema');
+    expect(html).toContain(
+      'Do 150 metara od obale najviše 5 čvorova, od 150 do 300 metara najviše 8 čvorova.',
+    );
+    expect(html).not.toContain('U pripremi');
+  });
+});
+
 describe('site files', () => {
   it('redirects / to Croatian while English is not built', () => {
     const html = read('index.html');
