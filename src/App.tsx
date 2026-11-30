@@ -6,6 +6,7 @@ import { Footer } from './components/layout/Footer';
 import { Home } from './pages/Home';
 import { Buoyage } from './pages/Buoyage';
 import { BoatAndRules } from './pages/BoatAndRules';
+import { CollisionAvoidance } from './pages/CollisionAvoidance';
 import { ComingSoon } from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 
@@ -17,6 +18,8 @@ function Page({ route }: { route: RouteId | null }) {
       return <Home />;
     case 'boatAndRules':
       return <BoatAndRules />;
+    case 'collisionAvoidance':
+      return <CollisionAvoidance />;
     case 'buoyage':
       return <Buoyage />;
     default:
