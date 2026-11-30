@@ -1,6 +1,7 @@
 import type { RouteId, TopicId } from '../routes';
 import type { BuoyId } from '../data/buoys';
 import type { PriorityId, ScenarioId, VesselKind } from '../data/scenarios';
+import type { DayVesselId, FogId, LightCardId, NightVesselId, SoundId } from '../data/lights';
 
 /**
  * Every user visible string, one object per language. Plain strings only,
@@ -208,6 +209,81 @@ export interface Messages {
       caption: string;
       cards: Card[];
     };
+  };
+  lights: {
+    intro: string;
+    arcs: {
+      ariaLabel: string;
+      masthead: string;
+      starboard: string;
+      port: string;
+      stern: string;
+      note: string;
+      caption: string;
+    };
+    table: {
+      headers: [string, string, string];
+      rows: { light: string; colourArc: string; range: string }[];
+    };
+    cardsTitle: string;
+    cardsNote: string;
+    night: string;
+    day: string;
+    cards: Record<LightCardId, { name: string; text: string }>;
+    hovercraft: { title: string; text: string };
+    small: { title: string; items: string[] };
+    sailing: { title: string; ariaLabel: string; panels: [string, string][]; caption: string };
+    towing: {
+      title: string;
+      ariaLabel: string;
+      masthead: [string, string, string];
+      tug: [string, string, string];
+      towed: [string, string, string];
+      astern: string;
+      yellow: [string, string, string];
+      closer: [string, string];
+      daytime: [string, string, string, string];
+      caption: string;
+      cards: Card[];
+    };
+    trainer: {
+      title: string;
+      modesLabel: string;
+      modes: { night: string; day: string; mixed: string };
+      score: string;
+      nightQuestion: string;
+      dayQuestion: string;
+      next: string;
+      right: string;
+      wrong: string;
+      nightScene: string;
+      dayScene: string;
+      aspects: Record<'ahead' | 'port' | 'starboard' | 'astern' | 'allRound', string>;
+      extra: {
+        hovercraft: string;
+        tricolour: string;
+        redOverGreen: string;
+        towAstern: string;
+        towMasthead: string;
+        sailNoMasthead: string;
+      };
+      nightVessels: Record<NightVesselId, string>;
+      dayVessels: Record<DayVesselId, { name: string; explain: string }>;
+    };
+  };
+  sound: {
+    intro: string;
+    playNote: string;
+    headers: [string, string, string];
+    play: string;
+    bell: string;
+    short: string;
+    long: string;
+    signals: Record<SoundId, string>;
+    fogTitle: string;
+    fogHeaders: [string, string, string];
+    fog: Record<FogId, string>;
+    small: { title: string; text: string };
   };
   buoyage: {
     intro: string;
