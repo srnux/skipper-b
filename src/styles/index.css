@@ -245,3 +245,17 @@
     animation: none;
   }
 }
+
+/* ---- Form fields (calculators) ---- */
+@layer components {
+  .field {
+    width: 100%;
+    padding: 8px 10px;
+    border: var(--border-hairline) solid var(--rule);
+    border-radius: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+  }
+}
