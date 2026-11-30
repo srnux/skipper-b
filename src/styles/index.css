@@ -180,3 +180,38 @@
     transform: none;
   }
 }
+
+/* ---- Page hero ---- */
+@layer components {
+  .hero {
+    display: flex;
+    align-items: center;
+    background: var(--n-sea);
+    border-bottom: var(--border-hairline) solid var(--rule-subtle);
+  }
+  @media (min-width: 768px) {
+    .hero {
+      min-height: 26rem;
+    }
+  }
+  .hero > div {
+    width: 100%;
+  }
+  /* The art keeps its 1200:420 proportions, full hero height, pinned right.
+     Its drawing starts at x 640, so on wide screens it clears the text. */
+  .hero-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+    aspect-ratio: 1200 / 420;
+    max-width: none;
+    opacity: 0.3;
+  }
+  @media (min-width: 1200px) {
+    .hero-art {
+      opacity: 1;
+    }
+  }
+}

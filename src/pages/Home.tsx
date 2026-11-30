@@ -4,6 +4,7 @@ import { routePath } from '../i18n/paths';
 import { fmt } from '../i18n/format';
 import { useLearned } from '../lib/progress';
 import { Band } from '../components/layout/Band';
+import { Hero } from '../components/layout/Hero';
 import { KeyBox } from '../components/layout/KeyBox';
 import { Rich } from '../components/layout/Rich';
 import { TopicSection } from '../components/layout/TopicSection';
@@ -16,7 +17,7 @@ export function Home() {
   const h = m.home;
   return (
     <>
-      <Band tone="inverse">
+      <Hero route="home">
         <h1 className="text-4xl leading-tight md:text-6xl">{m.routes.home.title}</h1>
         <p className="prose-body mt-6 text-soft">{h.lead}</p>
         <div className="mt-8 max-w-md">
@@ -27,7 +28,7 @@ export function Home() {
             <div className="h-full bg-ink" style={{ width: `${(learned.length / TOPICS.length) * 100}%` }} />
           </div>
         </div>
-      </Band>
+      </Hero>
       <TopicSection topic="exam" tone="ground">
         <p className="prose-body">{h.exam.intro}</p>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
