@@ -2,6 +2,7 @@ import type { Messages } from '../messages';
 import { boatAndRules } from './boatAndRules';
 import { buoyage } from './buoyage';
 import { collisions } from './collisions';
+import { lights, sound } from './lightsAndSound';
 
 export const hr: Messages = {
   meta: {
@@ -144,5 +145,7 @@ export const hr: Messages = {
   },
   boatAndRules,
   collisions,
+  lights,
+  sound,
   buoyage,
 };

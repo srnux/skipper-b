@@ -159,6 +159,29 @@ describe('collision avoidance page', () => {
   });
 });
 
+describe('lights and sound page', () => {
+  const html = read('hr/lights-and-sound/index.html');
+
+  it('has the light arcs, the ranges and all fifteen light cards without JavaScript', () => {
+    expect(html).toContain('jarbolno bijelo 225°');
+    expect(html).toContain('krmeno bijelo 135°');
+    expect(html).toContain('1 nautička milja');
+    expect(html.match(/class="flip-static"/g)).toHaveLength(15);
+    expect(html).toContain('žuto bljeskajuće sveokolno svjetlo');
+  });
+
+  it('marks the air-cushion vessel as asked at the exam', () => {
+    expect(html.match(/Pitano na ispitu/g)).toHaveLength(2);
+  });
+
+  it('prerenders a fixed first trainer round and both signal tables', () => {
+    expect(html).toContain('Trenažer svjetala i dnevnih znakova');
+    expect(html).toContain('Noću: što vidiš?');
+    expect(html.match(/Slušaj: /g)).toHaveLength(13);
+    expect(html).toContain('Tegljeni brod s posadom, odmah nakon signala tegljača');
+  });
+});
+
 describe('site files', () => {
   it('redirects / to Croatian while English is not built', () => {
     const html = read('index.html');

@@ -97,7 +97,7 @@
 
 /* ---- Flip cards (BuoyCards and later the light cards) ---- */
 @layer components {
-  .buoy-cards {
+  .flip-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: var(--space-4);
@@ -223,5 +223,25 @@
   }
   .sc-boat:focus-visible .sc-focus {
     stroke: var(--focus-ring);
+  }
+}
+
+/* ---- Light trainer: the flashing yellow light of an air-cushion vessel ---- */
+@keyframes light-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.08;
+  }
+}
+.light-blink {
+  animation: light-blink 1s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-blink {
+    animation: none;
   }
 }
