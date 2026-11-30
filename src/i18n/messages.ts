@@ -285,6 +285,87 @@ export interface Messages {
     fog: Record<FogId, string>;
     small: { title: string; text: string };
   };
+  navigation: {
+    intro: string;
+    globe: {
+      ariaLabel: string;
+      equator: string;
+      pole: string;
+      meridian: string;
+      position: string;
+      latitude: [string, string, string];
+      longitude: [string, string, string];
+      notation: [string, string, string];
+    };
+    cards: Card[];
+    chart: {
+      ariaLabel: string;
+      rock: string;
+      wreck: string;
+      lighthouse: string;
+      isobath: string;
+      depths: string;
+      note: string;
+    };
+    calculator: {
+      title: string;
+      speed: string;
+      time: string;
+      distance: string;
+      solveFor: string;
+      options: { d: string; t: string; v: string };
+      calculating: string;
+      enterTwo: string;
+      resultDistance: string;
+      resultTime: string;
+      resultSpeed: string;
+      stepsDistance: string[];
+      stepsTime: string[];
+      stepsTimeSplit: string;
+      stepsTimeRound: string;
+      stepsTimeQuick: string;
+      stepsSpeed: string[];
+      hours: { one: string; few: string; other: string };
+      minutes: { one: string; few: string; other: string };
+      duration: string;
+      durationMinutes: string;
+      caption: string;
+    };
+    chartWorkLink: string;
+    publications: { title: string; text: string };
+  };
+  compass: {
+    intro: string;
+    direction: string;
+    directions: { k2p: string; p2k: string };
+    inputCompass: string;
+    inputTrue: string;
+    deviation: string;
+    variation: string;
+    givenK2p: string;
+    stepsK2p: [string, string, string];
+    resultK2p: string;
+    givenP2k: string;
+    stepsP2k: [string, string, string];
+    resultP2k: string;
+    wrapAdd: string;
+    wrapSub: string;
+    east: string;
+    west: string;
+    hint: string;
+    drawing: {
+      ariaLabel: string;
+      trueNorth: string;
+      magneticNorth: string;
+      compassNorth: string;
+      course: string;
+      variation: string;
+      deviation: string;
+    };
+    captionScaled: string;
+    captionExact: string;
+    formula: { title: string; items: string[]; note: string };
+  };
   buoyage: {
     intro: string;
     harbour: {

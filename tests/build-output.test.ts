@@ -182,6 +182,27 @@ describe('lights and sound page', () => {
   });
 });
 
+describe('navigation page', () => {
+  const html = read('hr/navigation/index.html');
+
+  it('has both topics, the globe and the chart excerpt', () => {
+    expect(html).toContain('id="navigation-title"');
+    expect(html).toContain('id="compass-title"');
+    expect(html).toContain('aria-label="Geografska širina i dužina');
+    expect(html).toContain('HHI (Hrvatski hidrografski institut)');
+  });
+
+  it('prerenders both worked examples', () => {
+    expect(html).toContain('Udaljenost: <strong>9</strong> nautičkih milja');
+    expect(html).toContain('PK (pravi kurs) = 126°');
+    expect(html).toContain('MK (magnetski kurs) = KK + devijacija = 120° + 2° = <strong>122°</strong>');
+  });
+
+  it('links to chart work', () => {
+    expect(html).toContain('href="/hr/chart-work/"');
+  });
+});
+
 describe('site files', () => {
   it('redirects / to Croatian while English is not built', () => {
     const html = read('index.html');

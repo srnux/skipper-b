@@ -8,6 +8,7 @@ import { Buoyage } from './pages/Buoyage';
 import { BoatAndRules } from './pages/BoatAndRules';
 import { CollisionAvoidance } from './pages/CollisionAvoidance';
 import { LightsAndSound } from './pages/LightsAndSound';
+import { Navigation } from './pages/Navigation';
 import { ComingSoon } from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 
@@ -25,6 +26,8 @@ function Page({ route }: { route: RouteId | null }) {
       return <LightsAndSound />;
     case 'buoyage':
       return <Buoyage />;
+    case 'navigation':
+      return <Navigation />;
     default:
       return <ComingSoon route={route} />;
   }
