@@ -21,7 +21,7 @@ Facts that were checked against sources or corrected by Luka during the prototyp
 - A sailing vessel under engine is a power-driven vessel, even with sails up.
 - The overtaking vessel always keeps clear, also when it is a sailing vessel.
 - Correction from review: in the "other vessel does not react" scenario, B (on A's port side) should give way but ignores it, so in reality **B passes first**. A has right of way but must avoid the collision: five short blasts, then turn to starboard or slow down and stop. A never turns to port towards B. Right of way never gives a right to collide.
-- With three power-driven vessels, apply the rule pair by pair. The vessel with nobody on her starboard side goes first. Luka's textbook sketch of three vessels can be read as a cycle. The prototype rearranged it so the order is unique. Ask Luka how his textbook explains it before publishing that scenario.
+- With three power-driven vessels, apply the rule pair by pair. The vessel with nobody on her starboard side goes first. Luka's textbook explains its three vessel sketch the same way (answered 30 November 2026): A has nobody on her starboard side and goes first, then B, then C. Keep the prototype's scenario and its order A, B, C.
 - Terminology correction: "Križanje kurseva", never "Križanje kursova".
 
 ## Lights and shapes
