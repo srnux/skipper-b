@@ -1,6 +1,6 @@
-import type { JSX } from 'react';
+import type { JSX, ReactNode } from 'react';
 import type { RouteId } from '../../routes';
-import { Boat, CanBuoy, CompassRose, ConeBuoy, Lighthouse, polar, sectorPath, Soundings } from './parts';
+import { Boat, CompassRose, Lighthouse, polar, sectorPath, Soundings } from './parts';
 
 /**
  * One chart style illustration per page, in the hero behind the title.
@@ -183,46 +183,121 @@ function LightArcs() {
   );
 }
 
-/** Harbour entrance: lateral marks, a cardinal mark outside, the track in. */
-function Harbour() {
+/**
+ * A rock marked by the four cardinal marks, each on the side where the safe
+ * water is, plus an isolated danger mark and a safe water mark further out.
+ * Different from the harbour entry diagram further down the buoyage page.
+ */
+type Cardinal = 'north' | 'east' | 'south' | 'west';
+const CARDINAL_BANDS: Record<Cardinal, string[]> = {
+  north: ['black', 'yellow'],
+  south: ['yellow', 'black'],
+  east: ['black', 'yellow', 'black'],
+  west: ['yellow', 'black', 'yellow'],
+};
+// Cone points for the two topmark cones: true = point up.
+const CARDINAL_CONES: Record<Cardinal, [boolean, boolean]> = {
+  north: [true, true],
+  south: [false, false],
+  east: [true, false],
+  west: [false, true],
+};
+
+function MiniBuoy({
+  x,
+  y,
+  bands,
+  stripes = false,
+  children,
+}: {
+  x: number;
+  y: number;
+  bands: string[];
+  stripes?: boolean;
+  children?: ReactNode;
+}) {
+  // Body 22 wide, 30 high, standing on y.
+  const h = 30 / bands.length;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {stripes
+        ? [0, 1, 2, 3].map((i) => (
+            <rect
+              key={i}
+              x={-11 + i * 5.5}
+              y={-30}
+              width="5.6"
+              height="30"
+              fill={`var(--buoy-${bands[i % bands.length]})`}
+            />
+          ))
+        : bands.map((b, i) => (
+            <rect key={i} x={-11} y={-30 + i * h} width="22" height={h + 0.3} fill={`var(--buoy-${b})`} />
+          ))}
+      <rect x="-11" y="-30" width="22" height="30" fill="none" stroke="var(--ink)" strokeWidth="1" />
+      <line x1="0" y1="-30" x2="0" y2="-38" stroke="var(--ink)" strokeWidth="1.5" />
+      {children}
+      <path d="M-18 5 q 9 -5 18 0 t 18 0" fill="none" stroke="var(--ink)" strokeWidth=".8" opacity=".5" />
+    </g>
+  );
+}
+
+function CardinalMark({ x, y, kind }: { x: number; y: number; kind: Cardinal }) {
+  const cone = (cy: number, up: boolean) =>
+    up ? `M0 ${cy - 7} L7 ${cy + 5} L-7 ${cy + 5} Z` : `M0 ${cy + 7} L7 ${cy - 5} L-7 ${cy - 5} Z`;
+  const [a, b] = CARDINAL_CONES[kind];
+  return (
+    <MiniBuoy x={x} y={y} bands={CARDINAL_BANDS[kind]}>
+      <path
+        d={`${cone(-60, a)} ${cone(-45, b)}`}
+        fill="var(--buoy-black)"
+        stroke="var(--ink)"
+        strokeWidth=".5"
+      />
+    </MiniBuoy>
+  );
+}
+
+function Cardinals() {
+  const cx = 940;
+  const cy = 215;
   return (
     <>
       <path
-        d="M760 0 L760 40 L930 40 L930 92 L760 120 Z"
-        fill="var(--n-land)"
+        d={`M${cx - 70} ${cy - 10} C${cx - 60} ${cy - 55} ${cx + 30} ${cy - 60} ${cx + 65} ${cy - 25} C${cx + 95} ${cy + 5} ${cx + 50} ${cy + 55} ${cx} ${cy + 50} C${cx - 45} ${cy + 47} ${cx - 78} ${cy + 25} ${cx - 70} ${cy - 10} Z`}
+        fill="var(--n-sea-shallow)"
         stroke="var(--ink)"
-        strokeWidth="1.5"
+        strokeWidth="1"
+        strokeDasharray="2 4"
       />
-      <path
-        d="M1200 40 L1050 40 L1050 92 L1200 120 Z"
-        fill="var(--n-land)"
-        stroke="var(--ink)"
-        strokeWidth="1.5"
-      />
-      <rect x="760" y="0" width="440" height="40" fill="var(--n-land)" />
-      <CanBuoy x={900} y={300} />
-      <CanBuoy x={925} y={215} />
-      <CanBuoy x={945} y={140} />
-      <ConeBuoy x={1080} y={300} />
-      <ConeBuoy x={1055} y={215} />
-      <ConeBuoy x={1035} y={140} />
-      <path d="M990 410 L990 70" stroke="var(--n-magenta)" strokeWidth="2.5" strokeDasharray="9 6" />
-      <Boat x={990} y={385} scale={1.3} />
-      <g transform="translate(780 250)">
-        <path d="M-10 6 L-7 -24 L7 -24 L10 6 Z" fill="var(--buoy-black)" stroke="var(--ink)" />
-        <rect x="-8.5" y="-9" width="17" height="15" fill="var(--buoy-yellow)" />
-        <path
-          d="M0 -50 L7 -38 L-7 -38 Z M0 -36 L7 -26 L-7 -26 Z"
-          fill="var(--buoy-black)"
-          stroke="var(--ink)"
-          strokeWidth=".5"
-        />
+      <g stroke="var(--ink)" strokeWidth="1.5" fill="none">
+        <path d={`M${cx - 8} ${cy - 4} l8 8 m0 -8 l-8 8`} />
+        <path d={`M${cx + 14} ${cy + 10} l8 8 m0 -8 l-8 8`} />
       </g>
       <Soundings
         items={[
-          [820, 380, '12'],
-          [1140, 360, '9'],
-          [820, 170, '7'],
+          [cx - 30, cy + 20, '2'],
+          [cx + 30, cy - 18, '1'],
+          [cx - 40, cy - 25, '3'],
+        ]}
+      />
+      <CardinalMark x={cx} y={cy - 95} kind="north" />
+      <CardinalMark x={cx + 160} y={cy + 20} kind="east" />
+      <CardinalMark x={cx} y={cy + 150} kind="south" />
+      <CardinalMark x={cx - 165} y={cy + 20} kind="west" />
+      <MiniBuoy x={1130} y={380} bands={['black', 'red', 'black']}>
+        <circle cx="0" cy="-58" r="5.5" fill="var(--buoy-black)" stroke="var(--ink)" strokeWidth=".5" />
+        <circle cx="0" cy="-45" r="5.5" fill="var(--buoy-black)" stroke="var(--ink)" strokeWidth=".5" />
+      </MiniBuoy>
+      <MiniBuoy x={1120} y={90} bands={['red', 'white']} stripes>
+        <circle cx="0" cy="-45" r="6.5" fill="var(--buoy-red)" stroke="var(--ink)" strokeWidth=".5" />
+      </MiniBuoy>
+      <Soundings
+        items={[
+          [700, 120, '18'],
+          [1060, 300, '14'],
+          [760, 390, '21'],
+          [1170, 200, '25'],
         ]}
       />
     </>
@@ -523,7 +598,7 @@ const ART: Record<RouteId, () => JSX.Element> = {
   boatAndRules: ShoreZones,
   collisionAvoidance: Crossing,
   lightsAndSound: LightArcs,
-  buoyage: Harbour,
+  buoyage: Cardinals,
   navigation: Graticule,
   chartWork: Bearings,
   weatherAndSafety: Winds,
