@@ -106,25 +106,3 @@ export function Lighthouse({ x, y, flare = 40 }: { x: number; y: number; flare?:
     </g>
   );
 }
-
-/** Simple buoy symbols for the art (not the detailed teaching drawing). */
-export function CanBuoy({ x, y }: { x: number; y: number }) {
-  return (
-    <g>
-      <rect x={x - 8} y={y - 20} width="16" height="25" fill="var(--buoy-red)" stroke="var(--ink)" />
-      <rect x={x - 5} y={y - 31} width="10" height="9" fill="var(--buoy-red)" />
-    </g>
-  );
-}
-export function ConeBuoy({ x, y }: { x: number; y: number }) {
-  return (
-    <g>
-      <path
-        d={`M${x - 9} ${y + 5} L${x - 6} ${y - 20} L${x + 6} ${y - 20} L${x + 9} ${y + 5} Z`}
-        fill="var(--buoy-green)"
-        stroke="var(--ink)"
-      />
-      <path d={`M${x} ${y - 34} L${x + 6} ${y - 23} L${x - 6} ${y - 23} Z`} fill="var(--buoy-green)" />
-    </g>
-  );
-}
