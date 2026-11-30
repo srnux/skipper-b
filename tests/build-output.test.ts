@@ -39,6 +39,11 @@ describe.each(SLUGS)('Croatian page /hr/%s', (slug) => {
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
   });
 
+  it('opens with the hero and its chart style art', () => {
+    expect(html.match(/class="hero-art"/g)).toHaveLength(1);
+    expect(html.indexOf('hero-art')).toBeLessThan(html.indexOf('<h1'));
+  });
+
   it('applies the theme before paint, exactly once', () => {
     expect(html.match(/skipper-theme/g)).toHaveLength(1);
   });

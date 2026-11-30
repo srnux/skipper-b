@@ -10,7 +10,7 @@ export function ComingSoon({ route }: { route: RouteId }) {
   return (
     <>
       <PageHeading route={route}>
-        <p className="prose-body mt-6 text-soft">{m.routes[route].description}</p>
+        <p className="prose-body mt-6">{m.routes[route].description}</p>
       </PageHeading>
       <Band tone="ground">
         <h2 className="text-3xl">{m.ui.comingSoonTitle}</h2>

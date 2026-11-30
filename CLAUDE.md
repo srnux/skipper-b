@@ -52,7 +52,7 @@ Everything is TypeScript, build scripts included (run through `tsx`). The Python
 
 - Visual language of `srnux/cv-2026/design-system`: black and white bands, Space Grotesk and Inter (self-hosted via `@fontsource`, latin and latin-ext for Croatian letters, never Google Fonts), hairline borders, no radius, no shadows, no gradients.
 - Bands: `<Band tone="ground" | "inverse">`. `<html data-theme>` (light or dark, set before paint from the auto/light/dark toggle, key `skipper-theme`) decides which tone is white. Header and footer are always black. Without JavaScript the light theme applies. Tokens in `src/styles/tokens.css`, mapped to Tailwind colours `ground`, `ink`, `muted`, `soft`.
-- Nautical colours (`--n-*`, `--buoy-*`, `--light-*`) are an intentional addition, for instructional graphics only, never for page chrome.
+- Nautical colours (`--n-*`, `--buoy-*`, `--light-*`) are an intentional addition, for instructional graphics. The one exception in page chrome is the page hero (`Hero.tsx`): a sea coloured band with a chart style illustration per page (`components/heroes/HeroArt.tsx`), decided by Luka on 30 November 2026. Hero art stays right of x 640 in its 1200 by 420 viewBox so it clears the title, is `aria-hidden`, and only uses language neutral text (numbers, units, Adriatic wind names). Never use nautical colours for text, controls or other bands.
 - `prefers-reduced-motion`: animations fall back to a static end state. Visible focus on every interactive element, everything reachable by keyboard.
 
 ## Progress
@@ -70,7 +70,7 @@ Stop for Luka's review after each step, one pull request per topic group.
 1. Done: open questions on domain, URLs, routes, repo.
 2. Done: layout plan.
 3. Done: scaffold plus buoyage end to end in Croatian.
-4. Port the remaining topics in Croatian. Ask Luka about the three vessel scenario (open question 6) before the collision page.
+4. Port the remaining topics in Croatian. Open question 6 is answered: keep the three vessel scenario as in the prototype.
 5. Chart generator to TypeScript and the chart workbench.
 6. English and German dictionaries from `handoff/data/glossary.json`, uncertain terms marked for review.
 7. Legal pages (open question 9), sitemap, `llms.txt`, accessibility and performance pass.

@@ -13,7 +13,7 @@ export function Buoyage() {
   return (
     <>
       <PageHeading route="buoyage">
-        <p className="prose-body mt-6 text-soft">{m.intro}</p>
+        <p className="prose-body mt-6">{m.intro}</p>
       </PageHeading>
       <TopicSection topic="buoyage" tone="ground">
         <HarbourEntry />
