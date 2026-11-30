@@ -8,6 +8,11 @@ import type { BuoyId } from '../data/buoys';
  * Editorial rules (no semicolons, no en or em dashes) are enforced by
  * editorial.test.ts over every string in every dictionary.
  */
+export interface Card {
+  title: string;
+  text: string;
+}
+
 export interface Messages {
   meta: {
     siteName: string;
@@ -52,6 +57,77 @@ export interface Messages {
       plan: string[];
     };
     pagesTitle: string;
+  };
+  boatAndRules: {
+    boat: {
+      intro: string;
+      top: {
+        ariaLabel: string;
+        bow: string;
+        stern: string;
+        port: string;
+        starboard: string;
+        cockpit: string;
+        centreline: string;
+        direction: string;
+        caption: string;
+      };
+      side: {
+        ariaLabel: string;
+        deck: string;
+        cabin: string;
+        hull: string;
+        keel: string;
+        rudder: string;
+        propeller: string;
+        freeboard: string;
+        draught: string;
+        waterline: string;
+        caption: string;
+      };
+      cards: Card[];
+    };
+    regulations: {
+      intro: string;
+      zones: {
+        ariaLabel: string;
+        shore: string;
+        zone50: [string, string];
+        zone150: string;
+        zone300: string;
+        beyond: string;
+        noPowerBoats: string[];
+        knotsMax: string;
+        planing: string;
+        planingNote: string;
+        diver: string;
+        beaches: string;
+        vessels: string;
+        caption: string;
+      };
+      key: { title: string; items: string[] };
+      dutiesTitle: string;
+      duties: Card[];
+    };
+    equipment: {
+      intro: string;
+      documentsTitle: string;
+      documents: Card[];
+      safetyTitle: string;
+      kit: {
+        ariaLabel: string;
+        lifejacket: [string, string];
+        lifebuoy: [string, string];
+        extinguisher: [string, string];
+        anchor: [string, string];
+        oars: [string, string];
+        flares: [string, string];
+        firstAid: [string, string];
+        torch: [string, string];
+        caption: string;
+      };
+      key: { title: string; text: string };
+    };
   };
   buoyage: {
     intro: string;

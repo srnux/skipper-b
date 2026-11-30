@@ -1,4 +1,5 @@
 import type { Messages } from '../messages';
+import { boatAndRules } from './boatAndRules';
 import { buoyage } from './buoyage';
 
 export const hr: Messages = {
@@ -140,5 +141,6 @@ export const hr: Messages = {
     },
     pagesTitle: 'Sve teme',
   },
+  boatAndRules,
   buoyage,
 };
