@@ -540,55 +540,173 @@ function Mooring() {
   );
 }
 
-/** A compass card for the quiz. */
-function Card() {
-  const cx = 960;
-  const cy = 210;
+/**
+ * A quiz in progress: an answer sheet with a picture question and options
+ * A to D, the right one ticked, a wrong one crossed, more sheets behind,
+ * the score and a row of answered questions. Letters and numbers only, so
+ * it reads the same in every language.
+ */
+function QuizSheet() {
+  const x0 = 770;
+  const y0 = 48;
+  const w = 290;
+  const options: { letter: string; state: 'right' | 'wrong' | 'none' }[] = [
+    { letter: 'A', state: 'none' },
+    { letter: 'B', state: 'right' },
+    { letter: 'C', state: 'wrong' },
+    { letter: 'D', state: 'none' },
+  ];
+  // Seven answered (the seventh is the wrong one on the sheet), three to go.
+  const answered: (boolean | null)[] = [true, true, true, false, true, true, false, null, null, null];
   return (
     <>
-      <circle cx={cx} cy={cy} r="180" fill="var(--n-hull)" opacity=".5" stroke="var(--ink)" />
-      {Array.from({ length: 72 }, (_, i) => {
-        const deg = i * 5;
-        const len = deg % 30 === 0 ? 22 : deg % 10 === 0 ? 14 : 7;
-        const [x0, y0] = polar(cx, cy, 180, deg);
-        const [x1, y1] = polar(cx, cy, 180 - len, deg);
-        return (
-          <line
-            key={i}
-            x1={x0}
-            y1={y0}
-            x2={x1}
-            y2={y1}
-            stroke="var(--ink)"
-            strokeWidth={deg % 30 === 0 ? 1.6 : 0.8}
-          />
-        );
-      })}
-      {Array.from({ length: 12 }, (_, i) => {
-        const deg = i * 30;
-        const [x, y] = polar(cx, cy, 140, deg);
-        return (
-          <text
-            key={deg}
-            x={x}
-            y={y + 5}
-            textAnchor="middle"
-            className="font-grotesk"
-            fontSize="15"
-            fill="var(--ink)"
-          >
-            {String(deg).padStart(3, '0')}
-          </text>
-        );
-      })}
-      <path
-        d={`M${cx} ${cy - 110} L${cx + 16} ${cy} L${cx} ${cy + 110} L${cx - 16} ${cy} Z`}
-        fill="none"
+      {/* Sheets behind. */}
+      <rect
+        x={x0}
+        y={y0}
+        width={w}
+        height="330"
+        fill="var(--n-hull)"
         stroke="var(--ink)"
-        strokeWidth="1.2"
+        opacity=".45"
+        transform={`rotate(9 ${x0 + w / 2} 210)`}
       />
-      <path d={`M${cx} ${cy - 110} L${cx + 16} ${cy} L${cx - 16} ${cy} Z`} fill="var(--n-port)" />
-      <circle cx={cx} cy={cy} r="5" fill="var(--ink)" />
+      <rect
+        x={x0}
+        y={y0}
+        width={w}
+        height="330"
+        fill="var(--n-hull)"
+        stroke="var(--ink)"
+        opacity=".7"
+        transform={`rotate(-5 ${x0 + w / 2} 210)`}
+      />
+      {/* Front sheet. */}
+      <rect x={x0} y={y0} width={w} height="330" fill="var(--n-hull)" stroke="var(--ink)" strokeWidth="1.5" />
+      <text x={x0 + 16} y={y0 + 24} className="font-grotesk" fontSize="14" fill="var(--ink-soft)">
+        7 / 10
+      </text>
+      <rect
+        x={x0 + 70}
+        y={y0 + 34}
+        width="150"
+        height="78"
+        fill="var(--n-sea)"
+        stroke="var(--ink)"
+        strokeWidth=".8"
+      />
+      <g transform={`translate(${x0 + 145} ${y0 + 104}) scale(.85)`}>
+        <CardinalMark x={0} y={0} kind="north" />
+      </g>
+      <line
+        x1={x0 + 20}
+        y1={y0 + 132}
+        x2={x0 + w - 20}
+        y2={y0 + 132}
+        stroke="var(--ink-muted)"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <line
+        x1={x0 + 20}
+        y1={y0 + 146}
+        x2={x0 + w - 90}
+        y2={y0 + 146}
+        stroke="var(--ink-muted)"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      {options.map((o, i) => {
+        const y = y0 + 168 + i * 38;
+        const fill =
+          o.state === 'right' ? 'var(--n-starboard)' : o.state === 'wrong' ? 'var(--n-port)' : 'none';
+        return (
+          <g key={o.letter}>
+            <rect
+              x={x0 + 20}
+              y={y}
+              width="26"
+              height="26"
+              fill={fill}
+              stroke="var(--ink)"
+              strokeWidth="1.2"
+            />
+            <text
+              x={x0 + 33}
+              y={y + 18}
+              textAnchor="middle"
+              className="font-grotesk"
+              fontSize="15"
+              fontWeight="500"
+              fill={o.state === 'none' ? 'var(--ink)' : '#ffffff'}
+            >
+              {o.letter}
+            </text>
+            <line
+              x1={x0 + 60}
+              y1={y + 13}
+              x2={x0 + 60 + [150, 120, 165, 100][i]!}
+              y2={y + 13}
+              stroke="var(--ink-muted)"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            {o.state === 'right' && (
+              <path
+                d={`M${x0 + 238} ${y + 13} l8 9 l18 -20`}
+                fill="none"
+                stroke="var(--n-starboard)"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            )}
+            {o.state === 'wrong' && (
+              <path
+                d={`M${x0 + 240} ${y + 4} l18 18 m0 -18 l-18 18`}
+                fill="none"
+                stroke="var(--n-port)"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            )}
+          </g>
+        );
+      })}
+      {/* Pencil. */}
+      <g transform={`translate(${x0 + 250} ${y0 + 300}) rotate(-35)`}>
+        <rect x="0" y="-6" width="120" height="12" fill="var(--n-yellow)" stroke="var(--ink)" />
+        <path d="M0 -6 L-18 0 L0 6 Z" fill="var(--n-land)" stroke="var(--ink)" />
+        <path d="M-12 -2 L-18 0 L-12 2 Z" fill="var(--ink)" />
+        <rect x="112" y="-6" width="14" height="12" fill="var(--n-port)" stroke="var(--ink)" />
+      </g>
+      {/* Score. */}
+      <g transform="translate(1125 110)">
+        <circle r="52" fill="var(--n-sea-shallow)" stroke="var(--ink)" strokeWidth="1.5" />
+        <text
+          y="10"
+          textAnchor="middle"
+          className="font-grotesk"
+          fontSize="30"
+          fontWeight="500"
+          fill="var(--ink)"
+        >
+          5/7
+        </text>
+      </g>
+      {/* Answered so far. */}
+      {answered.map((ok, i) => (
+        <rect
+          key={i}
+          x={1087 + (i % 5) * 16}
+          y={188 + Math.floor(i / 5) * 16}
+          width="12"
+          height="12"
+          fill={ok === null ? 'none' : ok ? 'var(--n-starboard)' : 'var(--n-port)'}
+          stroke="var(--ink)"
+          strokeWidth=".6"
+        />
+      ))}
     </>
   );
 }
@@ -603,7 +721,7 @@ const ART: Record<RouteId, () => JSX.Element> = {
   chartWork: Bearings,
   weatherAndSafety: Winds,
   seamanship: Mooring,
-  quiz: Card,
+  quiz: QuizSheet,
 };
 
 /**
