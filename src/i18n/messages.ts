@@ -1,5 +1,6 @@
 import type { RouteId, TopicId } from '../routes';
 import type { BuoyId } from '../data/buoys';
+import type { PriorityId, ScenarioId, VesselKind } from '../data/scenarios';
 
 /**
  * Every user visible string, one object per language. Plain strings only,
@@ -127,6 +128,85 @@ export interface Messages {
         caption: string;
       };
       key: { title: string; text: string };
+    };
+  };
+  collisions: {
+    intro: string;
+    basics: {
+      title: string;
+      headOn: { tab: string; ariaLabel: string; boatA: string; boatB: string; note: string };
+      crossing: {
+        tab: string;
+        ariaLabel: string;
+        giveWay: string;
+        standOn: [string, string];
+        seesRed: string;
+      };
+      overtaking: {
+        tab: string;
+        ariaLabel: string;
+        overtaken: string;
+        overtaking: string;
+        sector: string;
+        note: string;
+      };
+    };
+    redGreen: { title: string; text: string };
+    priority: {
+      title: string;
+      intro: string;
+      headers: [string, string, string];
+      rows: Record<PriorityId, { vessel: string; example: string }>;
+    };
+    examples: {
+      title: string;
+      askedNote: string;
+      intro: string;
+      legend: string;
+      chooseScenario: string;
+      textbook: string;
+      firstPrompt: string;
+      nextPrompt: string;
+      allPassed: string;
+      notYet: string;
+      defaultHint: string;
+      restart: string;
+      showSolution: string;
+      boat: string;
+      doneClean: string;
+      /** Plural forms by Intl.PluralRules category, {n} is the count. */
+      doneWithErrors: { one: string; few: string; other: string };
+      allSolutions: string;
+      kinds: Record<VesselKind, string>;
+      channel: string;
+      port: { shore: string; basin: string; sea: string; breakwater: string };
+      scenarios: Record<
+        ScenarioId,
+        {
+          title: string;
+          question: string;
+          hint?: string;
+          /** One reason per step of the passing order. */
+          why: string[];
+          answerTitle: string;
+          answer: string[];
+          /** Track labels by boat label, for boats with labelAt. */
+          trackLabels?: Partial<Record<'A' | 'B' | 'C', string>>;
+        }
+      >;
+    };
+    sailing: {
+      title: string;
+      ariaLabel: string;
+      wind: string;
+      differentTacks: string;
+      sameTack: string;
+      portTack: [string, string];
+      starboardTack: [string, string];
+      windward: [string, string];
+      leeward: [string, string];
+      caption: string;
+      cards: Card[];
     };
   };
   buoyage: {

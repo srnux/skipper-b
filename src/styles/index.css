@@ -215,3 +215,13 @@
     }
   }
 }
+
+/* ---- Scenario player ---- */
+@layer components {
+  .sc-boat:focus {
+    outline: none;
+  }
+  .sc-boat:focus-visible .sc-focus {
+    stroke: var(--focus-ring);
+  }
+}

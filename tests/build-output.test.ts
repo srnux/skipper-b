@@ -122,6 +122,43 @@ describe('boat and rules page', () => {
   });
 });
 
+describe('collision avoidance page', () => {
+  const html = read('hr/collision-avoidance/index.html');
+
+  it('shows all three basic situations without JavaScript', () => {
+    for (const label of [
+      'Dva broda plove jedan prema drugom',
+      'Brod A vidi brod B',
+      'Brod koji prestiže dolazi',
+    ]) {
+      expect(html).toContain(`aria-label="${label}`);
+    }
+    expect(html).toContain('Križanje kurseva');
+  });
+
+  it('has the priority ladder in order', () => {
+    const at = (s: string) => html.indexOf(s);
+    const ladder = [
+      'Brod koji ne može manevrirati</th>',
+      'Brod ograničene sposobnosti manevriranja',
+      'Brod ograničen gazom',
+      'Ribarski brod u ribolovu</th>',
+      'Jedrilica pod jedrima',
+      'Motorni brod</th>',
+    ];
+    for (let i = 1; i < ladder.length; i++)
+      expect(at(ladder[i - 1] as string)).toBeLessThan(at(ladder[i] as string));
+  });
+
+  it('has the scenario player and every solution in the HTML', () => {
+    expect(html.match(/class="sc-boat/g)).toHaveLength(3);
+    expect(html.match(/<details/g)).toHaveLength(9);
+    expect(html).toContain('B prolazi prvi jer se ne obazire na prednost.');
+    expect(html).toContain('To pravilo dolazi iz lučkih propisa (red u luci), a ne iz pravila COLREG.');
+    expect(html).not.toContain('na cijeloj obali');
+  });
+});
+
 describe('site files', () => {
   it('redirects / to Croatian while English is not built', () => {
     const html = read('index.html');
