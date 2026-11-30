@@ -5,6 +5,7 @@ import { fmt } from '../i18n/format';
 import { useLearned } from '../lib/progress';
 import { Band } from '../components/layout/Band';
 import { Hero } from '../components/layout/Hero';
+import { HeroArt } from '../components/heroes/HeroArt';
 import { KeyBox } from '../components/layout/KeyBox';
 import { Rich } from '../components/layout/Rich';
 import { TopicSection } from '../components/layout/TopicSection';
@@ -54,13 +55,16 @@ export function Home() {
         <ul className="mt-8 grid gap-6 md:grid-cols-2">
           {ROUTES.filter((r) => r.id !== 'home').map((r) => (
             <li key={r.id}>
-              <a
-                href={routePath(lang, r.id)}
-                className="group block h-full border border-ink p-6 transition-colors duration-150 hover:bg-ink hover:text-ground"
-              >
-                <span className="block font-grotesk text-xl font-medium">{m.routes[r.id].title}</span>
-                <span className="mt-2 block text-soft group-hover:text-ground">
-                  {m.routes[r.id].description}
+              <a href={routePath(lang, r.id)} className="group flex h-full flex-col border border-ink">
+                {/* The page's hero art, cropped to its drawing, in the hero's sea colour. */}
+                <span className="block border-b border-ink" style={{ background: 'var(--n-sea)' }}>
+                  <HeroArt route={r.id} variant="thumbnail" className="block aspect-[16/10] h-auto w-full" />
+                </span>
+                <span className="block flex-1 p-6 transition-colors duration-150 group-hover:bg-ink group-hover:text-ground">
+                  <span className="block font-grotesk text-xl font-medium">{m.routes[r.id].title}</span>
+                  <span className="mt-2 block text-soft group-hover:text-ground">
+                    {m.routes[r.id].description}
+                  </span>
                 </span>
               </a>
             </li>
