@@ -551,4 +551,29 @@ export interface Messages {
       { question: string; answers: [string, string, string, string]; explanation: string }
     >;
   };
+  /** Labels printed on the generated practice charts (scripts/charts). */
+  chartFile: {
+    titles: Record<ChartId, string>;
+    subtitles: Record<ChartId, string>;
+    scale: string;
+    shallow: string;
+    milesScale: string;
+    notForNavigation: string;
+    datums: string;
+    /** "{v} istočno", "{v} sjeverno" under the scales. */
+    east: string;
+    north: string;
+    mainland: string;
+    channel: string;
+    submarineCable: string;
+    anchorage: string;
+    wreck: string;
+    newWreck: string;
+    fishFarm: [string, string];
+    restricted: [string, string];
+    leadingLine: string;
+    fogSignal: string;
+    sectors: { W: string; R: string; G: string };
+    seabed: { sand: string; mud: string; rock: string; gravel: string; sandMud: string };
+  };
 }
