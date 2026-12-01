@@ -253,6 +253,20 @@ describe('weather and safety page', () => {
   });
 });
 
+describe('seamanship page', () => {
+  const html = read('hr/seamanship/index.html');
+
+  it('has both topics, the anchoring drawing and the corrected mooring', () => {
+    expect(html).toContain('id="seamanship-title"');
+    expect(html).toContain('id="engine-title"');
+    expect(html).toContain('aria-label="Sidrenje: brodica pramcem u vjetar');
+    expect(html).toContain('lanac: 3 do 5 puta d');
+    expect(html.indexOf('Prvo veži privjetrinsku')).toBeLessThan(
+      html.indexOf('Tek onda dotegni krmene cime'),
+    );
+  });
+});
+
 describe('site files', () => {
   it('redirects / to Croatian while English is not built', () => {
     const html = read('index.html');

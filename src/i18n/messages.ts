@@ -513,4 +513,21 @@ export interface Messages {
     cards: Card[];
     signals: { title: string; intro: string; items: string[] };
   };
+  seamanship: {
+    intro: string;
+    cards: Card[];
+    anchoring: {
+      title: string;
+      ariaLabel: string;
+      depth: string;
+      chain: string;
+      rope: string;
+      bottom: string;
+      wind: string;
+      steps: string[];
+    };
+    mooring: { title: string; intro: string; steps: string[]; warning: string };
+    knots: { title: string; cards: Card[] };
+  };
+  engine: { intro: string; cards: Card[] };
 }

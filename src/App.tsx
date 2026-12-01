@@ -11,6 +11,7 @@ import { LightsAndSound } from './pages/LightsAndSound';
 import { Navigation } from './pages/Navigation';
 import { ChartWork } from './pages/ChartWork';
 import { WeatherAndSafety } from './pages/WeatherAndSafety';
+import { Seamanship } from './pages/Seamanship';
 import { ComingSoon } from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 
@@ -34,6 +35,8 @@ function Page({ route }: { route: RouteId | null }) {
       return <ChartWork />;
     case 'weatherAndSafety':
       return <WeatherAndSafety />;
+    case 'seamanship':
+      return <Seamanship />;
     default:
       return <ComingSoon route={route} />;
   }
