@@ -8,6 +8,7 @@ import { compass, navigation } from './navigation';
 import { safety, weather } from './weatherAndSafety';
 import { engine, seamanship } from './seamanship';
 import { quiz } from './quiz';
+import { chartFile } from './chartFile';
 
 export const hr: Messages = {
   meta: {
@@ -159,4 +160,5 @@ export const hr: Messages = {
   seamanship,
   engine,
   quiz,
+  chartFile,
 };

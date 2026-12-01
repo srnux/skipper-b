@@ -39,6 +39,6 @@ export default defineConfig({
   server: { port: 6002, strictPort: true },
   test: {
     // `pnpm test` runs the unit tests in src/, `pnpm test:build` runs tests/ against dist/.
-    include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'scripts/**/*.test.ts', 'tests/**/*.test.ts'],
   },
 });
