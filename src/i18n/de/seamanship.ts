@@ -41,8 +41,7 @@ export const seamanship: Messages['seamanship'] = {
     ],
   },
   mooring: {
-    // REVIEW(de): "römisch-katholisch anlegen" for vez krmom (mediteranski vez), glossary marks it uncertain.
-    title: 'Römisch-katholisch anlegen (mit dem Heck zur Pier)',
+    title: 'Anlegen mit dem Heck zur Pier (Mittelmeer-Anleger)',
     // REVIEW(de): "Mooringleine" for muring and "Hilfsleine (Lazyline)" for uzica, glossary marks both uncertain.
     intro:
       'In der Marina wird das Boot mit dem Heck zur Pier mit zwei Heckleinen festgemacht, und den Bug hält die Mooringleine. Das ist eine dickere Leine, die über eine Kette an einem Betonblock auf dem Grund befestigt ist. Von der Mooringleine führt eine dünne Hilfsleine (Lazyline) zur Pier, die an Land direkt neben dem Liegeplatz festgemacht ist.',
