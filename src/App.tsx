@@ -9,6 +9,7 @@ import { BoatAndRules } from './pages/BoatAndRules';
 import { CollisionAvoidance } from './pages/CollisionAvoidance';
 import { LightsAndSound } from './pages/LightsAndSound';
 import { Navigation } from './pages/Navigation';
+import { ChartWork } from './pages/ChartWork';
 import { ComingSoon } from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 
@@ -28,6 +29,8 @@ function Page({ route }: { route: RouteId | null }) {
       return <Buoyage />;
     case 'navigation':
       return <Navigation />;
+    case 'chartWork':
+      return <ChartWork />;
     default:
       return <ComingSoon route={route} />;
   }

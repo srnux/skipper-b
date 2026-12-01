@@ -1,6 +1,8 @@
 import type { RouteId, TopicId } from '../routes';
 import type { BuoyId } from '../data/buoys';
 import type { PriorityId, ScenarioId, VesselKind } from '../data/scenarios';
+import type { ChartId, ChartObjectKind, RhythmExampleId, SymbolCropId } from '../data/charts';
+import type { LightColour, Rhythm } from '../lib/lightChar';
 import type { DayVesselId, FogId, LightCardId, NightVesselId, SoundId } from '../data/lights';
 
 /**
@@ -381,5 +383,91 @@ export interface Messages {
     lightRule: string;
     lightExample: string;
     marks: Record<BuoyId, { name: string; description: string }>;
+  };
+  chart: {
+    intro: string;
+    cards: Card[];
+    charts: Record<ChartId, { short: string; full: string }>;
+    objects: Record<ChartObjectKind, string>;
+    /** "{place}, {object}" for a breakwater light of a named harbour. */
+    objectWithPlace: string;
+    /** A position, "{lat} sjeverno, {lon} istočno". */
+    latLon: string;
+    header: {
+      title: string;
+      titleAlt: string;
+      titleText: string[];
+      roseAlt: string;
+      roseText: string[];
+    };
+    variationKey: { title: string; text: string; years: { one: string; few: string; other: string } };
+    depths: {
+      title: string;
+      soundingsAlt: string;
+      soundingsText: string[];
+      shoalAlt: string;
+      shoalText: string[];
+    };
+    symbols: { title: string; items: Record<SymbolCropId, { alt: string; text: string }> };
+    lightsOnChart: {
+      title: string;
+      alt: string;
+      intro: string;
+      example: string;
+      parts: string[];
+      fog: string;
+    };
+    rhythm: {
+      title: string;
+      intro: string;
+      headers: [string, string, string, string];
+      play: string;
+      rows: Record<RhythmExampleId, { description: string; where: string }>;
+    };
+    notation: { headers: [string, string, string]; rows: [string, string, string][] };
+    lamp: {
+      title: string;
+      select: string;
+      fromCharts: string;
+      fromTable: string;
+      start: string;
+      periodLabel: string;
+      staticNote: string;
+      colours: Record<LightColour, string>;
+      sectored: string;
+      alternating: string;
+      rhythms: Record<Rhythm, string>;
+      group: string;
+      plusLongFlash: string;
+      period: string;
+      height: string;
+      range: string;
+      rangeSectored: string;
+      seconds: { one: string; few: string; other: string };
+      metres: { one: string; few: string; other: string };
+      miles: { one: string; few: string; other: string };
+    };
+    plotting: {
+      title: string;
+      ariaLabel: string;
+      start: string;
+      end: string;
+      ruler: [string, string];
+      steps: string[];
+      exampleTitle: string;
+      example: string;
+      deviationNote: string;
+    };
+    position: { title: string; cards: Card[] };
+    bearings: {
+      title: string;
+      ariaLabel: string;
+      lighthouse: string;
+      position: string;
+      bearing: string;
+      steps: string[];
+      cards: Card[];
+    };
+    workbench: { title: string; text: string };
   };
 }

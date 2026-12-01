@@ -34,10 +34,12 @@ Everything is TypeScript, build scripts included (run through `tsx`). The Python
 
 ## Content and data
 
-- Language neutral data in `src/data/` (buoys now, later chart georeference, vessel lights, scenarios, quiz keys, winds). Pure logic in `src/lib/` (light character parser, later navigation maths), each with a test.
+- Language neutral data in `src/data/` (buoys, regulations, scenarios, vessel lights, chart georeference and crops in `charts.ts`, later quiz keys and winds). Pure logic in `src/lib/` (light character parser, later navigation maths), each with a test.
 - All user visible strings in `src/i18n/<lang>/`, typed by `Messages` in `src/i18n/messages.ts`. Plain strings, `**bold**` is the only markup (`<Rich>`), placeholders via `fmt()`.
 - Only Croatian is built for now (`dictionaries.ts`). While English is missing, `/` is a noindex redirect to `/hr/`. In step 6 `dictionaries` becomes `Record<Lang, Messages>` so a missing key in any language fails `pnpm typecheck`.
-- Light characters: Croatian chart notation is canonical in data (`B K Bl (6) + D Bl 15s`), parsed by `src/lib/lightChar.ts`, rendered as Croatian on `/hr/` and international notation elsewhere (`formatLight`).
+- Practice charts: until step 5 the prototype's Croatian chart SVGs live in `public/charts/hr/chart-N.svg`. Chart illustrations are `<ChartCrop>`, the chart file as an SVG `<image>` cropped by `viewBox`. Crop boxes live in `src/data/charts.ts`, so the regenerated charts must keep their layout or update the boxes.
+- Anything that depends on the current year (variation sums) uses `useCurrentYear()` from `src/lib/year.ts`: the build year (`__BUILD_YEAR__`, set in `vite.config.ts`) in the prerender, the visitor's year after hydration.
+- Light characters: Croatian chart notation is canonical in data (`B K Bl (6) + D Bl 15s`), parsed by `src/lib/lightChar.ts`, rendered as Croatian on `/hr/` and international notation elsewhere (`formatLight`). `lightSequence.ts` turns a character into light and dark timing for the strips and the lamp, `describeLight.ts` into words.
 - Domain facts in `handoff/docs/DOMAIN_RULES.md` are pinned in tests where they are numbers or rules (see `src/data/buoys.test.ts`). A test that pins a fact beats a comment.
 
 ## Editorial rules
