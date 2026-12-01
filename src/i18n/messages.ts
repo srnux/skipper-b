@@ -19,6 +19,97 @@ export interface Card {
   text: string;
 }
 
+/** The chart workbench (prototype #wb, lines 945 to 970 and 1676 to 1810). */
+export interface Workbench {
+  title: string;
+  intro: string;
+  keyboard: string;
+  noScript: string;
+  fullscreen: string;
+  closeFullscreen: string;
+  zoomIn: string;
+  zoomOut: string;
+  fit: string;
+  loading: string;
+  loadError: string;
+  liveCursor: string;
+  chooseChart: string;
+  chooseTool: string;
+  viewer: string;
+  info: string;
+  modes: { pos: string; course: string; plot: string; brg: string; dr: string };
+  marks: { position: string; start: string; dr: string; you: string; exact: string };
+  clear: string;
+  cleared: string;
+  pos: { prompt: string; result: string };
+  course: {
+    deviation: string;
+    speed: string;
+    promptA: string;
+    promptB: string;
+    result: string;
+    resultCompass: string;
+    resultTime: string;
+    endpoints: string;
+  };
+  plot: {
+    latDeg: string;
+    latMin: string;
+    lonDeg: string;
+    lonMin: string;
+    go: string;
+    prompt: string;
+    missing: string;
+    outside: string;
+    result: string;
+  };
+  brg: {
+    bearing1: string;
+    bearing2: string;
+    deviation: string;
+    compass: string;
+    go: string;
+    prompt: string;
+    second: string;
+    ready: string;
+    needObjects: string;
+    needBearings: string;
+    trueBearings: string;
+    parallel: string;
+    behind: string;
+    result: string;
+  };
+  dr: {
+    course: string;
+    speed: string;
+    time: string;
+    go: string;
+    prompt: string;
+    start: string;
+    needStart: string;
+    needValues: string;
+    result: string;
+  };
+  tasks: {
+    title: string;
+    intro: string;
+    types: { read: string; plot: string; course: string; light: string; variation: string; compass: string };
+    check: string;
+    next: string;
+    end: string;
+    correct: string;
+    wrong: string;
+    degrees: string;
+    minutes: string;
+    read: { prompt: string; latDeg: string; latMin: string; lonDeg: string; lonMin: string; result: string };
+    plot: { prompt: string; result: string };
+    course: { prompt: string; course: string; distance: string; result: string };
+    light: { prompt: string; result: string };
+    variation: { prompt: string; result: string };
+    compass: { prompt: string; answer: string; east: string; west: string; result: string };
+  };
+}
+
 export interface Messages {
   meta: {
     siteName: string;
@@ -468,7 +559,7 @@ export interface Messages {
       steps: string[];
       cards: Card[];
     };
-    workbench: { title: string; text: string };
+    workbench: Workbench;
   };
   weather: {
     intro: string;

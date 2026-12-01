@@ -228,6 +228,12 @@ describe('chart work page', () => {
     expect(html).toContain('bijelo, bljeskovi u skupini od 2, period 10 sekundi, visina 21 metar');
   });
 
+  it('prerenders the workbench as a lazy chart image with a note, without preloading it', () => {
+    expect(html).toContain('id="workbench-title"');
+    expect(html).toMatch(/<img src="\/charts\/hr\/chart-1\.svg"[^>]*loading="lazy"/);
+    expect(html).not.toContain('rel="preload" as="image"');
+  });
+
   it('marks the three parts asked at the exam', () => {
     expect(html.match(/Pitano na ispitu/g)?.length).toBeGreaterThanOrEqual(3);
   });
