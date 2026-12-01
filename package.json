@@ -12,7 +12,8 @@
     "test": "vitest run src scripts",
     "test:build": "vitest run tests",
     "preview": "vite preview",
-    "format": "prettier --write src scripts tests"
+    "format": "prettier --write src scripts tests",
+    "review": "tsx scripts/review-list.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",

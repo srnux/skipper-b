@@ -10,6 +10,6 @@ Ask these before the scaffold. Do not guess.
 6. **Three vessels scenario.** How does his textbook explain the three vessel sketch? Keep the prototype's rearranged version or replace it.
    **Answered 30 November 2026:** the textbook solves it the same way, A has nobody on her starboard side and goes first. Keep the prototype's scenario, order A, B, C.
 7. **Port rule source.** Which regulation states that a vessel leaving port has right of way? If unknown, keep the wording "port regulations".
-8. **Translation review.** Who reviews the German and English nautical terms (`data/glossary.json` marks the uncertain ones)?
+8. **Translation review.** Who reviews the German and English nautical terms (`data/glossary.json` marks the uncertain ones)? Answered 1 December 2026: Luka reviews them himself. Terms are marked `// REVIEW(<lang>)` in the dictionaries, `pnpm review` lists them.
 9. **Imprint and privacy.** Same operator details as luka-engels.de?
 10. **Contact.** A contact form like cv-2026 (Web3Forms) for corrections from readers, or an email link only?

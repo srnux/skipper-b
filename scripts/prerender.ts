@@ -75,15 +75,7 @@ for (const lang of entry.BUILT_LANGS) {
   for (const route of entry.ROUTES) write(entry.outputFile(lang, route.id), page(lang, route.id));
 }
 
-const first = entry.BUILT_LANGS[0] as Lang;
-write('404.html', page((entry.BUILT_LANGS as string[]).includes('en') ? ('en' as Lang) : first, null));
-
-if (!(entry.BUILT_LANGS as string[]).includes('en')) {
-  const target = entry.routePath(first, 'home');
-  write(
-    'index.html',
-    `<!doctype html>\n<html lang="${entry.HTML_LANG[first]}">\n<head>\n<meta charset="UTF-8">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${target}">\n<link rel="canonical" href="${target}">\n<title>${entry.dictionaries[first].meta.siteName}</title>\n</head>\n<body>\n<p><a href="${target}">${entry.dictionaries[first].meta.siteName}</a></p>\n</body>\n</html>\n`,
-  );
-}
+// One 404 page for the whole site, in the default language (English).
+write('404.html', page('en' as Lang, null));
 
 rmSync(resolve(ROOT, 'dist-ssr'), { recursive: true, force: true });

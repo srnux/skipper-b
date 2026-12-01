@@ -1,14 +1,15 @@
 import type { Lang } from './lang';
 import type { Messages } from './messages';
+import { de } from './de';
+import { en } from './en';
 import { hr } from './hr';
 
 /**
- * The built languages. Croatian is written first (KICKOFF steps 3 to 5),
- * English and German follow in step 6, when this becomes Record<Lang, Messages>
- * and a missing key in any language fails `pnpm typecheck`.
+ * Every language, every key: a missing string in any language fails
+ * `pnpm typecheck`. Order is the order of the language switch.
  */
-export const dictionaries = { hr } satisfies Partial<Record<Lang, Messages>>;
+export const dictionaries: Record<Lang, Messages> = { en, de, hr };
 
-export type BuiltLang = keyof typeof dictionaries;
+export type BuiltLang = Lang;
 export const BUILT_LANGS = Object.keys(dictionaries) as BuiltLang[];
 export const isBuiltLang = (lang: string): lang is BuiltLang => lang in dictionaries;
