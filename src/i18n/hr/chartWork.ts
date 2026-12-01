@@ -191,7 +191,7 @@ export const chart: Messages['chart'] = {
         'Sektorsko svjetlo: u različitim smjerovima vidi se u različitoj boji. Granice sektora su crtkane crte na karti.',
         'Rt Vrata: BC Bl 4s 18m 8/5M, bijelo vidljivo 8, crveno 5 milja (karta 3)',
       ],
-      ['Pot', 'Zaklonjeni sektor: u tom smjeru se svjetlo ne vidi.', 'Nema ga na vježbovnim kartama'],
+      ['Pot', 'Potamnjeni sektor: u tom smjeru se svjetlo ne vidi.', 'Nema ga na vježbovnim kartama'],
       [
         'Broj sa s',
         'Period: vrijeme u sekundama od početka jednog niza do početka sljedećeg.',

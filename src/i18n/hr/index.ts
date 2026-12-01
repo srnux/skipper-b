@@ -7,6 +7,7 @@ import { lights, sound } from './lightsAndSound';
 import { compass, navigation } from './navigation';
 import { safety, weather } from './weatherAndSafety';
 import { engine, seamanship } from './seamanship';
+import { quiz } from './quiz';
 
 export const hr: Messages = {
   meta: {
@@ -29,8 +30,6 @@ export const hr: Messages = {
       'Ovo nije službeni ispitni materijal. Pravila provjeri u važećem pravilniku i u lučkoj kapetaniji prije ispita.',
     reportError: 'Našao si grešku?',
     reportErrorLink: 'Prijavi je na GitHubu',
-    comingSoonTitle: 'U pripremi',
-    comingSoonText: 'Ova tema se upravo prenosi iz prototipa. Uskoro će biti ovdje.',
     previousPage: 'Prethodno',
     nextPage: 'Sljedeće',
     allTopics: 'Sve teme',
@@ -66,7 +65,7 @@ export const hr: Messages = {
       title: 'Oznake na moru (IALA A)',
       nav: 'Oznake na moru',
       description:
-        'Lateralne, kardinalne i ostale oznake sustava IALA A s karticama, vršnim oznakama i svjetlima.',
+        'Lateralne, kardinalne i ostale oznake sustava IALA A (Međunarodno udruženje svjetioničarskih službi, regija A) s karticama, vršnim oznakama i svjetlima.',
     },
     navigation: {
       title: 'Navigacija i kompas',
@@ -159,4 +158,5 @@ export const hr: Messages = {
   safety,
   seamanship,
   engine,
+  quiz,
 };
