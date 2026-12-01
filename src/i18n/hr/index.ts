@@ -5,6 +5,7 @@ import { chart } from './chartWork';
 import { collisions } from './collisions';
 import { lights, sound } from './lightsAndSound';
 import { compass, navigation } from './navigation';
+import { safety, weather } from './weatherAndSafety';
 
 export const hr: Messages = {
   meta: {
@@ -153,4 +154,6 @@ export const hr: Messages = {
   compass,
   buoyage,
   chart,
+  weather,
+  safety,
 };
