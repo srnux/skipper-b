@@ -55,7 +55,7 @@ export function CollisionAvoidance() {
         <Figure caption={c.sailing.caption}>
           <SailingRules />
         </Figure>
-        <CardGrid cards={c.sailing.cards} />
+        <CardGrid cards={c.sailing.cards} level="h3" />
       </TopicSection>
 
       <PrevNext route="collisionAvoidance" tone="inverse" />

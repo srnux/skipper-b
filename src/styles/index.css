@@ -267,3 +267,13 @@
     font-size: 16px;
   }
 }
+
+/* ---- Prerendered fallbacks: the theme script adds .js to <html> before paint,
+   so content meant only for readers without JavaScript is hidden from the first
+   frame and the page does not shift when React takes over. ---- */
+html.js .no-js {
+  display: none !important;
+}
+html:not(.js) .js-only {
+  display: none !important;
+}

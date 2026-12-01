@@ -31,3 +31,12 @@ describe('paths', () => {
     expect(outputFile('hr', 'buoyage')).toBe('hr/buoyage/index.html');
   });
 });
+
+describe('language names', async () => {
+  const { LANGUAGE_NAME } = await import('./lang');
+  const { dictionaries } = await import('./dictionaries');
+  it('match each dictionary', () => {
+    for (const [l, m] of Object.entries(dictionaries))
+      expect(LANGUAGE_NAME[l as keyof typeof LANGUAGE_NAME]).toBe(m.meta.languageName);
+  });
+});

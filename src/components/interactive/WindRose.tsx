@@ -94,7 +94,7 @@ export function WindRose() {
         </svg>
         <div aria-live="polite" className="space-y-6">
           {WINDS.map((w) => (
-            <div key={w.id} className={enhanced && w.id !== selected ? 'hidden' : ''}>
+            <div key={w.id} className={w.id === selected ? '' : enhanced ? 'hidden' : 'no-js'}>
               <h3 className="font-grotesk text-2xl font-medium">{w.name}</h3>
               <p className="label mt-1 text-muted">
                 {fmt(m.blowsFrom, {

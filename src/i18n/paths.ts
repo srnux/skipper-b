@@ -1,5 +1,5 @@
 import { DEFAULT_LANG, isLang, type Lang } from './lang';
-import { ROUTES, routeById, type RouteId } from '../routes';
+import { ALL_ROUTES, routeById, type RouteId } from '../routes';
 
 /**
  * English at the root, every other language under /<lang>/.
@@ -25,7 +25,7 @@ export function routeFromPath(pathname: string): RouteId | null {
   if (parts[0] && parts[0] !== DEFAULT_LANG && isLang(parts[0])) parts.shift();
   if (parts.length > 1) return null;
   const slug = parts[0] ?? '';
-  return ROUTES.find((r) => r.slug === slug)?.id ?? null;
+  return ALL_ROUTES.find((r) => r.slug === slug)?.id ?? null;
 }
 
 /** Path of the output file for a route, relative to dist/. */

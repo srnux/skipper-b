@@ -1,4 +1,5 @@
 import type { Messages } from '../messages';
+import { legal } from './legal';
 import { boatAndRules } from './boatAndRules';
 import { buoyage } from './buoyage';
 import { chart } from './chartWork';
@@ -98,6 +99,17 @@ export const en: Messages = {
       nav: 'Quiz',
       description: 'Revision questions on every topic, with an explanation after each answer.',
     },
+    imprint: {
+      title: 'Legal notice',
+      nav: 'Legal notice',
+      description: 'Legal notice of this free study site: operator, contact and liability.',
+    },
+    privacy: {
+      title: 'Privacy policy',
+      nav: 'Privacy',
+      description:
+        'Privacy policy: no tracking, no cookies, hosting on GitHub Pages and what your browser stores.',
+    },
   },
   topics: {
     exam: 'The exam and a study plan',
@@ -165,4 +177,5 @@ export const en: Messages = {
   engine,
   quiz,
   chartFile,
+  legal,
 };

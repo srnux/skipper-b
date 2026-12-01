@@ -28,7 +28,7 @@ export function BoatAndRules() {
         <Figure caption={boat.side.caption}>
           <BoatSideView />
         </Figure>
-        <CardGrid cards={boat.cards} />
+        <CardGrid cards={boat.cards} level="h3" />
       </TopicSection>
 
       <TopicSection topic="regulations" tone="inverse">

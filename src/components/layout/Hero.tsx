@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { RouteId } from '../../routes';
+import type { StudyRouteId } from '../../routes';
 import { HeroArt } from '../heroes/HeroArt';
 
 /**
@@ -9,7 +9,7 @@ import { HeroArt } from '../heroes/HeroArt';
  * Sea, land and magenta are nautical tokens: the hero is the one place in the
  * page chrome where they appear (Luka's decision, 30 November 2026).
  */
-export function Hero({ route, children }: { route: RouteId; children: ReactNode }) {
+export function Hero({ route, children }: { route: StudyRouteId; children: ReactNode }) {
   return (
     <section className="band band-pad tone-ground hero relative overflow-hidden">
       <HeroArt route={route} className="hero-art" />

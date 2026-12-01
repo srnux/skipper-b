@@ -1,5 +1,5 @@
 import type { JSX, ReactNode } from 'react';
-import type { RouteId } from '../../routes';
+import type { StudyRouteId } from '../../routes';
 import { Boat, CompassRose, Lighthouse, polar, sectorPath, Soundings } from './parts';
 
 /**
@@ -711,7 +711,7 @@ function QuizSheet() {
   );
 }
 
-const ART: Record<RouteId, () => JSX.Element> = {
+const ART: Record<StudyRouteId, () => JSX.Element> = {
   home: Chart,
   boatAndRules: ShoreZones,
   collisionAvoidance: Crossing,
@@ -734,7 +734,7 @@ export function HeroArt({
   className,
   variant = 'full',
 }: {
-  route: RouteId;
+  route: StudyRouteId;
   className?: string;
   variant?: 'full' | 'thumbnail';
 }) {

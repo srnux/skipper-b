@@ -1,4 +1,5 @@
 import type { Messages } from '../messages';
+import { legal } from './legal';
 import { boatAndRules } from './boatAndRules';
 import { buoyage } from './buoyage';
 import { chart } from './chartWork';
@@ -103,6 +104,17 @@ export const de: Messages = {
       nav: 'Quiz',
       description: 'Wiederholungsfragen zu allen Themen mit einer Erklärung nach jeder Antwort.',
     },
+    imprint: {
+      title: 'Impressum',
+      nav: 'Impressum',
+      description: 'Impressum dieser kostenlosen Lernseite: Anbieter, Kontakt und Haftung.',
+    },
+    privacy: {
+      title: 'Datenschutzerklärung',
+      nav: 'Datenschutz',
+      description:
+        'Datenschutzerklärung: kein Tracking, keine Cookies, Hosting bei GitHub Pages und was dein Browser speichert.',
+    },
   },
   topics: {
     exam: 'Prüfung und Lernplan',
@@ -170,4 +182,5 @@ export const de: Messages = {
   engine,
   quiz,
   chartFile,
+  legal,
 };

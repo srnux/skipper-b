@@ -111,7 +111,15 @@ export function BoatShape({ b, t }: { b: ScenarioBoat; t: Texts }) {
         </g>
       </g>
       <circle r="15" fill="#ffffff" stroke={fill} strokeWidth="2" />
-      <text y="6" textAnchor="middle" className="font-grotesk" fontWeight="500" fontSize="18" fill="#10283d">
+      <text
+        y="6"
+        textAnchor="middle"
+        className="font-grotesk"
+        fontWeight="500"
+        fontSize="18"
+        fill="#10283d"
+        aria-hidden="true"
+      >
         {b.label}
       </text>
       {b.kind === 'notUnderCommand' && (
@@ -127,6 +135,7 @@ export function BoatShape({ b, t }: { b: ScenarioBoat; t: Texts }) {
         className="font-grotesk"
         fontSize="15"
         fill="var(--ink-muted)"
+        aria-hidden="true"
       >
         {t.kinds[b.kind]}
       </text>
