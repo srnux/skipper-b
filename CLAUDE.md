@@ -73,6 +73,6 @@ Stop for Luka's review after each step, one pull request per topic group.
 2. Done: layout plan.
 3. Done: scaffold plus buoyage end to end in Croatian.
 4. Done: all 16 topics ported in Croatian. Open question 6 is answered: keep the three vessel scenario as in the prototype.
-5. Chart generator to TypeScript: done. Next: the chart workbench.
+5. Done: chart generator in TypeScript and the chart workbench (`components/chart/Workbench.tsx`, arithmetic in `lib/workbench.ts`).
 6. English and German dictionaries from `handoff/data/glossary.json`, uncertain terms marked for review.
 7. Legal pages (open question 9), sitemap, `llms.txt`, accessibility and performance pass.

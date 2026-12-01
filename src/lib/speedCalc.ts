@@ -21,15 +21,7 @@ export function solveSpeedTimeDistance(
 ): { result: string; steps: string[] } | null {
   const ok = (x: number) => Number.isFinite(x) && x >= 0;
   const f = (x: number, k = 1) => formatNumber(lang, x, k);
-  const duration = (minutes: number) => {
-    const total = Math.round(minutes);
-    const h = Math.floor(total / 60);
-    const mm = total % 60;
-    const minutesWord = m.minutes[pluralForm(lang, mm)];
-    return h
-      ? fmt(m.duration, { h, hours: m.hours[pluralForm(lang, h)], m: mm, minutes: minutesWord })
-      : fmt(m.durationMinutes, { m: mm, minutes: minutesWord });
-  };
+  const duration = (minutes: number) => formatDuration(lang, m, minutes);
 
   if (solve === 'd' && ok(v) && ok(t)) {
     const r = distanceNm(v, t);
@@ -62,4 +54,15 @@ export function solveSpeedTimeDistance(
     return { result: fmt(m.resultSpeed, vals), steps: m.stepsSpeed.map((s) => fmt(s, vals)) };
   }
   return null;
+}
+
+/** Minutes as hours and minutes with plural forms, "1 sat i 58 minuta". */
+export function formatDuration(lang: Lang, m: Messages['navigation']['calculator'], minutes: number): string {
+  const total = Math.round(minutes);
+  const h = Math.floor(total / 60);
+  const mm = total % 60;
+  const minutesWord = m.minutes[pluralForm(lang, mm)];
+  return h
+    ? fmt(m.duration, { h, hours: m.hours[pluralForm(lang, h)], m: mm, minutes: minutesWord })
+    : fmt(m.durationMinutes, { m: mm, minutes: minutesWord });
 }

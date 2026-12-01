@@ -6,13 +6,13 @@ import { TopicSection } from '../components/layout/TopicSection';
 import { CardGrid } from '../components/layout/CardGrid';
 import { ExamBadge } from '../components/layout/ExamBadge';
 import { Figure } from '../components/layout/Figure';
-import { KeyBox } from '../components/layout/KeyBox';
 import { PrevNext } from '../components/layout/PrevNext';
 import { Rich } from '../components/layout/Rich';
 import { SimpleTable } from '../components/layout/SimpleTable';
 import { ChartCrop } from '../components/chart/ChartCrop';
 import { LightCharacters } from '../components/chart/LightCharacters';
 import { VariationKey, WorkedExample } from '../components/chart/ChartSums';
+import { Workbench } from '../components/chart/Workbench';
 import { CoursePlotting } from '../components/diagrams/CoursePlotting';
 import { BearingsFix } from '../components/diagrams/BearingsFix';
 
@@ -104,7 +104,7 @@ export function ChartWork() {
         <Steps items={m.bearings.steps} />
         <CardGrid cards={m.bearings.cards} />
 
-        <KeyBox title={m.workbench.title}>{m.workbench.text}</KeyBox>
+        <Workbench />
       </TopicSection>
 
       <PrevNext route="chartWork" tone="inverse" />
