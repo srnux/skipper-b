@@ -69,3 +69,10 @@ describe('formatting', () => {
     expect(parseLightCharacter(formatHr(lc))).toEqual(lc);
   });
 });
+
+describe('formatIntl alternating', () => {
+  it('writes an alternating fixed light without F', () => {
+    expect(formatIntl(parseLightCharacter('Pm B C 6s'))).toBe('Al.WR 6s');
+    expect(formatIntl(parseLightCharacter('Pm Bl Ž/P 3s'))).toBe('Al.Fl YBu 3s');
+  });
+});

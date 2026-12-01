@@ -4,6 +4,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { dictionaries, type BuiltLang } from '../src/i18n/dictionaries';
 
 const DIST = resolve(import.meta.dirname, '..', 'dist');
 const SITE = 'https://skipper.luka-engels.de';
@@ -22,14 +23,59 @@ const SLUGS = [
   'quiz/',
 ];
 
-describe.each(SLUGS)('Croatian page /hr/%s', (slug) => {
-  const html = read(`hr/${slug}index.html`);
+const escapeHtml = (t: string) =>
+  t
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
 
-  it('is Croatian with its own canonical and hreflang', () => {
-    expect(html).toContain('<html lang="hr-HR">');
-    expect(html).toContain(`<link rel="canonical" href="${SITE}/hr/${slug}">`);
-    expect(html).toContain(`<link rel="alternate" hreflang="hr-HR" href="${SITE}/hr/${slug}">`);
-    expect(html).toContain('<meta property="og:locale" content="hr_HR">');
+/** Every built language: its path prefix, html lang, og locale and words that must not leak in from the others. */
+const LANG_CASES = [
+  {
+    lang: 'en',
+    prefix: '',
+    htmlLang: 'en-GB',
+    og: 'en_GB',
+    foreign: /Označi kao naučeno|Als gelernt markieren|>Sljedeće|>Weiter/,
+  },
+  {
+    lang: 'de',
+    prefix: '/de',
+    htmlLang: 'de-DE',
+    og: 'de_DE',
+    foreign: /Označi kao naučeno|Mark as learned|>Sljedeće|>Next:/,
+  },
+  {
+    lang: 'hr',
+    prefix: '/hr',
+    htmlLang: 'hr-HR',
+    og: 'hr_HR',
+    foreign: /Mark as learned|Als gelernt markieren|>Next:|>Weiter/,
+  },
+] as const satisfies readonly {
+  lang: BuiltLang;
+  prefix: string;
+  htmlLang: string;
+  og: string;
+  foreign: RegExp;
+}[];
+
+describe.each(LANG_CASES.flatMap((c) => SLUGS.map((slug) => ({ ...c, slug }))))('page $prefix/$slug', (c) => {
+  const html = read(`${c.prefix.slice(1)}${c.prefix ? '/' : ''}${c.slug}index.html`);
+  const url = `${SITE}${c.prefix}/${c.slug}`;
+
+  it('is in its language with its own canonical, every hreflang and x-default', () => {
+    expect(html).toContain(`<html lang="${c.htmlLang}">`);
+    expect(html).toContain(`<link rel="canonical" href="${url}">`);
+    for (const l of LANG_CASES) {
+      expect(html).toContain(
+        `<link rel="alternate" hreflang="${l.htmlLang}" href="${SITE}${l.prefix}/${c.slug}">`,
+      );
+    }
+    expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${SITE}/${c.slug}">`);
+    expect(html).toContain(`<meta property="og:locale" content="${c.og}">`);
   });
 
   it('has one title, one description and prerendered content', () => {
@@ -48,9 +94,10 @@ describe.each(SLUGS)('Croatian page /hr/%s', (slug) => {
     expect(html.match(/skipper-theme/g)).toHaveLength(1);
   });
 
-  it('carries the not official note and the error report link', () => {
-    expect(html).toContain('Ovo nije službeni ispitni materijal.');
+  it('carries the not official note, the error report link and the language switch', () => {
+    expect(html).toContain(escapeHtml(dictionaries[c.lang].ui.notOfficial));
     expect(html).toContain('https://github.com/srnux/skipper-b/issues/new');
+    expect(html).toContain(`aria-current="true"`);
   });
 
   it('makes no requests to other origins', () => {
@@ -62,8 +109,8 @@ describe.each(SLUGS)('Croatian page /hr/%s', (slug) => {
     expect(html).not.toContain('fonts.googleapis.com');
   });
 
-  it('has no English leaking into the page', () => {
-    expect(html).not.toMatch(/>(Coming soon|Mark as learned|Topics|Previous|Next)</);
+  it('has no words of another language leaking into the page', () => {
+    expect(html).not.toMatch(c.foreign);
   });
 });
 
@@ -288,17 +335,26 @@ describe('quiz page', () => {
 });
 
 describe('site files', () => {
-  it('redirects / to Croatian while English is not built', () => {
+  it('serves English at the root, indexable', () => {
     const html = read('index.html');
-    expect(html).toContain('<meta http-equiv="refresh" content="0; url=/hr/">');
-    expect(html).toContain('noindex');
+    expect(html).toContain('<html lang="en-GB">');
+    expect(html).not.toContain('http-equiv="refresh"');
+    expect(html).not.toContain('noindex');
+  });
+
+  it('generates the practice charts for every language', () => {
+    for (const l of ['en', 'de', 'hr'])
+      for (const n of [1, 2, 3, 4])
+        expect(existsSync(resolve(DIST, `charts/${l}/chart-${n}.svg`))).toBe(true);
+    expect(read('charts/en/chart-1.svg')).toContain('Fl(2) 10s 21m 10M');
+    expect(read('charts/hr/chart-1.svg')).toContain('B Bl (2) 10s 21m 10M');
   });
 
   it('has a 404 page that is not indexed', () => {
     const html = read('404.html');
     expect(html).toContain('<meta name="robots" content="noindex">');
     expect(html).toContain('data-route="404"');
-    expect(html).toContain('Stranica nije pronađena');
+    expect(html).toContain('<html lang="en-GB">');
   });
 
   it('ships the custom domain and no Jekyll', () => {

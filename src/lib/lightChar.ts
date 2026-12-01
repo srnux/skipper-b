@@ -157,8 +157,10 @@ export function formatHr(lc: LightCharacter): string {
  * REVIEW in step 6: check against INT 1 and the German BSH notation.
  */
 export function formatIntl(lc: LightCharacter): string {
-  const rhythm = `${lc.alternating ? 'Al.' : ''}${lc.rhythm}${groupPart(lc)}${lc.plusLongFlash ? '+LFl' : ''}`;
   const onlyWhite = lc.colours.length === 1 && lc.colours[0] === 'W';
   const colours = onlyWhite ? '' : lc.colours.join('');
+  // A fixed light that changes colour is just "Al.WR", without F.
+  if (lc.alternating && lc.rhythm === 'F') return [`Al.${colours}`, ...tail(lc)].join(' ');
+  const rhythm = `${lc.alternating ? 'Al.' : ''}${lc.rhythm}${groupPart(lc)}${lc.plusLongFlash ? '+LFl' : ''}`;
   return [rhythm, colours, ...tail(lc)].filter(Boolean).join(' ');
 }

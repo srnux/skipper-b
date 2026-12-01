@@ -40,3 +40,15 @@ describe('generated practice charts', () => {
     expect(generateCharts('hr').map((c) => c.svg)).toEqual(generated.map((c) => c.svg));
   });
 });
+
+describe('charts in other languages', () => {
+  it('reuse the Croatian soundings and write international light notation', async () => {
+    const en = generateCharts('en');
+    const soundings = (svg: string) =>
+      svg.match(/<text [^>]*class="snd"[^>]*>[^<]*(?:<tspan[^>]*>\d<\/tspan>)?<\/text>/g);
+    expect(soundings(en[0]!.svg)).toEqual(soundings(generated[0]!.svg));
+    expect(en[1]!.svg).toContain('Q(9) 15s');
+    expect(en[1]!.svg).not.toContain('B K Bl');
+    expect(en.map((c) => c.georef)).toEqual(generated.map((c) => c.georef));
+  });
+});
