@@ -267,6 +267,20 @@ describe('seamanship page', () => {
   });
 });
 
+describe('quiz page', () => {
+  const html = read('hr/quiz/index.html');
+
+  it('prerenders all 49 questions with their solutions for readers without JavaScript', () => {
+    expect(html.match(/<summary/g)).toHaveLength(49);
+    expect(html).toContain('Prikaži rješenje');
+    expect(html).toContain(`Kolika je u ${new Date().getFullYear()}. godini?`);
+  });
+
+  it('marks questions on content asked at the exam', () => {
+    expect(html.match(/Pitano na ispitu/g)?.length).toBeGreaterThanOrEqual(7);
+  });
+});
+
 describe('site files', () => {
   it('redirects / to Croatian while English is not built', () => {
     const html = read('index.html');

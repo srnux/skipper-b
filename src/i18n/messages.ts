@@ -4,6 +4,7 @@ import type { PriorityId, ScenarioId, VesselKind } from '../data/scenarios';
 import type { ChartId, ChartObjectKind, RhythmExampleId, SymbolCropId } from '../data/charts';
 import type { LightColour, Rhythm } from '../lib/lightChar';
 import type { BeaufortId, RadioCallId, WindId } from '../data/weather';
+import type { QuizId } from '../data/quiz';
 import type { DayVesselId, FogId, LightCardId, NightVesselId, SoundId } from '../data/lights';
 
 /**
@@ -39,8 +40,6 @@ export interface Messages {
     notOfficial: string;
     reportError: string;
     reportErrorLink: string;
-    comingSoonTitle: string;
-    comingSoonText: string;
     previousPage: string;
     nextPage: string;
     allTopics: string;
@@ -530,4 +529,26 @@ export interface Messages {
     knots: { title: string; cards: Card[] };
   };
   engine: { intro: string; cards: Card[] };
+  quiz: {
+    intro: string;
+    roundSize: string;
+    sizes: { ten: string; twenty: string; all: string };
+    newRound: string;
+    /** "Točno {ok} od {answered}, odgovoreno {answered} od {total}". */
+    score: string;
+    result: string;
+    resultNotes: { great: string; good: string; again: string };
+    showAnswer: string;
+    rightAnswer: string;
+    correct: string;
+    wrong: string;
+    more: string;
+    staticNote: string;
+    years: { one: string; few: string; other: string };
+    /** The first answer is the right one, the quiz shuffles them. */
+    questions: Record<
+      QuizId,
+      { question: string; answers: [string, string, string, string]; explanation: string }
+    >;
+  };
 }

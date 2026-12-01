@@ -34,7 +34,7 @@ Everything is TypeScript, build scripts included (run through `tsx`). The Python
 
 ## Content and data
 
-- Language neutral data in `src/data/` (buoys, regulations, scenarios, vessel lights, chart georeference and crops in `charts.ts`, later quiz keys and winds). Pure logic in `src/lib/` (light character parser, later navigation maths), each with a test.
+- Language neutral data in `src/data/` (buoys, regulations, scenarios, vessel lights, chart georeference and crops in `charts.ts`, winds and Beaufort, quiz question ids with topic and exam flag. In every dictionary the first quiz answer is the right one). Pure logic in `src/lib/` (light characters and their timing, navigation and chart maths, quiz rounds), each with a test.
 - All user visible strings in `src/i18n/<lang>/`, typed by `Messages` in `src/i18n/messages.ts`. Plain strings, `**bold**` is the only markup (`<Rich>`), placeholders via `fmt()`.
 - Only Croatian is built for now (`dictionaries.ts`). While English is missing, `/` is a noindex redirect to `/hr/`. In step 6 `dictionaries` becomes `Record<Lang, Messages>` so a missing key in any language fails `pnpm typecheck`.
 - Practice charts: until step 5 the prototype's Croatian chart SVGs live in `public/charts/hr/chart-N.svg`. Chart illustrations are `<ChartCrop>`, the chart file as an SVG `<image>` cropped by `viewBox`. Crop boxes live in `src/data/charts.ts`, so the regenerated charts must keep their layout or update the boxes.
@@ -72,7 +72,7 @@ Stop for Luka's review after each step, one pull request per topic group.
 1. Done: open questions on domain, URLs, routes, repo.
 2. Done: layout plan.
 3. Done: scaffold plus buoyage end to end in Croatian.
-4. Port the remaining topics in Croatian. Open question 6 is answered: keep the three vessel scenario as in the prototype.
+4. Done: all 16 topics ported in Croatian. Open question 6 is answered: keep the three vessel scenario as in the prototype.
 5. Chart generator to TypeScript and the chart workbench.
 6. English and German dictionaries from `handoff/data/glossary.json`, uncertain terms marked for review.
 7. Legal pages (open question 9), sitemap, `llms.txt`, accessibility and performance pass.
