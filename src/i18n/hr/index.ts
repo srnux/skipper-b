@@ -1,6 +1,7 @@
 import type { Messages } from '../messages';
 import { boatAndRules } from './boatAndRules';
 import { buoyage } from './buoyage';
+import { chart } from './chartWork';
 import { collisions } from './collisions';
 import { lights, sound } from './lightsAndSound';
 import { compass, navigation } from './navigation';
@@ -151,4 +152,5 @@ export const hr: Messages = {
   navigation,
   compass,
   buoyage,
+  chart,
 };

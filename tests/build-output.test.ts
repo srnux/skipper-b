@@ -203,6 +203,36 @@ describe('navigation page', () => {
   });
 });
 
+describe('chart work page', () => {
+  const html = read('hr/chart-work/index.html');
+  const year = new Date().getFullYear();
+
+  it('crops the practice charts by viewBox from files that are in the build', () => {
+    const hrefs = [...html.matchAll(/<image href="([^"]+)"/g)].map((m) => m[1]);
+    expect(hrefs).toHaveLength(11);
+    for (const h of new Set(hrefs)) expect(existsSync(resolve(DIST, (h as string).slice(1)))).toBe(true);
+    expect(html).toContain('viewBox="90 955 365 167"');
+  });
+
+  it('prerenders the variation and the worked example for the build year', () => {
+    expect(html).toContain(`Varijacija za vježbovnu kartu 1 u ${year}.`);
+    expect(html).toContain('(42°42,7&#x27; sjeverno, 18°07,0&#x27; istočno)');
+    expect(html).toContain(
+      'Pravi kurs <strong>184°</strong>, udaljenost <strong>2,5 nautičke milje</strong>',
+    );
+  });
+
+  it('prerenders the twelve rhythms and a readable lamp', () => {
+    expect(html.match(/aria-label="Pokaži u simulatoru/g)).toHaveLength(12);
+    expect(html).toContain('id="lamp-select"');
+    expect(html).toContain('bijelo, bljeskovi u skupini od 2, period 10 sekundi, visina 21 metar');
+  });
+
+  it('marks the three parts asked at the exam', () => {
+    expect(html.match(/Pitano na ispitu/g)?.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe('site files', () => {
   it('redirects / to Croatian while English is not built', () => {
     const html = read('index.html');

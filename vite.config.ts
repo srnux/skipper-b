@@ -20,14 +20,22 @@ function i18nHead(): Plugin {
       if (!html.includes(HEAD_BLOCK)) throw new Error(`index.html: "${HEAD_BLOCK}" not found`);
       if (!server) return html;
       const head = (await server.ssrLoadModule('/src/i18n/head.ts')) as typeof import('./src/i18n/head');
-      const dict = (await server.ssrLoadModule('/src/i18n/dictionaries.ts')) as typeof import('./src/i18n/dictionaries');
-      return html.replace(HEAD_BLOCK, head.renderHead(dict.BUILT_LANGS[0] as (typeof dict.BUILT_LANGS)[number], 'home'));
+      const dict = (await server.ssrLoadModule(
+        '/src/i18n/dictionaries.ts',
+      )) as typeof import('./src/i18n/dictionaries');
+      return html.replace(
+        HEAD_BLOCK,
+        head.renderHead(dict.BUILT_LANGS[0] as (typeof dict.BUILT_LANGS)[number], 'home'),
+      );
     },
   };
 }
 
 export default defineConfig({
   plugins: [react(), i18nHead()],
+  // Variation sums use the current year: the build year in the prerendered
+  // HTML, the visitor's year after hydration (src/lib/year.ts).
+  define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
   server: { port: 6002, strictPort: true },
   test: {
     // `pnpm test` runs the unit tests in src/, `pnpm test:build` runs tests/ against dist/.
