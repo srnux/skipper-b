@@ -10,6 +10,7 @@ import { CollisionAvoidance } from './pages/CollisionAvoidance';
 import { LightsAndSound } from './pages/LightsAndSound';
 import { Navigation } from './pages/Navigation';
 import { ChartWork } from './pages/ChartWork';
+import { WeatherAndSafety } from './pages/WeatherAndSafety';
 import { ComingSoon } from './pages/ComingSoon';
 import { NotFound } from './pages/NotFound';
 
@@ -31,6 +32,8 @@ function Page({ route }: { route: RouteId | null }) {
       return <Navigation />;
     case 'chartWork':
       return <ChartWork />;
+    case 'weatherAndSafety':
+      return <WeatherAndSafety />;
     default:
       return <ComingSoon route={route} />;
   }

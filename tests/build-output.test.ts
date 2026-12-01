@@ -233,6 +233,26 @@ describe('chart work page', () => {
   });
 });
 
+describe('weather and safety page', () => {
+  const html = read('hr/weather-and-safety/index.html');
+
+  it('has both topics and every wind description without JavaScript', () => {
+    expect(html).toContain('id="weather-title"');
+    expect(html).toContain('id="safety-title"');
+    for (const w of ['Tramontana', 'Bura', 'Levant', 'Jugo', 'Oštro', 'Lebić', 'Pulenat', 'Maestral']) {
+      expect(html).toContain(`<h3 class="font-grotesk text-2xl font-medium">${w}</h3>`);
+    }
+    expect(html).not.toMatch(/class="hidden"><h3 class="font-grotesk text-2xl/);
+  });
+
+  it('prerenders the Beaufort table and the emergency numbers', () => {
+    expect(html).toContain('<td class="py-3 pr-4 text-soft">48 i više</td>');
+    expect(html).toContain('Kanal 16');
+    expect(html).toContain('Telefon 195');
+    expect(html).toContain('aria-label="Manevar prilaska čovjeku u moru');
+  });
+});
+
 describe('site files', () => {
   it('redirects / to Croatian while English is not built', () => {
     const html = read('index.html');

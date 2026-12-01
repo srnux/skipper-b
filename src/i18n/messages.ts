@@ -3,6 +3,7 @@ import type { BuoyId } from '../data/buoys';
 import type { PriorityId, ScenarioId, VesselKind } from '../data/scenarios';
 import type { ChartId, ChartObjectKind, RhythmExampleId, SymbolCropId } from '../data/charts';
 import type { LightColour, Rhythm } from '../lib/lightChar';
+import type { BeaufortId, RadioCallId, WindId } from '../data/weather';
 import type { DayVesselId, FogId, LightCardId, NightVesselId, SoundId } from '../data/lights';
 
 /**
@@ -469,5 +470,47 @@ export interface Messages {
       cards: Card[];
     };
     workbench: { title: string; text: string };
+  };
+  weather: {
+    intro: string;
+    rose: {
+      ariaLabel: string;
+      north: string;
+      /** "{name}, puše sa {direction}". */
+      button: string;
+      blowsFrom: string;
+      directions: Record<WindId, string>;
+      descriptions: Record<WindId, string>;
+      caption: string;
+    };
+    compare: { title: string; headers: [string, string, string]; rows: [string, string, string][] };
+    beaufort: {
+      title: string;
+      headers: [string, string, string, string];
+      rows: Record<BeaufortId, { name: string; sea: string }>;
+      /** Number ranges: "{a} i {b}" for two forces, "{a} do {b}" for more. */
+      pair: string;
+      range: string;
+      lessThan: string;
+      orMore: string;
+    };
+    cards: Card[];
+  };
+  safety: {
+    intro: string;
+    calls: Record<RadioCallId, Card>;
+    numbers: { title: string; items: string[] };
+    mayday: { title: string; steps: string[] };
+    overboard: {
+      title: string;
+      ariaLabel: string;
+      wind: string;
+      person: string;
+      turn: string;
+      approach: [string, string];
+      steps: string[];
+    };
+    cards: Card[];
+    signals: { title: string; intro: string; items: string[] };
   };
 }

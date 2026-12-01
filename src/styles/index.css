@@ -224,6 +224,14 @@
   .sc-boat:focus-visible .sc-focus {
     stroke: var(--focus-ring);
   }
+  /* Wind rose buttons are SVG groups, the ring goes on their circle. */
+  .wind-button:focus {
+    outline: none;
+  }
+  .wind-button:focus-visible circle {
+    stroke: var(--focus-ring);
+    stroke-width: 4;
+  }
 }
 
 /* ---- Light trainer: the flashing yellow light of an air-cushion vessel ---- */
