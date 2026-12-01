@@ -26,7 +26,7 @@ export function ChartWork() {
       </PageHeading>
 
       <TopicSection topic="chart" tone="ground">
-        <CardGrid cards={m.cards} columns={3} />
+        <CardGrid cards={m.cards} columns={3} level="p" />
 
         <Heading>{m.header.title}</Heading>
         <Anatomy
@@ -95,14 +95,14 @@ export function ChartWork() {
         <WorkedExample />
 
         <Heading exam>{m.position.title}</Heading>
-        <CardGrid cards={m.position.cards} columns={3} />
+        <CardGrid cards={m.position.cards} columns={3} level="h3" />
 
         <Heading>{m.bearings.title}</Heading>
         <Figure caption={m.bearings.ariaLabel}>
           <BearingsFix />
         </Figure>
         <Steps items={m.bearings.steps} />
-        <CardGrid cards={m.bearings.cards} />
+        <CardGrid cards={m.bearings.cards} level="h3" />
 
         <Workbench />
       </TopicSection>

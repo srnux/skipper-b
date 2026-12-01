@@ -75,7 +75,7 @@ export function Quiz() {
 
   return (
     <div>
-      <div className={`my-8 flex flex-wrap items-end gap-4 ${enhanced ? '' : 'hidden'}`}>
+      <div className="js-only my-8 flex flex-wrap items-end gap-4">
         <div role="group" aria-label={qm.roundSize}>
           <p className="label mb-2 text-muted">{qm.roundSize}</p>
           <div className="flex flex-wrap">
@@ -97,10 +97,10 @@ export function Quiz() {
         </button>
       </div>
 
-      <p className={`label border-y border-ink py-2 ${enhanced ? '' : 'hidden'}`} aria-live="polite">
+      <p className="js-only label border-y border-ink py-2" aria-live="polite">
         {fmt(qm.score, { ok, answered: answered.length, total })}
       </p>
-      {!enhanced && <p className="my-6 text-sm text-muted">{qm.staticNote}</p>}
+      <p className="no-js my-6 text-sm text-muted">{qm.staticNote}</p>
 
       <ol className="mt-6 space-y-10">
         {round.ids.map((id, i) => {
@@ -111,7 +111,10 @@ export function Quiz() {
           const page = pageOf(meta.topic);
           const answer = (k: number) => fmt(q.answers[k] as string, values);
           return (
-            <li key={id} className="border-t border-rule-subtle pt-6">
+            <li
+              key={id}
+              className={`border-t border-rule-subtle pt-6 ${!enhanced && i >= 10 ? 'no-js' : ''}`}
+            >
               <p className="font-grotesk text-xl font-medium">
                 {i + 1}. {fmt(q.question, values)}
                 {meta.asked && <ExamBadge />}
@@ -155,7 +158,7 @@ export function Quiz() {
                   )}
                 </div>
               )}
-              <details className={`mt-4 ${enhanced ? 'hidden' : ''}`}>
+              <details className={`mt-4 ${enhanced ? 'hidden' : 'no-js'}`}>
                 <summary className="cursor-pointer text-sm underline">{qm.showAnswer}</summary>
                 <p className="mt-2">
                   <strong>{qm.rightAnswer}:</strong> {answer(0)}. {fmt(q.explanation, values)}

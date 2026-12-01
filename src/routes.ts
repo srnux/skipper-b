@@ -38,7 +38,17 @@ export const ROUTES = [
   { id: 'quiz', slug: 'quiz', topics: ['quiz'] },
 ] as const satisfies readonly { id: string; slug: string; topics: readonly TopicId[] }[];
 
-export type Route = (typeof ROUTES)[number];
+/** Imprint and privacy: real pages in every language, outside the study navigation. */
+export const LEGAL_ROUTES = [
+  { id: 'imprint', slug: 'imprint', topics: [] },
+  { id: 'privacy', slug: 'privacy', topics: [] },
+] as const satisfies readonly { id: string; slug: string; topics: readonly TopicId[] }[];
+
+/** Every prerendered page. ROUTES alone are the study pages (menu, cards, previous and next). */
+export const ALL_ROUTES = [...ROUTES, ...LEGAL_ROUTES];
+
+export type StudyRouteId = (typeof ROUTES)[number]['id'];
+export type Route = (typeof ALL_ROUTES)[number];
 export type RouteId = Route['id'];
 
-export const routeById = (id: RouteId): Route => ROUTES.find((r) => r.id === id) as Route;
+export const routeById = (id: RouteId): Route => ALL_ROUTES.find((r) => r.id === id) as Route;

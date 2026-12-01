@@ -28,7 +28,9 @@ Everything is TypeScript, build scripts included (run through `tsx`). The Python
 ## Architecture
 
 - React 19, Vite 8, TypeScript 7 strict (`noUncheckedIndexedAccess` on), Tailwind 3.4, Vitest 5. Same pattern as `srnux/cv-2026`.
-- No router. `src/routes.ts` lists the pages (English slugs, same in every language) and the 16 prototype topics grouped onto them. `scripts/prerender.ts` writes one HTML file per route and built language, plus `404.html`. Links are plain `<a>`, every page is a full page load that hydrates.
+- No router. `src/routes.ts` lists the study pages (`ROUTES`, English slugs, same in every language) with the 16 prototype topics grouped onto them, and the legal pages (`LEGAL_ROUTES`: imprint, privacy), which are linked from the footer only. `scripts/prerender.ts` writes one HTML file per route and language, `404.html` (English), `sitemap.xml` with hreflang alternates and `llms.txt`, and inlines the stylesheet into every page. Links are plain `<a>`, every page is a full page load that hydrates.
+- The client loads only the page language's dictionary (`index.tsx`, one chunk per language). Components get messages from `PageProvider`, never import `dictionaries.ts` (server, tests and scripts only).
+- The pre-paint theme script adds `.js` to `<html>`. Use `no-js` for prerendered fallbacks that only readers without JavaScript need and `js-only` for controls that need it, so the page does not shift when React takes over.
 - `src/index.tsx` reads language and route from `location.pathname` (the 404 page carries them in `data-lang` / `data-route` on `#root`) so the hydrated tree matches the server markup.
 - SSR rules: no `window`, `document` or `localStorage` during render, only in effects. Content that toggles stays in the DOM with a `hidden` class. Interactive widgets render a complete, readable static version first and enhance after mount (see `BuoyCards`, which shows drawing and description together until hydrated). Never `Math.random()` or `Date` in render. SVG ids must be deterministic (prefer geometry over clipPath ids).
 - Head per page: `src/i18n/head.ts`, filled by the Vite plugin in dev and by the prerender in the build.
@@ -77,4 +79,4 @@ Stop for Luka's review after each step, one pull request per topic group.
 4. Done: all 16 topics ported in Croatian. Open question 6 is answered: keep the three vessel scenario as in the prototype.
 5. Done: chart generator in TypeScript and the chart workbench (`components/chart/Workbench.tsx`, arithmetic in `lib/workbench.ts`).
 6. Done: English and German dictionaries, uncertain terms marked for Luka's review (`pnpm review`).
-7. Legal pages (open question 9), sitemap, `llms.txt`, accessibility and performance pass.
+7. Done: legal pages (operator details as on luka-engels.de, German binding), sitemap, `llms.txt`, accessibility and performance pass (Lighthouse mobile: accessibility, best practices and SEO 100, performance 92 to 98). A build test checks that no page skips a heading level.

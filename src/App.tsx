@@ -1,5 +1,6 @@
 import type { RouteId } from './routes';
-import type { BuiltLang } from './i18n/dictionaries';
+import type { Lang } from './i18n/lang';
+import type { Messages } from './i18n/messages';
 import { PageProvider } from './i18n/context';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -13,6 +14,7 @@ import { ChartWork } from './pages/ChartWork';
 import { WeatherAndSafety } from './pages/WeatherAndSafety';
 import { Seamanship } from './pages/Seamanship';
 import { QuizPage } from './pages/QuizPage';
+import { LegalPage } from './pages/LegalPage';
 import { NotFound } from './pages/NotFound';
 
 function Page({ route }: { route: RouteId | null }) {
@@ -39,13 +41,16 @@ function Page({ route }: { route: RouteId | null }) {
       return <Seamanship />;
     case 'quiz':
       return <QuizPage />;
+    case 'imprint':
+    case 'privacy':
+      return <LegalPage page={route} />;
   }
 }
 
 /** No router: every page is its own prerendered HTML file, links are plain <a>. */
-export function App({ lang, route }: { lang: BuiltLang; route: RouteId | null }) {
+export function App({ lang, route, messages }: { lang: Lang; route: RouteId | null; messages: Messages }) {
   return (
-    <PageProvider lang={lang} route={route}>
+    <PageProvider lang={lang} route={route} messages={messages}>
       <Header />
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Page route={route} />

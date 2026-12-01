@@ -19,7 +19,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: { title: string; co
       <div>
         {tabs.map((t) => (
           <section key={t.title} className="mt-6">
-            <h4 className="label uppercase text-muted">{t.title}</h4>
+            <h3 className="label uppercase text-muted">{t.title}</h3>
             {t.content}
           </section>
         ))}

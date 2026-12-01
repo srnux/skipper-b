@@ -21,7 +21,7 @@ export function Seamanship() {
 
       <TopicSection topic="seamanship" tone="ground">
         <Intro text={s.intro} />
-        <CardGrid cards={s.cards} />
+        <CardGrid cards={s.cards} level="h3" />
 
         <SubHeading>{s.anchoring.title}</SubHeading>
         <Figure caption={s.anchoring.ariaLabel}>
@@ -41,7 +41,7 @@ export function Seamanship() {
 
       <TopicSection topic="engine" tone="inverse">
         <Intro text={m.engine.intro} />
-        <CardGrid cards={m.engine.cards} columns={3} />
+        <CardGrid cards={m.engine.cards} columns={3} level="h3" />
       </TopicSection>
 
       <PrevNext route="seamanship" tone="ground" />

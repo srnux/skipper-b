@@ -1,4 +1,5 @@
 import type { Messages } from '../messages';
+import { legal } from './legal';
 import { boatAndRules } from './boatAndRules';
 import { buoyage } from './buoyage';
 import { chart } from './chartWork';
@@ -95,6 +96,17 @@ export const hr: Messages = {
       nav: 'Kviz',
       description: 'Pitanja za ponavljanje sa svim temama i objašnjenjem nakon svakog odgovora.',
     },
+    imprint: {
+      title: 'Impresum',
+      nav: 'Impresum',
+      description: 'Impresum ove besplatne stranice za učenje: vlasnik, kontakt i odgovornost.',
+    },
+    privacy: {
+      title: 'Izjava o privatnosti',
+      nav: 'Privatnost',
+      description:
+        'Izjava o privatnosti: bez praćenja i kolačića, smještaj na GitHub Pages i što sprema tvoj preglednik.',
+    },
   },
   topics: {
     exam: 'Ispit i plan učenja',
@@ -161,4 +173,5 @@ export const hr: Messages = {
   engine,
   quiz,
   chartFile,
+  legal,
 };

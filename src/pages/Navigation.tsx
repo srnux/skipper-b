@@ -29,7 +29,7 @@ export function Navigation() {
         <div className="my-10">
           <Globe />
         </div>
-        <CardGrid cards={n.cards} />
+        <CardGrid cards={n.cards} level="h3" />
         <div className="my-10">
           <ChartExcerpt />
         </div>

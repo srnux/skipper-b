@@ -202,7 +202,7 @@ export function ScenarioPlayer() {
             className="btn-outline text-left"
           >
             {t.scenarios[s.id].title}
-            {s.fromTextbook && <span className="text-muted"> ({t.textbook})</span>}
+            {s.fromTextbook && <span className="opacity-75"> ({t.textbook})</span>}
           </button>
         ))}
       </div>

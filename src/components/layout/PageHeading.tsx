@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import type { RouteId } from '../../routes';
+import type { StudyRouteId } from '../../routes';
 import { useMessages } from '../../i18n/context';
 import { Hero } from './Hero';
 
-export function PageHeading({ route, children }: { route: RouteId; children?: ReactNode }) {
+export function PageHeading({ route, children }: { route: StudyRouteId; children?: ReactNode }) {
   const m = useMessages();
   return (
     <Hero route={route}>

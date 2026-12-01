@@ -110,6 +110,14 @@ export interface Workbench {
   };
 }
 
+/** A section of a legal page. Links with href "route:imprint" point to a page of the site. */
+export interface LegalSection {
+  heading: string;
+  paragraphs: string[];
+  list?: string[];
+  links?: { label: string; href: string }[];
+}
+
 export interface Messages {
   meta: {
     siteName: string;
@@ -666,5 +674,12 @@ export interface Messages {
     fogSignal: string;
     sectors: { W: string; R: string; G: string };
     seabed: { sand: string; mud: string; rock: string; gravel: string; sandMud: string };
+  };
+  legal: {
+    /** Which language version is binding (German). */
+    bindingNote: string;
+    updated: string;
+    imprint: LegalSection[];
+    privacy: LegalSection[];
   };
 }

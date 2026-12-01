@@ -90,6 +90,15 @@ describe.each(LANG_CASES.flatMap((c) => SLUGS.map((slug) => ({ ...c, slug }))))(
     expect(html.indexOf('hero-art')).toBeLessThan(html.indexOf('<h1'));
   });
 
+  it('never skips a heading level going down', () => {
+    // Only the prerendered page, header and footer included, as a screen reader meets it.
+    const levels = [...html.matchAll(/<h([1-6])[ >]/g)].map((m) => Number(m[1]));
+    levels.reduce((prev, cur, i) => {
+      expect(cur - prev, `heading ${i} jumps from h${prev} to h${cur}`).toBeLessThanOrEqual(1);
+      return cur;
+    }, 1);
+  });
+
   it('applies the theme before paint, exactly once', () => {
     expect(html.match(/skipper-theme/g)).toHaveLength(1);
   });
@@ -355,6 +364,32 @@ describe('site files', () => {
     expect(html).toContain('<meta name="robots" content="noindex">');
     expect(html).toContain('data-route="404"');
     expect(html).toContain('<html lang="en-GB">');
+  });
+
+  it('has a sitemap with every page in every language and its alternates', () => {
+    const xml = read('sitemap.xml');
+    expect(xml.match(/<loc>/g)).toHaveLength(36);
+    expect(xml).toContain(`<loc>${SITE}/de/chart-work/</loc>`);
+    expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="hr-HR" href="${SITE}/hr/chart-work/"/>`);
+    expect(read('robots.txt')).toContain(`Sitemap: ${SITE}/sitemap.xml`);
+  });
+
+  it('has llms.txt with every page in every language', () => {
+    const txt = read('llms.txt');
+    for (const name of ['## English', '## Deutsch', '## Hrvatski']) expect(txt).toContain(name);
+    expect(txt.match(/^- \[/gm)).toHaveLength(36);
+  });
+
+  it('has legal pages in every language, linked from the footer', () => {
+    for (const [prefix, imprint] of [
+      ['', 'Legal notice'],
+      ['de/', 'Impressum'],
+      ['hr/', 'Impresum'],
+    ] as const) {
+      expect(read(`${prefix}imprint/index.html`)).toContain('luka.engels@outlook.de');
+      expect(read(`${prefix}privacy/index.html`)).toContain('skipper-learned');
+      expect(read(`${prefix}index.html`)).toContain(`>${imprint}</a>`);
+    }
   });
 
   it('ships the custom domain and no Jekyll', () => {

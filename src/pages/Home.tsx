@@ -30,7 +30,7 @@ export function Home() {
           </div>
         </div>
       </Hero>
-      <TopicSection topic="exam" tone="ground">
+      <TopicSection topic="exam" tone="ground" showTitle>
         <p className="prose-body">{h.exam.intro}</p>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {h.exam.cards.map((c) => (
