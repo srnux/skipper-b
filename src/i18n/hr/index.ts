@@ -6,6 +6,7 @@ import { collisions } from './collisions';
 import { lights, sound } from './lightsAndSound';
 import { compass, navigation } from './navigation';
 import { safety, weather } from './weatherAndSafety';
+import { engine, seamanship } from './seamanship';
 
 export const hr: Messages = {
   meta: {
@@ -156,4 +157,6 @@ export const hr: Messages = {
   chart,
   weather,
   safety,
+  seamanship,
+  engine,
 };
