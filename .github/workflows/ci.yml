@@ -1,8 +1,7 @@
 name: CI and deploy
 
-# Checks run on every push and pull request. Deploying to GitHub Pages is
-# manual (Actions tab, "Run workflow") until the site goes public; then add
-# `push: branches: [main]` to the deploy condition below.
+# Checks run on every push and pull request. Every push to main also
+# deploys to GitHub Pages. "Run workflow" on main redeploys by hand.
 on:
   push:
   pull_request:
@@ -13,7 +12,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a run on main, so a deploy is not cut off halfway.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
@@ -30,14 +30,14 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm test:build
-      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

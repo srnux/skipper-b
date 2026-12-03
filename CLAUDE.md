@@ -67,7 +67,7 @@ Everything is TypeScript, build scripts included (run through `tsx`). The Python
 
 ## Deployment
 
-GitHub Actions (`.github/workflows/ci.yml`): typecheck, test, build, test:build on every push and PR. Deploy to GitHub Pages is manual (`workflow_dispatch` on `main`) until the site goes public. `public/CNAME` is `skipper.luka-engels.de`.
+GitHub Actions (`.github/workflows/ci.yml`): typecheck, test, build, test:build on every push and PR. Every push to `main` deploys to GitHub Pages (live since 3 December 2026), "Run workflow" on `main` redeploys by hand. Pages is set to deploy from Actions with the custom domain in the repository settings (`public/CNAME` alone does not set it) and HTTPS enforced. DNS: CNAME `skipper` to `srnux.github.io` at Strato. `public/CNAME` is `skipper.luka-engels.de`.
 
 ## Work order (from `handoff/KICKOFF.md`)
 
