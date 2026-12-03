@@ -9,11 +9,13 @@
  * visitors without JavaScript get the full text.
  *
  * Also writes dist/404.html (English), dist/sitemap.xml with hreflang
- * alternates and dist/llms.txt, a plain text map of the site for language models.
+ * alternates and lastmod (scripts/lastmod.ts) and dist/llms.txt, a plain
+ * text map of the site for language models.
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { contentFiles, hasFullHistory, lastCommitDate } from './lastmod';
 
 type ServerEntry = typeof import('../src/entry-server');
 
@@ -90,6 +92,12 @@ write('404.html', page('en' as Lang, null));
 // ---- sitemap.xml: every page in every language, each with all its alternates.
 const SITE = entry.SITE;
 const url = (lang: Lang, route: RouteId) => `${SITE}${entry.routePath(lang, route)}`;
+const fullHistory = hasFullHistory(ROOT);
+if (!fullHistory) console.warn('prerender: shallow clone or no git, sitemap without lastmod');
+const lastmod = (lang: Lang, route: RouteId) => {
+  const date = fullHistory ? lastCommitDate(ROOT, contentFiles(lang, route)) : null;
+  return date ? [`    <lastmod>${date}</lastmod>`] : [];
+};
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
@@ -98,6 +106,7 @@ const sitemap = [
       [
         '  <url>',
         `    <loc>${url(lang, r.id)}</loc>`,
+        ...lastmod(lang, r.id),
         ...entry.BUILT_LANGS.map(
           (l) => `    <xhtml:link rel="alternate" hreflang="${entry.HTML_LANG[l]}" href="${url(l, r.id)}"/>`,
         ),

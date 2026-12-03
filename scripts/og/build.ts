@@ -2,6 +2,7 @@
  * pnpm og: write the share card (og:image) of every study page in every built
  * language to dist/og/<lang>/<slug or home>.png. Runs at the end of pnpm build.
  * The legal pages use the home card (cardPath in src/i18n/head.ts).
+ * Also writes favicon.ico and apple-touch-icon.png from public/favicon.svg.
  */
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,6 +12,7 @@ import { BUILT_LANGS } from '../../src/i18n/dictionaries';
 import { cardPath } from '../../src/i18n/head';
 import { ROUTES } from '../../src/routes';
 import { cardSvg } from './card';
+import { faviconIco, renderPng, TOUCH_ICON_SIZE } from './icons';
 import { woffToSfnt } from './woff';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -45,3 +47,8 @@ try {
 } finally {
   rmSync(fontDir, { recursive: true, force: true });
 }
+
+const favicon = readFileSync(resolve(ROOT, 'public/favicon.svg'), 'utf8');
+writeFileSync(resolve(DIST, 'favicon.ico'), faviconIco(favicon));
+writeFileSync(resolve(DIST, 'apple-touch-icon.png'), renderPng(favicon, TOUCH_ICON_SIZE));
+console.log('og: favicon.ico, apple-touch-icon.png');

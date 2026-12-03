@@ -6,6 +6,7 @@ import { Resvg } from '@resvg/resvg-js';
 import { ROUTES } from '../../src/routes';
 import { BUILT_LANGS } from '../../src/i18n/dictionaries';
 import { CARD_HEIGHT, CARD_WIDTH, cardSvg, lightThemeColours, resolveColours, wrapTitle } from './card';
+import { faviconIco, ICO_SIZES, renderPng, TOUCH_ICON_SIZE } from './icons';
 import { woffToSfnt } from './woff';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -82,4 +83,27 @@ describe('share card', () => {
       expect([size.width, size.height]).toEqual([CARD_WIDTH, CARD_HEIGHT]);
     },
   );
+});
+
+describe('icons', () => {
+  const svg = readFileSync(resolve(ROOT, 'public/favicon.svg'), 'utf8');
+
+  it('draws favicon.ico with a 16, 32 and 48 pixel PNG', () => {
+    const ico = faviconIco(svg);
+    expect([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)]).toEqual([0, 1, 3]);
+    ICO_SIZES.forEach((size, i) => {
+      const o = 6 + i * 16;
+      expect(ico.readUInt8(o)).toBe(size);
+      const png = ico.subarray(ico.readUInt32LE(o + 12), ico.readUInt32LE(o + 12) + ico.readUInt32LE(o + 8));
+      expect(png.toString('latin1', 1, 4)).toBe('PNG');
+      expect(png.readUInt32BE(16)).toBe(size);
+    });
+  });
+
+  it('draws an opaque 180 pixel touch icon', () => {
+    const png = renderPng(svg, TOUCH_ICON_SIZE);
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
+    const pixels = new Resvg(svg, { fitTo: { mode: 'width', value: 180 } }).render().pixels;
+    expect(pixels.every((v, i) => i % 4 !== 3 || v === 255)).toBe(true);
+  });
 });

@@ -88,6 +88,13 @@ describe.each(LANG_CASES.flatMap((c) => SLUGS.map((slug) => ({ ...c, slug }))))(
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
   });
 
+  it('has structured data that parses, with this page at its canonical URL', () => {
+    const scripts = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)];
+    expect(scripts).toHaveLength(1);
+    const data = JSON.parse(scripts[0]![1] as string) as { '@graph': { '@id'?: string }[] };
+    expect(data['@graph'].map((n) => n['@id'])).toContain(url);
+  });
+
   it('has one title, one description and prerendered content', () => {
     expect(html.match(/<title>/g)).toHaveLength(1);
     expect(html.match(/<meta name="description"/g)).toHaveLength(1);
@@ -379,6 +386,8 @@ describe('site files', () => {
   it('has a sitemap with every page in every language and its alternates', () => {
     const xml = read('sitemap.xml');
     expect(xml.match(/<loc>/g)).toHaveLength(36);
+    // A date per URL, from git: CI checks out the full history.
+    expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(36);
     expect(xml).toContain(`<loc>${SITE}/de/chart-work/</loc>`);
     expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="hr-HR" href="${SITE}/hr/chart-work/"/>`);
     expect(read('robots.txt')).toContain(`Sitemap: ${SITE}/sitemap.xml`);
@@ -403,6 +412,14 @@ describe('site files', () => {
       );
       expect(read(`${prefix}index.html`)).toContain(`>${imprint}</a>`);
     }
+  });
+
+  it('has bitmap icons next to the SVG favicon', () => {
+    const ico = readFileSync(resolve(DIST, 'favicon.ico'));
+    expect(ico.readUInt16LE(4)).toBe(3);
+    const touch = readFileSync(resolve(DIST, 'apple-touch-icon.png'));
+    expect([touch.readUInt32BE(16), touch.readUInt32BE(20)]).toEqual([180, 180]);
+    expect(read('index.html')).toContain('<link rel="apple-touch-icon" href="/apple-touch-icon.png"');
   });
 
   it('ships the custom domain and no Jekyll', () => {
