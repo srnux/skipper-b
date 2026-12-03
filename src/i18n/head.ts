@@ -1,7 +1,7 @@
 import { HTML_LANG } from './lang';
 import { BUILT_LANGS, dictionaries, type BuiltLang } from './dictionaries';
 import { routePath } from './paths';
-import type { RouteId } from '../routes';
+import { ROUTES, routeById, type RouteId, type StudyRouteId } from '../routes';
 import { themeScript } from '../lib/theme';
 
 /**
@@ -22,9 +22,18 @@ export function pageTitle(lang: BuiltLang, route: RouteId): string {
   return route === 'home' ? m.routes.home.title : `${m.routes[route].title} | ${m.meta.siteName}`;
 }
 
+/** The study page whose share card a page uses: its own, the home card for the legal pages. */
+export const cardRoute = (route: RouteId): StudyRouteId =>
+  (ROUTES as readonly { id: RouteId }[]).some((r) => r.id === route) ? (route as StudyRouteId) : 'home';
+
+/** Path of a page's share card (og:image), written by scripts/og/build.ts. */
+export const cardPath = (lang: BuiltLang, route: RouteId): string =>
+  `/og/${lang}/${routeById(cardRoute(route)).slug || 'home'}.png`;
+
 export function renderHead(lang: BuiltLang, route: RouteId): string {
   const m = dictionaries[lang];
   const url = `${SITE}${routePath(lang, route)}`;
+  const card = cardRoute(route);
   const description = m.routes[route].description;
   const alternates = BUILT_LANGS.map(
     (l) => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${SITE}${routePath(l, route)}">`,
@@ -50,6 +59,13 @@ export function renderHead(lang: BuiltLang, route: RouteId): string {
     ...BUILT_LANGS.filter((l) => (l as string) !== lang).map(
       (l) => `<meta property="og:locale:alternate" content="${dictionaries[l].meta.ogLocale}">`,
     ),
+    `<meta property="og:image" content="${SITE}${cardPath(lang, route)}">`,
+    `<meta property="og:image:type" content="image/png">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    // The card shows the site name and the title of the page it belongs to.
+    `<meta property="og:image:alt" content="${escapeHtml(`${m.meta.siteName}: ${m.routes[card].title}`)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
     `<script>${themeScript}</script>`,
     HEAD_END,
   ].join('\n    ');

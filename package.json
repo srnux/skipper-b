@@ -7,13 +7,14 @@
   "scripts": {
     "dev": "tsx scripts/charts/build.ts && vite",
     "charts": "tsx scripts/charts/build.ts",
-    "build": "tsx scripts/charts/build.ts && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts",
+    "build": "tsx scripts/charts/build.ts && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && tsx scripts/prerender.ts && tsx scripts/og/build.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run src scripts",
     "test:build": "vitest run tests",
     "preview": "vite preview",
     "format": "prettier --write src scripts tests",
-    "review": "tsx scripts/review-list.ts"
+    "review": "tsx scripts/review-list.ts",
+    "og": "tsx scripts/og/build.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
@@ -22,6 +23,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@types/clipper-lib": "6.4.0",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
