@@ -12,7 +12,7 @@ pnpm only, one lockfile.
 
 ```bash
 pnpm dev          # Vite dev server on :6002
-pnpm build        # client build + SSR build + prerender of every route in every built language
+pnpm build        # client build + SSR build + prerender of every route in every built language + share cards
 pnpm typecheck    # tsc over src/, scripts/, tests/ and vite.config.ts
 pnpm test         # Vitest unit tests in src/
 pnpm test:build   # Vitest checks of the built dist/ (run pnpm build first)
@@ -34,6 +34,7 @@ Everything is TypeScript, build scripts included (run through `tsx`). The Python
 - `src/index.tsx` reads language and route from `location.pathname` (the 404 page carries them in `data-lang` / `data-route` on `#root`) so the hydrated tree matches the server markup.
 - SSR rules: no `window`, `document` or `localStorage` during render, only in effects. Content that toggles stays in the DOM with a `hidden` class. Interactive widgets render a complete, readable static version first and enhance after mount (see `BuoyCards`, which shows drawing and description together until hydrated). Never `Math.random()` or `Date` in render. SVG ids must be deterministic (prefer geometry over clipPath ids).
 - Head per page: `src/i18n/head.ts`, filled by the Vite plugin in dev and by the prerender in the build.
+- Share cards (`og:image`, 1200 by 630 PNG): `scripts/og/` draws one per study page and language from the page's `HeroArt`, the light theme colours in `tokens.css` and the page title, and rasterises it with resvg into `dist/og/<lang>/<slug or home>.png` at the end of `pnpm build` (`pnpm og` alone). Legal pages use the home card. resvg reads only TTF, so the script converts the self-hosted @fontsource WOFF files (`woff.ts`). Long titles wrap by measured width and get smaller when one word does not fit the column.
 
 ## Content and data
 

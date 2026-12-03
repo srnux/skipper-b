@@ -78,6 +78,16 @@ describe.each(LANG_CASES.flatMap((c) => SLUGS.map((slug) => ({ ...c, slug }))))(
     expect(html).toContain(`<meta property="og:locale" content="${c.og}">`);
   });
 
+  it('has its own share card in its language, a 1200 by 630 PNG in the build', () => {
+    const card = `/og/${c.lang}/${c.slug.replace(/\/$/, '') || 'home'}.png`;
+    expect(html).toContain(`<meta property="og:image" content="${SITE}${card}">`);
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html.match(/<meta property="og:image:alt" content="[^"]+">/g)).toHaveLength(1);
+    const png = readFileSync(resolve(DIST, card.slice(1)));
+    expect(png.subarray(1, 4).toString('latin1')).toBe('PNG');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  });
+
   it('has one title, one description and prerendered content', () => {
     expect(html.match(/<title>/g)).toHaveLength(1);
     expect(html.match(/<meta name="description"/g)).toHaveLength(1);
@@ -388,6 +398,9 @@ describe('site files', () => {
     ] as const) {
       expect(read(`${prefix}imprint/index.html`)).toContain('luka.engels@outlook.de');
       expect(read(`${prefix}privacy/index.html`)).toContain('skipper-learned');
+      expect(read(`${prefix}imprint/index.html`)).toContain(
+        `<meta property="og:image" content="${SITE}/og/${prefix || 'en/'}home.png">`,
+      );
       expect(read(`${prefix}index.html`)).toContain(`>${imprint}</a>`);
     }
   });
