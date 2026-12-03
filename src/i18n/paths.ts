@@ -1,6 +1,9 @@
 import { DEFAULT_LANG, isLang, type Lang } from './lang';
 import { ALL_ROUTES, routeById, type RouteId } from '../routes';
 
+/** The site's origin, for canonical URLs, hreflang, the sitemap and structured data. */
+export const SITE = 'https://skipper.luka-engels.de';
+
 /**
  * English at the root, every other language under /<lang>/.
  * The same slug in every language, so switching language keeps the page.

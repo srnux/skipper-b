@@ -1,6 +1,7 @@
 import { HTML_LANG } from './lang';
 import { BUILT_LANGS, dictionaries, type BuiltLang } from './dictionaries';
-import { routePath } from './paths';
+import { routePath, SITE } from './paths';
+import { structuredDataScript } from './structuredData';
 import { ROUTES, routeById, type RouteId, type StudyRouteId } from '../routes';
 import { themeScript } from '../lib/theme';
 
@@ -12,7 +13,7 @@ import { themeScript } from '../lib/theme';
 export const HEAD_START = '<!--i18n-head-->';
 export const HEAD_END = '<!--/i18n-head-->';
 
-export const SITE = 'https://skipper.luka-engels.de';
+export { SITE };
 
 const escapeHtml = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -66,6 +67,7 @@ export function renderHead(lang: BuiltLang, route: RouteId): string {
     // The card shows the site name and the title of the page it belongs to.
     `<meta property="og:image:alt" content="${escapeHtml(`${m.meta.siteName}: ${m.routes[card].title}`)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
+    structuredDataScript(lang, route, `${SITE}${cardPath(lang, route)}`),
     `<script>${themeScript}</script>`,
     HEAD_END,
   ].join('\n    ');
